@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ cinsiyet: 'kadin' | 'erkek' }>()
+const props = withDefaults(defineProps<{ cinsiyet?: 'kadin' | 'erkek' }>(), { cinsiyet: 'kadin' })
 
 // Video yoksa sayfa çökmesin diye yol değişkenle veriliyor
 const videoYolu = '/videolar/banner.mp4'
