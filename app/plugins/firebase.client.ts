@@ -32,6 +32,9 @@ export default defineNuxtPlugin(() => {
   } else {
     favori.temizle()
     sepet.oturumKapandi()
+    useAdresStore().sifirla()
+    useSiparisStore().sifirla()
+    useProfilStore().sifirla()
   }
 })
 

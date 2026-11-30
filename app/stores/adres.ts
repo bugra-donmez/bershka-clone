@@ -22,6 +22,11 @@ export const useAdresStore = defineStore('adres', {
   }),
 
   actions: {
+    sifirla() {
+      this.liste = []
+      this.yuklendi = false
+    },
+
     async yukle() {
       const k = useKullaniciStore().kullanici
       if (!k) return

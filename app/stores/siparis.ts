@@ -63,6 +63,11 @@ export const useSiparisStore = defineStore('siparis', {
   }),
 
   actions: {
+    sifirla() {
+      this.siparisler = []
+      this.yukleniyor = false
+    },
+
     async siparisVer(g: SiparisGirdisi) {
       const { $db } = useNuxtApp()
       const kullanici = useKullaniciStore().kullanici
