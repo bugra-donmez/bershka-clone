@@ -1,0 +1,354 @@
+import type { Urun } from '~/types/urun'
+
+export interface AltSekme {
+  ad: string
+  slug: string
+  // Verilirse sekme ürünün kategorisine göre süzer
+  kategoriler?: string[]
+  // Verilirse sekme sadece indirimli ürünleri gösterir
+  indirimli?: boolean
+}
+
+const t = (ad: string, slug: string, ekstra: Partial<AltSekme> = {}): AltSekme => ({
+  ad,
+  slug,
+  ...ekstra
+})
+
+const UST_GIYIM = ['tisort', 'sweatshirt', 'triko', 'gomlek', 'ceket', 'mont', 'twin-sets']
+const ALT_GIYIM = ['jean', 'pantolon', 'sort']
+
+const KADIN_UST = [
+  'tisort',
+  'top-ve-body',
+  'sweatshirt',
+  'kazak-hirka',
+  'gomlek-bluz',
+  'ceket',
+  'mont',
+  'suni-kurk',
+  'elbise-ve-tulum'
+]
+const KADIN_ALT = ['jean', 'pantolon', 'capris-ve-sort', 'etek']
+
+// Anahtar: "cinsiyet/sayfa". Burada olmayan sayfada sekme şeridi çıkmaz.
+export const ALT_SEKMELER: Record<string, AltSekme[]> = {
+  // ---------------- ERKEK ----------------
+  'erkek/yeni': [
+    t('SPİDER-MAN', 'spider-man'),
+    t('T-SHİRT VE POLO YAKA T-SHİRT', 'tisort', { kategoriler: ['tisort'] }),
+    t('PANTOLON VE JEAN', 'pantolon-ve-jean', { kategoriler: ['pantolon', 'jean'] }),
+    t('SWEATSHİRT - KAZAK', 'sweatshirt-kazak', { kategoriler: ['sweatshirt', 'triko'] }),
+    t('CEKET', 'ceket', { kategoriler: ['ceket', 'mont'] }),
+    t('GÖMLEK', 'gomlek', { kategoriler: ['gomlek'] }),
+    t('AYAKKABI', 'ayakkabi', { kategoriler: ['ayakkabi'] }),
+    t('AKSESUAR', 'aksesuar', { kategoriler: ['aksesuar'] })
+  ],
+
+  'erkek/ozel-fiyatlar': [
+    t('TOP', 'top', { kategoriler: UST_GIYIM }),
+    t('ALT GİYİM', 'alt-giyim', { kategoriler: ALT_GIYIM }),
+    t('AYAKKABI', 'ayakkabi', { kategoriler: ['ayakkabi'] })
+  ],
+
+  'erkek/hepsi': [
+    t('T-SHİRT VE POLO YAKA T-SHİRT', 'tisort', { kategoriler: ['tisort'] }),
+    t('PANTOLON', 'pantolon', { kategoriler: ['pantolon'] }),
+    t('JEAN', 'jean', { kategoriler: ['jean'] }),
+    t('SWEATSHİRT', 'sweatshirt', { kategoriler: ['sweatshirt'] }),
+    t('KAZAK', 'kazak', { kategoriler: ['triko'] }),
+    t('CEKET', 'ceket', { kategoriler: ['ceket', 'mont'] }),
+    t('GÖMLEK', 'gomlek', { kategoriler: ['gomlek'] }),
+    t('AYAKKABI', 'ayakkabi', { kategoriler: ['ayakkabi'] }),
+    t('AKSESUAR', 'aksesuar', { kategoriler: ['aksesuar'] })
+  ],
+
+  'erkek/ceket': [
+    t('ŞİŞME MONT', 'sisme-mont'),
+    t('SUNİ DERİ', 'suni-deri'),
+    t('CLASPS', 'clasps'),
+    t('DENİM', 'denim')
+  ],
+
+  'erkek/jean': [
+    t('REGULAR & TALL', 'regular-tall'),
+    t('BAGGY', 'baggy'),
+    t('SÜPER BAGGY', 'super-baggy'),
+    t('PALAZZO', 'palazzo'),
+    t('STRAİGHT FİT', 'straight-fit'),
+    t('BARREL', 'barrel')
+  ],
+
+  'erkek/pantolon': [
+    t('REGULAR & TALL', 'regular-tall'),
+    t('BAGGY', 'baggy'),
+    t('SWEATPANTS', 'sweatpants'),
+    t('TAİLORİNG', 'tailoring'),
+    t('JOGGER', 'jogger'),
+    t('JEAN', 'jean-pantolon', { kategoriler: ['jean'] }),
+    t('COMBO WINS %', 'combo-wins')
+  ],
+
+  'erkek/triko': [t('KAZAK', 'kazak'), t('HIRKA', 'hirka'), t('BASKILI', 'baskili')],
+
+  'erkek/sweatshirt': [
+    t('FERMUARLI', 'fermuarli'),
+    t('KAPÜŞONLU', 'kapusonlu'),
+    t('BASİC', 'basic'),
+    t('BASKILI', 'baskili'),
+    t('COMBO WINS %', 'combo-wins')
+  ],
+
+  'erkek/tisort': [
+    t('UZUN KOLLU', 'uzun-kollu'),
+    t('BASİC', 'basic'),
+    t('KISA KOLLU', 'kisa-kollu'),
+    t('PRİNTED', 'printed'),
+    t('KOLSUZ', 'kolsuz'),
+    t('DÜĞMELİ YAKA', 'dugmeli-yaka'),
+    t('COLLABORATIONS®', 'collaborations'),
+    t('POLO YAKA T-SHİRT', 'polo-yaka-t-shirt'),
+    t('COMBO WINS %', 'combo-wins')
+  ],
+
+  'erkek/twin-sets': [
+    t('ÜST GİYİM', 'ust-giyim'),
+    t('ALT GİYİM', 'alt-giyim'),
+    t('COMBO WİNS', 'combo-wins')
+  ],
+
+  'erkek/sort': [
+    t('BAGGY', 'baggy'),
+    t('JOGGİNG', 'jogging'),
+    t('SKATER', 'skater'),
+    t('JEAN ŞORT', 'jean-sort'),
+    t('COMBO WINS %', 'combo-wins')
+  ],
+
+  'erkek/ayakkabi': [
+    t('SPOR AYAKKABİ', 'spor-ayakkabi'),
+    t('BOT', 'bot'),
+    t('MOKASEN', 'mokasen'),
+    t('KLASİK AYAKKABI', 'klasik-ayakkabi'),
+    t('SKATE', 'skate'),
+    t('SANDALET', 'sandalet'),
+    t('ÖZEL FİYATLAR', 'ozel-fiyatlar', { indirimli: true })
+  ],
+
+  'erkek/aksesuar': [
+    t('ATKILAR VE BERE', 'atkilar-ve-bere'),
+    t('BİJUTERİ', 'bijuteri'),
+    t('ŞAPKA VE BERE', 'sapka-ve-bere'),
+    t('ÇANTA VE SIRT ÇANTASI', 'canta-ve-sirt-cantasi'),
+    t('KEMER', 'kemer'),
+    t('GÖZLÜKLER', 'gozlukler'),
+    t('İÇ GİYİM', 'ic-giyim'),
+    t('ÇORAP', 'corap'),
+    t('FULAR VE KRAVAT', 'fular-ve-kravat')
+  ],
+
+  'erkek/collaborations': [
+    t('SPİDER-MAN', 'spider-man'),
+    t('GHOST RİDER', 'ghost-rider'),
+    t('CURATED BY', 'curated-by'),
+    t('ARIES X BERSHKA', 'aries-x-bershka'),
+    t('ZOO YORK', 'zoo-york')
+  ],
+
+  'erkek/cok-satanlar': [
+    t('T-SHİRT VE POLO YAKA T-SHİRT', 'tisort', { kategoriler: ['tisort'] }),
+    t('PANTOLON VE JEAN', 'pantolon-ve-jean', { kategoriler: ['pantolon', 'jean'] }),
+    t('SWEATSHİRT - KAZAK', 'sweatshirt-kazak', { kategoriler: ['sweatshirt', 'triko'] }),
+    t('CEKET', 'ceket', { kategoriler: ['ceket', 'mont'] }),
+    t('AYAKKABI', 'ayakkabi', { kategoriler: ['ayakkabi'] }),
+    t('AKSESUAR', 'aksesuar', { kategoriler: ['aksesuar'] })
+  ],
+
+  'erkek/curated-by': [
+    t('DIEGO FLORES', 'diego-flores'),
+    t('NATHAN WALKER', 'nathan-walker'),
+    t('RAFAELA MASCARO', 'rafaela-mascaro'),
+    t('JUN IONEDA', 'jun-ioneda')
+  ],
+
+  // ---------------- KADIN ----------------
+  'kadin/yeni': [
+    t('PARTY SERİES', 'party-series'),
+    t('JUICY COUTURE X BERSHKA', 'juicy-couture-x-bershka'),
+    t('BERSHKA ACTIVE', 'bershka-active'),
+    t('CEKETLER VE KABANLAR', 'ceketler-ve-kabanlar', { kategoriler: ['ceket', 'mont', 'suni-kurk'] }),
+    t('KOT PANTOLON VE PANTOLON', 'kot-pantolon-ve-pantolon', { kategoriler: ['jean', 'pantolon'] }),
+    t('KAZAKLAR VE SWEATSHİRTLER', 'kazaklar-ve-sweatshirtler', { kategoriler: ['kazak-hirka', 'sweatshirt'] }),
+    t('TİŞÖRTLER VE ÜSTLER', 'tisortler-ve-ustler', { kategoriler: ['tisort', 'top-ve-body', 'gomlek-bluz'] }),
+    t('ELBİSE VE TULUM', 'elbise-ve-tulum', { kategoriler: ['elbise-ve-tulum'] }),
+    t('AYAKKABI', 'ayakkabi', { kategoriler: ['ayakkabi'] }),
+    t('ÇANTA - AKSESUAR', 'canta-aksesuar', { kategoriler: ['canta-ve-cuzdan', 'aksesuar'] })
+  ],
+
+  'kadin/party-series': [t('LOOKBOOK', 'lookbook'), t('CAMPAIGN', 'campaign')],
+
+  'kadin/ozel-fiyatlar': [
+    t('TOP', 'top', { kategoriler: KADIN_UST }),
+    t('ALT GİYİM', 'alt-giyim', { kategoriler: KADIN_ALT }),
+    t('AYAKKABI', 'ayakkabi', { kategoriler: ['ayakkabi'] })
+  ],
+
+  'kadin/ceket': [
+    t('SUNİ DERİ', 'suni-deri'),
+    t('ŞİŞME MONT', 'sisme-mont'),
+    t('SUNİ KÜRKLÜ', 'suni-kurklu'),
+    t('CEKET', 'ceket'),
+    t('TRENÇKOT', 'trenckot'),
+    t('KABAN', 'kaban'),
+    t('BLAZER', 'blazer'),
+    t('DENİM', 'denim')
+  ],
+
+  'kadin/mont': [t('TRENÇKOT', 'trenckot'), t('KABAN', 'kaban')],
+
+  'kadin/pantolon': [
+    t('PETİTE & TALL', 'petite-tall'),
+    t('JOGGERS', 'joggers'),
+    t('ÖZEL DİKİM', 'ozel-dikim'),
+    t('KETEN ETKİSİ', 'keten-etkisi'),
+    t('ŞALVAR | BARREL', 'salvar-barrel'),
+    t('KAPRİ', 'kapri'),
+    t('JEAN', 'jean-pantolon', { kategoriler: ['jean'] }),
+    t('COMBO WINS %', 'combo-wins')
+  ],
+
+  'kadin/jean': [
+    t('BOOTCUT | PALAZZO', 'bootcut-palazzo'),
+    t('WİDE LEG', 'wide-leg'),
+    t('BAGGY', 'baggy'),
+    t('BARREL | BALLOON', 'barrel-balloon'),
+    t('STRAİGHT', 'straight'),
+    t('SKİNNY', 'skinny'),
+    t('LOW WAİST', 'low-waist'),
+    t('MİD WAİST', 'mid-waist'),
+    t('YÜKSEK BEL', 'yuksek-bel'),
+    t('PETİTE & TALL', 'petite-tall')
+  ],
+
+  'kadin/kazak-hirka': [
+    t('KAZAK', 'kazak'),
+    t('HIRKA', 'hirka'),
+    t('BOĞAZLI YAKA', 'bogazli-yaka'),
+    t('ÇİZGİLİ', 'cizgili'),
+    t('YÜN', 'yun')
+  ],
+
+  'kadin/sweatshirt': [
+    t('KAPÜŞONLU', 'kapusonlu'),
+    t('FERMUARLI', 'fermuarli'),
+    t('BASKILI', 'baskili'),
+    t('COLLABORATIONS®', 'collaborations'),
+    t('COMBO WINS %', 'combo-wins')
+  ],
+
+  'kadin/tisort': [
+    t('UZUN KOLLU', 'uzun-kollu'),
+    t('KISA KOLLU', 'kisa-kollu'),
+    t('BASİCS', 'basics'),
+    t('ÇİZGİLİ', 'cizgili'),
+    t('BASKILI', 'baskili'),
+    t('MÜZİK & LİSANSLAR', 'muzik-lisanslar'),
+    t('COMBO WINS %', 'combo-wins')
+  ],
+
+  'kadin/top-ve-body': [
+    t('TOP', 'top'),
+    t('BODY', 'body'),
+    t('DANTEL', 'dantel'),
+    t('ABİYE', 'abiye'),
+    t('UZUN KOLLU', 'uzun-kollu'),
+    t('KISA KOLLU', 'kisa-kollu'),
+    t('COMBO WINS %', 'combo-wins')
+  ],
+
+  'kadin/elbise-ve-tulum': [
+    t('MİNİ', 'mini'),
+    t('UZUN', 'uzun'),
+    t('ABİYE', 'abiye'),
+    t('SİYAH ELBİSELER', 'siyah-elbiseler'),
+    t('BASKILI', 'baskili')
+  ],
+
+  'kadin/capris-ve-sort': [
+    t('KAPRİ', 'kapri'),
+    t('JEAN ŞORT', 'jean-sort'),
+    t('MİNİ ŞORT', 'mini-sort'),
+    t('SKORT', 'skort'),
+    t('DENİM', 'denim')
+  ],
+
+  'kadin/bsk-teen': [
+    t('PANTOLON VE JEAN', 'pantolon-ve-jean'),
+    t('T-SHİRT VE SWEATSHİRT', 'tisort-ve-sweatshirt'),
+    t('CEKET', 'ceket'),
+    t('TRİKO', 'triko'),
+    t('AYAKKABI', 'ayakkabi'),
+    t('ACCESSORİES', 'accessories')
+  ],
+
+  'kadin/ayakkabi': [
+    t('ÇİZME', 'cizme'),
+    t('BOT', 'bot'),
+    t('BABET', 'babet'),
+    t('MOKASEN', 'mokasen'),
+    t('SPOR AYAKKABI', 'spor-ayakkabi'),
+    t('TOPUKLU AYAKKABI', 'topuklu-ayakkabi'),
+    t('DÜZ AYAKKABI', 'duz-ayakkabi'),
+    t('SANDALET', 'sandalet')
+  ],
+
+  'kadin/canta-ve-cuzdan': [t('ÇANTA', 'canta'), t('CÜZDAN', 'cuzdan')],
+
+  'kadin/aksesuar': [
+    t('ÇANTA', 'canta'),
+    t('KEMER', 'kemer'),
+    t('GÖZLÜK', 'gozluk'),
+    t('BİJUTERİ', 'bijuteri'),
+    t('ATKİLAR', 'atkilar'),
+    t('ŞAPKA VE BERE', 'sapka-ve-bere'),
+    t('ÇORAPLAR', 'coraplar'),
+    t('SAÇ AKSESUARI', 'sac-aksesuari'),
+    t('TELEFON AKSESUARLARI', 'telefon-aksesuarlari'),
+    t('KOLYE', 'kolye'),
+    t('KÜPE', 'kupe'),
+    t('BİLEZİKLER VE SAATLER', 'bilezikler-ve-saatler'),
+    t('CÜZDAN', 'cuzdan'),
+    t('EAU DE TOİLETTE', 'eau-de-toilette')
+  ],
+
+  'kadin/cok-satanlar': [
+    t('PANTOLON VE JEAN', 'pantolon-ve-jean', { kategoriler: ['pantolon', 'jean'] }),
+    t('CEKET VE BLAZER', 'ceket-ve-blazer', { kategoriler: ['ceket', 'mont', 'suni-kurk'] }),
+    t('ELBİSE VE TULUM', 'elbise-ve-tulum', { kategoriler: ['elbise-ve-tulum'] }),
+    t('SWEATSHİRT - KAZAK', 'sweatshirt-kazak', { kategoriler: ['sweatshirt', 'kazak-hirka'] }),
+    t('TİŞÖRT', 'tisort', { kategoriler: ['tisort', 'top-ve-body'] }),
+    t('ETEK - ŞORT', 'etek-sort', { kategoriler: ['etek', 'capris-ve-sort'] }),
+    t('AYAKKABILAR', 'ayakkabilar', { kategoriler: ['ayakkabi'] }),
+    t('ÇANTA - AKSESUAR', 'canta-aksesuar', { kategoriler: ['canta-ve-cuzdan', 'aksesuar'] })
+  ],
+
+  'kadin/bershka-active': [t('THE COLLECTION', 'the-collection')],
+
+  'kadin/juicy-couture-x-bershka': [t('KOLEKSİYON', 'koleksiyon'), t('JUICY TV', 'juicy-tv')],
+
+  'kadin/collaborations': [
+    t('JUICY COUTURE X BERSHKA', 'juicy-couture-x-bershka'),
+    t('MUSİC', 'music'),
+    t('CARTOONS', 'cartoons'),
+    t('SPİDER-MAN', 'spider-man'),
+    t('ED HARDY X BERSHKA', 'ed-hardy-x-bershka'),
+    t('ARIES X BERSHKA', 'aries-x-bershka')
+  ]
+}
+
+// Bir ürün seçili sekmeye giriyor mu?
+export function sekmeUyar(urun: Urun, sekme: AltSekme) {
+  if (sekme.kategoriler) return sekme.kategoriler.includes(urun.kategori)
+  if (sekme.indirimli) return !!urun.eskiFiyat
+  return !!urun.alt?.includes(sekme.slug)
+}

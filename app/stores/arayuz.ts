@@ -1,0 +1,60 @@
+import { defineStore } from 'pinia'
+import type { Urun } from '~/types/urun'
+import type { SepetKalemi } from '~/stores/sepet'
+
+export type HesapGorunumu = 'giris' | 'kayit' | 'unuttum'
+export type MenuAnahtari = 'kadin' | 'erkek' | 'influencers'
+
+export interface SilinenOge {
+  tur: 'sepet' | 'favori'
+  gorsel: string
+  kalem?: SepetKalemi
+  urunId?: number
+}
+
+export const useArayuzStore = defineStore('arayuz', {
+  state: () => ({
+    hesapPaneli: false,
+    gorunum: 'giris' as HesapGorunumu,
+    aramaPaneli: false,
+    menuPaneli: null as MenuAnahtari | null,
+    sepetPaneli: false,
+    eklenen: null as { urun: Urun; beden: string } | null,
+    silindi: null as SilinenOge | null
+  }),
+
+  actions: {
+    hesapAc(gorunum: HesapGorunumu = 'giris') {
+      this.gorunum = gorunum
+      this.hesapPaneli = true
+    },
+    hesapKapat() {
+      this.hesapPaneli = false
+    },
+    aramaAc() {
+      this.aramaPaneli = true
+    },
+    aramaKapat() {
+      this.aramaPaneli = false
+    },
+    menuAc(anahtar: MenuAnahtari) {
+      this.menuPaneli = anahtar
+    },
+    menuKapat() {
+      this.menuPaneli = null
+    },
+    sepetPaneliAc(urun: Urun, beden: string) {
+      this.eklenen = { urun, beden }
+      this.sepetPaneli = true
+    },
+    sepetPaneliKapat() {
+      this.sepetPaneli = false
+    },
+    silindiGoster(oge: SilinenOge) {
+      this.silindi = oge
+    },
+    silindiKapat() {
+      this.silindi = null
+    }
+  }
+})

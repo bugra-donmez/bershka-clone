@@ -1,0 +1,78 @@
+# Bershka Klon Projesi
+
+Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akışı orijinaline birebir yakın bir klonu. Kapsam: ürün keşfinden ödeme adımlarına ve sipariş takibine kadar çalışan bir site. Gerçek ödeme alınmaz.
+
+## Teknoloji
+
+- Nuxt 3, TypeScript, Vue 3 (`<script setup>`)
+- Durum yönetimi: Pinia + pinia-plugin-persistedstate
+- Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
+- Sunucu tarafı: Nuxt `server/api` (Nitro)
+- Stil: düz CSS, bileşen başına `<style scoped>`. UI kütüphanesi kullanılmaz.
+- Font: Inter (Bershka'nın Whyte fontu lisanslıdır)
+- Görseller: şimdilik placehold.co
+
+Kapsam dışı: mobil uyum, gerçek ödeme entegrasyonu.
+
+## Komutlar
+
+- `npm run dev`: geliştirme sunucusu (`localhost:3000`)
+- `npx nuxi prepare`: Nuxt tiplerini ve bileşen listesini yeniler. Yeni dosya veya klasör eklendikten sonra çalıştırılır.
+- `npx nuxi typecheck`: tip denetimi
+
+## Klasör yapısı
+
+- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`.
+- `app/layouts`: `default.vue` (header, paneller, footer) ve `odeme.vue` (sade ödeme çerçevesi).
+- `app/components`: panel bileşenleri (`AccountPanel`, `SearchOverlay`, `MenuPanel`, `CartAddedPanel`, `SidePanel`), ürün bileşenleri (`ProductCard`, `ProductSlider`, `StockBalloon`, `StockModal`), sepet bileşenleri (`CartTabs`, `DeletedToast`, `RecommendStrip`), ödeme adımları (`CheckoutDelivery`, `CheckoutAddress`, `CheckoutPayment`, `CheckoutCardForm`, `CheckoutReview`, `CheckoutSummary`), hesap bileşenleri (`QrSahte`, `FormAlan`, `FormSecim`).
+- `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
+- `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`).
+- `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`.
+- `app/assets/css/main.css`: global tasarım değişkenleri (renk, yazı, boşluk, header yüksekliği).
+- `server/api/urunler`: ürün uç noktaları.
+- `server/utils`: `urunler.ts` (ürün kayıtları) ve `urun-detay.ts` (model bazlı ayrıntılar).
+
+## Veri modeli
+
+- Her renk ayrı bir ilan kaydıdır. Aynı ürünün renkleri `model` alanıyla birbirine bağlanır ve `kardesler` listesinde yer alır.
+- Ürüne ait her bilgi kayıtta durur: boylar, tükenen bedenler ve boylar, ölçü tablosu, bileşim, bakım, üretim yeri, model boyu, referans kodu.
+- Sayfalar bu bilgileri hesaplamaz, yalnızca kayıttakini çizer. Bir alan yoksa ilgili bölüm sayfada gösterilmez.
+- Model bazlı ayrıntılar `server/utils/urun-detay.ts` içindeki `MODEL_DETAY` tablosundan düzenlenir. Sayfa koduna dokunmak gerekmez.
+- Ürünler şu an dosyadan sunulur (`/api/urunler`). Firestore'a taşınması planlanan bir sonraki aşamadır.
+
+## Firestore
+
+Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı kullanıcının uid'si) ve `siparisler` (`kullaniciId` alanına göre). Güvenlik kuralları her kullanıcıyı yalnızca kendi verisine erişecek şekilde sınırlar. Yeni bir koleksiyon eklenirse kurallar da birlikte güncellenir.
+
+## Kod kuralları
+
+- Değişken, dosya ve arayüz metinleri Türkçedir. Başlıklar Bershka'daki gibi büyük harfle gösterilir ve `toLocaleUpperCase('tr')` kullanılır.
+- Fiyatlar her yerde `fiyatYaz()` ile `1.299,00 TL` biçiminde yazılır.
+- Renk, boşluk ve ölçü değerleri mümkün olduğunca `main.css` içindeki CSS değişkenlerinden alınır.
+- Yeni bileşen `app/components` içine eklenir. Nuxt otomatik içe aktarma kullanıldığı için içe aktarma satırı yazılmaz.
+- Paneller (`SidePanel`) ve açılır pencereler ortak bileşenlerle kurulur. Aynı yapı yeniden yazılmaz.
+
+## Çalışma kuralları
+
+1. Bershka'nın görmediğin bir ekranını tahmin etme. Referans görüntü iste. Referans görüntüler `referans/` klasöründedir.
+2. Büyük bir değişiklikten önce ne yapacağını kısaca açıkla, sonra uygula.
+3. Her değişiklikten sonra tip denetimini çalıştır ve sonucu bildir.
+4. `.env` dosyasını okuma, düzenleme ve içeriğini yazma.
+5. Kişisel bilgi (ad, e-posta, telefon, adres, kimlik) kullanma. Örnek veride uydurma değerler kullan.
+6. Mevcut davranışı bozmadan ilerle. Değişiklikler küçük ve geri alınabilir olsun.
+
+## Durum
+
+Tamamlananlar: giriş ve kayıt paneli, parola sıfırlama, arama katmanı, menü paneli, sepete eklendi paneli, ürün kartı, kategori sayfası (alt sekmeler, filtre, sonsuz kaydırma, görünüm düğmesi), ürün detay sayfası (galeri, beden kılavuzu, boylar, stok balonu, mağaza penceresi, bilgi panelleri), Firestore'a bağlı sepet, favori ve sipariş, ödeme akışı, sipariş alındı sayfası, hesap sayfaları, footer, ana sayfa.
+
+## Yol haritası
+
+Öncelik sırasıyla:
+
+1. **Doğrulama:** Siteyi baştan sona çalıştır (ürün seçimi, sepet, ödeme adımları, sipariş, hesap sayfaları). Konsol ve tip hatalarını gider.
+2. **Görsel uyum:** Font, yazı boyutları, boşluklar ve renkler Bershka'nın ölçülerine göre ayarlanır. Ölçüler referans görüntülerden veya geliştirici araçlarından alınır.
+3. **Eksik sayfa ve durumlar:** COMBO WINS % bannerı, TÜKENDİ durumu, özel sayfalar (BERSHKA MUSIC, MMBRS, YARDIM).
+4. **Gerçek içerik:** Ürün görselleri ve videolar `public/` altından yol olarak okunur.
+5. **Teslim hazırlığı:** Git geçmişi, GitHub deposu, son kontrol.
+6. **Veri katmanı:** Ürünlerin Firestore'a taşınması ve ilan oluşturma formu.
+7. **Yapı:** Bileşenlerin Atomic Design'a göre klasörlenmesi (hocanın beklentisi netleşince).

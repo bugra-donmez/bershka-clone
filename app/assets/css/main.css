@@ -1,0 +1,111 @@
+:root {
+  /* Renkler */
+  --renk-ana: #000;
+  --renk-zemin: #fff;
+  --renk-yazi-soluk: #666;
+  --renk-kenar: #e5e5e5;
+  --renk-kenar-koyu: #ccc;
+  --renk-gorsel-zemin: #f0f0f0;
+  --renk-hata: #d00;
+  --renk-mavi: #1a1ab4;
+  --renk-yesil: #00875f;
+  
+
+  /* Yazı */
+  --font-ana: 'Inter', Arial, Helvetica, sans-serif;
+  --yazi-kucuk: 12px;
+  --yazi-normal: 14px;
+  --yazi-buyuk: 18px;
+  --harf-araligi: 1px;
+
+  /* Boşluklar */
+  --bosluk-s: 8px;
+  --bosluk-m: 16px;
+  --bosluk-l: 24px;
+  --bosluk-xl: 32px;
+
+  /* Ölçüler */
+  --header-yukseklik: 40px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ana);
+  font-size: var(--yazi-normal);
+  color: var(--renk-ana);
+  background: var(--renk-zemin);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ---- Ödeme akışı ortak stilleri ---- */
+.ck-adim {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ck-baslik {
+  margin: 0 0 22px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.ck-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 48px 0 40px;
+}
+
+.ck-geri {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #000;
+  cursor: pointer;
+}
+
+.ck-devam {
+  min-width: 96px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0 18px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+}
+
+.ck-devam:disabled {
+  background: #bdbdbd;
+  cursor: default;
+}

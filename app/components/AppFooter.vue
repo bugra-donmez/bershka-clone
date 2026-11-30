@@ -1,0 +1,277 @@
+<script setup lang="ts">
+const route = useRoute()
+const yil = new Date().getFullYear()
+
+const kadin = computed(() => route.path.startsWith('/kadin'))
+
+const kategoriler = computed(() =>
+  kadin.value
+    ? [
+        { ad: 'CEKET', yol: '/kadin/ceket' },
+        { ad: 'ELBİSE VE TULUM', yol: '/kadin/elbise-ve-tulum' },
+        { ad: 'JEAN', yol: '/kadin/jean' },
+        { ad: 'PANTOLON', yol: '/kadin/pantolon' },
+        { ad: 'TİŞÖRT', yol: '/kadin/tisort' },
+        { ad: 'SWEATSHIRT', yol: '/kadin/sweatshirt' },
+        { ad: 'AYAKKABI', yol: '/kadin/ayakkabi' }
+      ]
+    : [
+        { ad: 'CEKET', yol: '/erkek/ceket' },
+        { ad: 'JEAN', yol: '/erkek/jean' },
+        { ad: 'PANTOLON', yol: '/erkek/pantolon' },
+        { ad: 'TİŞÖRT', yol: '/erkek/tisort' },
+        { ad: 'SWEATSHIRT', yol: '/erkek/sweatshirt' },
+        { ad: 'T-SHİRT VE POLO YAKA T-SHİRT', yol: '/erkek/tisort' },
+        { ad: 'AYAKKABI', yol: '/erkek/ayakkabi' }
+      ]
+)
+
+const yardim = [
+  'ONLİNE SATIN AL',
+  'ÖDEMELER',
+  'GÖNDERİLER VE SİPARİŞ TAKİBİ',
+  'İADELER',
+  'MİSAFİR OLARAK İADE ET',
+  'HEDİYE KARTI',
+  'MAĞAZA FİŞİ ARA',
+  'MİSAFİR OLARAK SATIN ALIN',
+  'BERSHKA MMBRS',
+  'MAĞAZADA WİFİ BAĞLANTISI',
+  'KULLANICI KAYDIMI SİL'
+]
+
+const biz = ['BERSHKA HAKKINDA', 'BİZİMLE ÇALIŞ', 'MAĞAZALARIMIZ']
+
+const sosyal = ['IG', 'FB', 'X', 'TT', 'SC', 'YT', 'PN', 'SP']
+
+const yasal = [
+  'SATIN ALMA ŞARTLARI VE KOŞULLARI',
+  '#BERSHKASTYLE ŞARTLAR VE KOŞULLARI',
+  'GİZLİLİK POLİTİKASI',
+  'ÇEREZLER POLİTİKASI',
+  'RESMİ ŞİRKET DATALARI',
+  'ÇEREZ AYARLARI',
+  'SİTE HARİTASI',
+  'INDİTEX GROUP MODERN SLAVERY AND HUMAN TRAFFICKING İN SUPPLY CHAIN STATEMENT 2025',
+  'YAPAY ZEKA KULLANIMI'
+]
+</script>
+
+<template>
+  <footer class="footer">
+    <div class="ust">
+      <div class="yardim-kutu">
+        <h3>YARDIMA İHTİYACIN VAR MI?</h3>
+
+        <a href="#" class="whatsapp" @click.prevent>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.8-1z" />
+          </svg>
+          WHATSAPP
+        </a>
+
+        <div class="iletisim">
+          <p class="baslik soluk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="13" />
+              <path d="M8 21l3-4" />
+            </svg>
+            SOHBETİ BAŞLAT
+            <span class="dis">SERVİS DIŞI</span>
+          </p>
+          <p class="saat">PAZARTESİ İLE CUMA ARASI VE 10:00 İLE 18:00 ARASI.</p>
+        </div>
+
+        <div class="iletisim">
+          <p class="baslik soluk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 3l3 4-2 2a12 12 0 006 6l2-2 4 3-1 3a3 3 0 01-3 1A16 16 0 013 7a3 3 0 011-3z" />
+            </svg>
+            ARA 00800 448828852
+            <span class="dis">SERVİS DIŞI</span>
+          </p>
+          <p class="saat">PAZARTESİ İLE CUMA ARASI VE 10:00 İLE 17:00 ARASI.</p>
+        </div>
+      </div>
+
+      <div class="kolon">
+        <h3>YARDIM</h3>
+        <a v-for="y in yardim" :key="y" href="#" @click.prevent>{{ y }}</a>
+      </div>
+
+      <div class="kolon">
+        <h3>WE ARE BERSHKA</h3>
+        <a v-for="b in biz" :key="b" href="#" @click.prevent>{{ b }}</a>
+      </div>
+
+      <div class="kolon">
+        <h3>İLGİNİ ÇEKEBİLİR</h3>
+        <NuxtLink v-for="k in kategoriler" :key="k.ad" :to="k.yol">{{ k.ad }}</NuxtLink>
+      </div>
+
+      <div class="sosyal">
+        <a v-for="s in sosyal" :key="s" href="#" :aria-label="s" @click.prevent>{{ s }}</a>
+      </div>
+    </div>
+
+    <div class="alt">
+      <div class="yasal">
+        <a v-for="y in yasal" :key="y" href="#" @click.prevent>{{ y }}</a>
+      </div>
+
+      <div class="sag">
+        <span class="dil">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+          </svg>
+          TURKEY | TÜRKÇE
+        </span>
+        <span>© {{ yil }} BERSHKA</span>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.footer {
+  margin-top: 0;
+  border-top: 1px solid var(--renk-kenar);
+  color: #000;
+}
+
+.ust {
+  display: grid;
+  grid-template-columns: 564fr 361fr 288fr 367fr 260fr;
+  padding: 56px 40px 36px;
+}
+
+h3 {
+  margin: 0 0 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.kolon a {
+  display: block;
+  font-size: 13px;
+  line-height: 42px;
+  color: #000;
+  text-decoration: none;
+}
+
+.kolon a:hover,
+.yasal a:hover {
+  text-decoration: underline;
+}
+
+.yardim-kutu {
+  max-width: 417px;
+  padding-right: 20px;
+}
+
+.whatsapp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 10px 0 16px;
+  border-bottom: 1px solid var(--renk-kenar);
+  font-size: 13px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+}
+
+.iletision,
+.iletisim {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--renk-kenar);
+  margin-bottom: 16px;
+}
+
+.iletisim .baslik {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.soluk {
+  color: #999;
+}
+
+.dis {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a8741a;
+}
+
+.saat {
+  margin: 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.sosyal {
+  display: grid;
+  grid-template-columns: repeat(5, 30px);
+  gap: 20px;
+  align-content: start;
+  justify-content: start;
+}
+
+.sosyal a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alt {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 26px 40px 34px;
+  border-top: 1px solid var(--renk-kenar);
+}
+
+.yasal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 25px;
+  max-width: 1100px;
+}
+
+.yasal a {
+  font-size: 12px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+}
+
+.sag {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dil {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+</style>
