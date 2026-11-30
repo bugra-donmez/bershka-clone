@@ -9,13 +9,21 @@ const route = useRoute()
 
 const siparis = ref<Siparis | null>(null)
 const yuklendi = ref(false)
+const hata = ref(false)
 
 watch(
   () => kullaniciStore.kullanici,
   async (k) => {
     if (!k) return
-    siparis.value = await siparisStore.tekSiparis(route.params.id as string)
-    yuklendi.value = true
+    hata.value = false
+    try {
+      siparis.value = await siparisStore.tekSiparis(route.params.id as string)
+    } catch (e) {
+      console.error('Sipariş yüklenemedi:', e)
+      hata.value = true
+    } finally {
+      yuklendi.value = true
+    }
   },
   { immediate: true }
 )
@@ -24,6 +32,7 @@ watch(
 <template>
   <div class="sayfa">
     <p v-if="!yuklendi" class="soluk">Yükleniyor...</p>
+    <p v-else-if="hata" class="soluk">Sipariş yüklenemedi.</p>
     <p v-else-if="!siparis" class="soluk">Sipariş bulunamadı.</p>
 
     <div v-else>
