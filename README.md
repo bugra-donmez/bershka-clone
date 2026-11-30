@@ -1,75 +1,75 @@
-# Nuxt Minimal Starter
+# Bershka Klonu
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Bershka e-ticaret sitesinin ders projesi olarak hazırlanmış bir klonu. Ürün keşfinden ödeme adımlarına ve sipariş takibine kadar çalışır. **Gerçek ödeme alınmaz.** Kart bilgisi girilmemelidir.
 
-## Setup
+## Yasal not
 
-Make sure to install dependencies:
+Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grubu ile hiçbir bağlantısı, onayı ya da ortaklığı yoktur. Bershka adı, logosu ve tasarımı ile ürün, marka ve karakter adları ilgili hak sahiplerine aittir. Projede orijinal fotoğraf, video, logo ya da site kodu kullanılmamıştır. Görseller örnek (placeholder) görsellerdir. Proje ticari amaçla kullanılamaz ve yayınlanamaz.
+
+## Yığın
+
+- Nuxt 3, Vue 3 (`<script setup>`), TypeScript
+- Durum yönetimi: Pinia + pinia-plugin-persistedstate
+- Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
+- Sunucu tarafı: Nuxt `server/api` (Nitro)
+- Stil: düz CSS, bileşen başına `<style scoped>` (UI kütüphanesi yok)
+- Font: Inter, görseller: placehold.co
+
+## Özellikler
+
+- Giriş, kayıt ve parola sıfırlama
+- Arama katmanı ve menü paneli
+- Kadın ve erkek kategori sayfaları (alt sekmeler, filtre, sonsuz kaydırma)
+- Ürün detay sayfası (galeri, beden kılavuzu, stok bilgisi, mağaza penceresi)
+- Sepet ve favoriler (giriş yapınca Firestore'da saklanır)
+- Ödeme akışı: gönderi yöntemi, adres, ödeme yöntemi, sipariş özeti
+- Sipariş alındı sayfası ve hesap sayfaları (siparişler, iadeler, bakiye, bilgilerim)
+
+## Kurulum
+
+Gereksinim: Node.js 20 veya üzeri.
+
+1. Bağımlılıkları yükle:
+
+   ```bash
+   npm install
+   ```
+
+2. `.env.example` dosyasını `.env` olarak kopyala:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Windows komut isteminde: `copy .env.example .env`
+
+   Değerleri Firebase konsolunda **Project settings → Your apps** altında web uygulamasının yapılandırma kodundan alıp `.env` içine yaz. `.env` dosyası Git'e eklenmez, paylaşma.
+
+3. Firebase konsolunda Authentication'da e-posta/parola girişini aç ve Firestore veritabanını oluştur. Firestore'da **Rules** sekmesine `firestore.rules` dosyasının içeriğini yapıştırıp yayınla. Bu dosya depoda belge olarak durur, kendiliğinden yayınlanmaz.
+
+## Çalıştırma
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Geliştirme sunucusu `http://localhost:3000` adresinde açılır.
 
-Build the application for production:
+Tip denetimi:
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npx nuxi typecheck
 ```
 
-Locally preview production build:
+## Test için
 
-```bash
-# npm
-npm run preview
+Ödeme sayfasında deneme amacıyla `4242 4242 4242 4242` kart numarası kullanılabilir. Hiçbir ödeme alınmaz, kart bilgisi saklanmaz.
 
-# pnpm
-pnpm preview
+## Notlar
 
-# yarn
-yarn preview
+- Ürünler şu an dosyadan sunulur (`/api/urunler`).
+- Mobil uyum ve gerçek ödeme entegrasyonu kapsam dışıdır.
 
-# bun
-bun run preview
-```
+## Geliştirme süreci
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Proje önce bir sohbet asistanıyla adım adım kuruldu, sonrasında Claude Code ile proje klasöründe geliştirildi (tip denetimi, hata düzeltmeleri, belgeler). Değişiklikler `git` geçmişinde küçük commit'lerle izlenebilir.
