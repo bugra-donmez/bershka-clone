@@ -23,12 +23,14 @@ type Kayit = Omit<Urun, 'tukenBedenler' | 'renkSayisi' | 'kardesler'> & {
 
 // Kayıttan okuma sırasında türetilen alanlar: tukenBedenler, renkSayisi, kardesler.
 function urunUret(k: Kayit, ayniModel: Kayit[]): Urun {
-  const stok = k.stok ?? {}
+  const { stok: ham, ...kayit } = k
+  const stok = ham ?? {}
   const bedenler = k.bedenler ?? []
   const kardesler = [...ayniModel].sort((a, b) => a.id - b.id)
 
+  // Ham stok istemciye gitmez; arayüz yalnızca türetilen tukenBedenler'i kullanır
   return {
-    ...k,
+    ...kayit,
     alt: k.alt ?? [],
     gorseller: k.gorseller ?? [],
     bedenler,

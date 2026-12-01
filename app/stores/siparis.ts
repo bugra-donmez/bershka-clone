@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { addDoc, collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, query, runTransaction, where } from 'firebase/firestore'
 import type { SepetKalemi } from '~/stores/sepet'
 
 export interface Adres {
@@ -56,6 +56,14 @@ export interface SiparisGirdisi {
   odeme: OdemeKaydi
 }
 
+// Sipariş sırasında bir bedenin stoğu yetmediğinde fırlatılır
+export class StokYetersiz extends Error {
+  constructor(public urunId: number, public urunAd: string, public beden: string) {
+    super(`Stokta yok: ${urunAd} (${beden})`)
+    this.name = 'StokYetersiz'
+  }
+}
+
 export const useSiparisStore = defineStore('siparis', {
   state: () => ({
     siparisler: [] as Siparis[],
@@ -94,8 +102,42 @@ export const useSiparisStore = defineStore('siparis', {
         durum: 'Hazırlanıyor'
       }
 
-      const kayit = await addDoc(collection($db, 'siparisler'), veri)
-      return kayit.id
+      // Kalemleri ürün numarasına göre grupla: her ürün dokümanı bir kez okunur ve bir kez yazılır
+      const gruplar = new Map<number, SepetKalemi[]>()
+      for (const k of g.kalemler) {
+        gruplar.set(k.urun.id, [...(gruplar.get(k.urun.id) ?? []), k])
+      }
+
+      return await runTransaction($db, async (tx) => {
+        // 1) Önce tüm okumalar. Stok her zaman Firestore'daki güncel dokümandan gelir.
+        const okunanlar = await Promise.all(
+          [...gruplar.entries()].map(async ([id, kalemler]) => {
+            const ref = doc($db, 'urunler', String(id))
+            return { ref, kalemler, snap: await tx.get(ref) }
+          })
+        )
+
+        // 2) Kontrol ve yeni stok haritaları. Burada hata fırlarsa hiçbir şey yazılmaz.
+        const guncellemeler = okunanlar.map(({ ref, kalemler, snap }) => {
+          const stok: Record<string, number> = { ...(snap.exists() ? snap.data().stok : {}) }
+          for (const k of kalemler) {
+            const mevcut = stok[k.beden] ?? 0
+            if (!snap.exists() || mevcut < k.adet) {
+              throw new StokYetersiz(k.urun.id, k.urun.ad, k.beden)
+            }
+            stok[k.beden] = mevcut - k.adet
+          }
+          return { ref, stok }
+        })
+
+        // 3) Yazmalar: stok haritası bütün olarak, sonra sipariş
+        for (const { ref, stok } of guncellemeler) {
+          tx.update(ref, { stok })
+        }
+        const siparisRef = doc(collection($db, 'siparisler'))
+        tx.set(siparisRef, veri)
+        return siparisRef.id
+      })
     },
 
     async siparisleriGetir() {
