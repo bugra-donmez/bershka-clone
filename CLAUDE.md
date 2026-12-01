@@ -30,15 +30,15 @@ Kapsam dışı: mobil uyum, gerçek ödeme entegrasyonu.
 - `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`.
 - `app/assets/css/main.css`: global tasarım değişkenleri (renk, yazı, boşluk, header yüksekliği).
 - `server/api/urunler`: ürün uç noktaları.
-- `server/utils`: `urunler.ts` (ürün kayıtları) ve `urun-detay.ts` (model bazlı ayrıntılar).
+- `server/utils`: `firestore.ts` (sunucuda Firestore okuması; `kardesler`, `renkSayisi`, `tukenBedenler` okuma sırasında üretilir).
 
 ## Veri modeli
 
 - Her renk ayrı bir ilan kaydıdır. Aynı ürünün renkleri `model` alanıyla birbirine bağlanır ve `kardesler` listesinde yer alır.
-- Ürüne ait her bilgi kayıtta durur: boylar, tükenen bedenler ve boylar, ölçü tablosu, bileşim, bakım, üretim yeri, model boyu, referans kodu.
+- Ürüne ait her bilgi kayıtta durur: boylar, beden stoğu (`stok`), tükenen boylar, ölçü tablosu, bileşim, bakım, üretim yeri, model boyu, referans kodu.
 - Sayfalar bu bilgileri hesaplamaz, yalnızca kayıttakini çizer. Bir alan yoksa ilgili bölüm sayfada gösterilmez.
-- Model bazlı ayrıntılar `server/utils/urun-detay.ts` içindeki `MODEL_DETAY` tablosundan düzenlenir. Sayfa koduna dokunmak gerekmez.
-- Ürünler şu an dosyadan sunulur (`/api/urunler`). Firestore'a taşınması planlanan bir sonraki aşamadır.
+- `stok` beden → adet haritasıdır. `tukenBedenler` kayda yazılmaz, okuma sırasında stoğu 0 olan bedenlerden türetilir.
+- Ürünler Firestore'daki `urunler` koleksiyonundan okunur (`/api/urunler`, doküman adı `String(id)`). Şimdilik 2 doküman vardır (`app/utils/tohum-veri.ts`, geçici `pages/admin/tohumla.vue` ile yazılır).
 
 ## Firestore
 
