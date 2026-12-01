@@ -42,7 +42,7 @@ Kapsam dışı: mobil uyum, gerçek ödeme entegrasyonu.
 
 ## Firestore
 
-Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı kullanıcının uid'si) ve `siparisler` (`kullaniciId` alanına göre). Güvenlik kuralları her kullanıcıyı yalnızca kendi verisine erişecek şekilde sınırlar. Yeni bir koleksiyon eklenirse kurallar da birlikte güncellenir.
+Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı kullanıcının uid'si), `siparisler` (`kullaniciId` alanına göre) ve `urunler` (doküman adı `String(id)`; okuma herkese açık, yazma yönetici, giriş yapmış kullanıcı yalnızca `stok` alanını değiştirebilir). Güvenlik kuralları her kullanıcıyı yalnızca kendi verisine erişecek şekilde sınırlar. Yeni bir koleksiyon eklenirse kurallar da birlikte güncellenir.
 
 ## Kod kuralları
 
@@ -65,14 +65,18 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 
 Tamamlananlar: giriş ve kayıt paneli, parola sıfırlama, arama katmanı, menü paneli, sepete eklendi paneli, ürün kartı, kategori sayfası (alt sekmeler, filtre, sonsuz kaydırma, görünüm düğmesi), ürün detay sayfası (galeri, beden kılavuzu, boylar, stok balonu, mağaza penceresi, bilgi panelleri), Firestore'a bağlı sepet, favori ve sipariş, ödeme akışı, sipariş alındı sayfası, hesap sayfaları, footer, ana sayfa.
 
+Ürünler Firestore'daki `urunler` koleksiyonundan okunuyor (şimdilik 2 doküman: erkek Oversize Ceket id 1, kadın Crop Sweatshirt id 164). Stok beden → adet haritası olarak tutuluyor. `siparisVer` Firestore transaction'ı ile stok kontrol edip düşüyor ve siparişi aynı işlemde yazıyor. Tükenmiş ürün (tüm bedenler 0) kartta TÜKENDİ gösteriyor, ürün sayfasında GELİNCE HABER VER çıkıyor. Ürün yoksa ana sayfadaki "yeni gelenler" şeridi çizilmiyor.
+
+Sırada: iade turu (siparişte "İade et", transaction ile stok geri yazma, `hesap/iadeler` listesi, `siparisler` güncelleme kuralı). Geçici `pages/admin/tohumla.vue` iade turu bitince silinecek; o güne kadar duruyor, çünkü iade testi için stok başa alınabilmeli.
+
 ## Yol haritası
 
 Öncelik sırasıyla:
 
 1. **Doğrulama:** Siteyi baştan sona çalıştır (ürün seçimi, sepet, ödeme adımları, sipariş, hesap sayfaları). Konsol ve tip hatalarını gider.
 2. **Görsel uyum:** Font, yazı boyutları, boşluklar ve renkler Bershka'nın ölçülerine göre ayarlanır. Ölçüler referans görüntülerden veya geliştirici araçlarından alınır.
-3. **Eksik sayfa ve durumlar:** COMBO WINS % bannerı, TÜKENDİ durumu, özel sayfalar (BERSHKA MUSIC, MMBRS, YARDIM).
+3. **Eksik sayfa ve durumlar:** COMBO WINS % bannerı, özel sayfalar (BERSHKA MUSIC, MMBRS, YARDIM). TÜKENDİ durumu tamamlandı.
 4. **Gerçek içerik:** Ürün görselleri ve videolar `public/` altından yol olarak okunur.
 5. **Teslim hazırlığı:** Git geçmişi, GitHub deposu, son kontrol.
-6. **Veri katmanı:** Ürünlerin Firestore'a taşınması ve ilan oluşturma formu.
+6. **Veri katmanı:** İade turu (yukarıda), ardından kalan ürünlerin Firestore'a eklenmesi ve ilan oluşturma formu. Ürünlerin Firestore'a taşınması ve stok tamamlandı.
 7. **Yapı:** Bileşenlerin Atomic Design'a göre klasörlenmesi (hocanın beklentisi netleşince).
