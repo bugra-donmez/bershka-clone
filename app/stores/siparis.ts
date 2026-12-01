@@ -44,6 +44,7 @@ export interface Siparis {
   teslimat?: TeslimatBilgisi
   odeme?: OdemeKaydi
   durum: string
+  iadeTarihi?: string
 }
 
 export interface SiparisGirdisi {
@@ -61,6 +62,14 @@ export class StokYetersiz extends Error {
   constructor(public urunId: number, public urunAd: string, public beden: string) {
     super(`Stokta yok: ${urunAd} (${beden})`)
     this.name = 'StokYetersiz'
+  }
+}
+
+// Sipariş yoksa, kullanıcıya ait değilse ya da "Hazırlanıyor" durumunda değilse (ör. zaten iade edilmişse) fırlatılır
+export class IadeYapilamaz extends Error {
+  constructor(public siparisId: string, neden: string) {
+    super(`İade yapılamaz (${siparisId}): ${neden}`)
+    this.name = 'IadeYapilamaz'
   }
 }
 
@@ -138,6 +147,54 @@ export const useSiparisStore = defineStore('siparis', {
         tx.set(siparisRef, veri)
         return siparisRef.id
       })
+    },
+
+    // Siparişin tamamını iade eder: stok geri yazılır, durum "İade edildi" olur
+    async iadeEt(id: string) {
+      const { $db } = useNuxtApp()
+      const kullanici = useKullaniciStore().kullanici
+      if (!kullanici) throw new IadeYapilamaz(id, 'giriş yapılmamış')
+
+      await runTransaction($db, async (tx) => {
+        // 1) Önce tüm okumalar: sipariş, sonra siparişteki her ürün dokümanı (bir kez)
+        const siparisRef = doc($db, 'siparisler', id)
+        const siparisSnap = await tx.get(siparisRef)
+        if (!siparisSnap.exists()) throw new IadeYapilamaz(id, 'sipariş bulunamadı')
+
+        const siparis = siparisSnap.data() as Omit<Siparis, 'id'>
+        if (siparis.kullaniciId !== kullanici.uid) throw new IadeYapilamaz(id, 'sipariş kullanıcıya ait değil')
+        if (siparis.durum !== 'Hazırlanıyor') throw new IadeYapilamaz(id, `durum: ${siparis.durum}`)
+
+        const gruplar = new Map<number, SiparisKalemi[]>()
+        for (const k of siparis.urunler) {
+          gruplar.set(k.urunId, [...(gruplar.get(k.urunId) ?? []), k])
+        }
+
+        const okunanlar = await Promise.all(
+          [...gruplar.entries()].map(async ([urunId, kalemler]) => {
+            const ref = doc($db, 'urunler', String(urunId))
+            return { ref, kalemler, snap: await tx.get(ref) }
+          })
+        )
+
+        // 2) Yazmalar. Silinmiş ürün dokümanı atlanır, iade yine tamamlanır.
+        for (const { ref, kalemler, snap } of okunanlar) {
+          if (!snap.exists()) continue
+          const stok: Record<string, number> = { ...(snap.data().stok ?? {}) }
+          for (const k of kalemler) {
+            stok[k.beden] = (stok[k.beden] ?? 0) + k.adet
+          }
+          tx.update(ref, { stok })
+        }
+        tx.update(siparisRef, { durum: 'İade edildi', iadeTarihi: new Date().toISOString() })
+      })
+
+      // Yerel listeyi de güncelle
+      const yerel = this.siparisler.find(s => s.id === id)
+      if (yerel) {
+        yerel.durum = 'İade edildi'
+        yerel.iadeTarihi = new Date().toISOString()
+      }
     },
 
     async siparisleriGetir() {

@@ -11,22 +11,46 @@ const siparis = ref<Siparis | null>(null)
 const yuklendi = ref(false)
 const hata = ref(false)
 
+async function siparisiYukle() {
+  hata.value = false
+  try {
+    siparis.value = await siparisStore.tekSiparis(route.params.id as string)
+  } catch (e) {
+    console.error('Sipariş yüklenemedi:', e)
+    hata.value = true
+  } finally {
+    yuklendi.value = true
+  }
+}
+
 watch(
   () => kullaniciStore.kullanici,
-  async (k) => {
-    if (!k) return
-    hata.value = false
-    try {
-      siparis.value = await siparisStore.tekSiparis(route.params.id as string)
-    } catch (e) {
-      console.error('Sipariş yüklenemedi:', e)
-      hata.value = true
-    } finally {
-      yuklendi.value = true
-    }
+  (k) => {
+    if (k) siparisiYukle()
   },
   { immediate: true }
 )
+
+const iadeEdiliyor = ref(false)
+const iadeHata = ref('')
+
+async function iadeEt() {
+  if (!siparis.value) return
+  if (!confirm('Siparişin tamamı iade edilecek. Onaylıyor musun?')) return
+  iadeEdiliyor.value = true
+  iadeHata.value = ''
+  try {
+    await siparisStore.iadeEt(siparis.value.id)
+    await Promise.all([siparisiYukle(), refreshNuxtData()])
+  } catch (e) {
+    console.error('İade yapılamadı:', e)
+    iadeHata.value = e instanceof IadeYapilamaz
+      ? 'Bu sipariş iade edilemiyor.'
+      : 'İade yapılamadı, lütfen tekrar dene.'
+  } finally {
+    iadeEdiliyor.value = false
+  }
+}
 </script>
 
 <template>
@@ -36,7 +60,7 @@ watch(
     <p v-else-if="!siparis" class="soluk">Sipariş bulunamadı.</p>
 
     <div v-else>
-      <h1>SİPARİŞİN ALINDI</h1>
+      <h1>{{ siparis.durum === 'İade edildi' ? 'SİPARİŞİN İADE EDİLDİ' : 'SİPARİŞİN ALINDI' }}</h1>
       <p class="no">Sipariş no: {{ siparis.id }}</p>
 
       <div v-for="(u, i) in siparis.urunler" :key="i" class="kalem">
@@ -68,6 +92,14 @@ watch(
         <p>{{ siparis.adres.adSoyad }}</p>
         <p>{{ siparis.adres.adres }}</p>
       </div>
+
+      <p v-if="siparis.iadeTarihi" class="durum">İADE TARİHİ: {{ new Date(siparis.iadeTarihi).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) }}</p>
+      <template v-if="siparis.durum === 'Hazırlanıyor'">
+        <button type="button" class="beyaz iade" :disabled="iadeEdiliyor" @click="iadeEt">
+          {{ iadeEdiliyor ? 'İADE EDİLİYOR...' : 'İADE ET' }}
+        </button>
+        <p v-if="iadeHata" class="hata">{{ iadeHata }}</p>
+      </template>
 
       <div class="butonlar">
         <NuxtLink to="/siparislerim" class="beyaz">SİPARİŞLERİM</NuxtLink>
@@ -191,6 +223,31 @@ h1 {
 .siyah {
   background: #000;
   color: #fff;
+}
+
+.iade {
+  width: 100%;
+  margin-top: 20px;
+  background: none;
+  cursor: pointer;
+}
+
+.iade:disabled {
+  border-color: #777;
+  color: #777;
+  cursor: default;
+}
+
+.durum {
+  margin: 16px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hata {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #c00;
 }
 
 .beyaz {

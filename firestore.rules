@@ -3,13 +3,20 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Siparişler: sadece kendi siparişini oluştur ve oku
+    // Siparişler: sadece kendi siparişini oluştur ve oku.
+    // Güncelleme: yalnızca sipariş sahibi, yalnızca durum ve iadeTarihi alanları,
+    // yalnızca "Hazırlanıyor" -> "İade edildi" geçişi (iade).
     match /siparisler/{siparisId} {
       allow create: if request.auth != null
                     && request.resource.data.kullaniciId == request.auth.uid;
       allow read: if request.auth != null
                   && resource.data.kullaniciId == request.auth.uid;
-      allow update, delete: if false;
+      allow update: if request.auth != null
+                    && resource.data.kullaniciId == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['durum', 'iadeTarihi'])
+                    && resource.data.durum == 'Hazırlanıyor'
+                    && request.resource.data.durum == 'İade edildi';
+      allow delete: if false;
     }
 
     // Ürünler: okuma herkese açık. Oluşturma ve silme yalnızca yönetici.

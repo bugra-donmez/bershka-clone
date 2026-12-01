@@ -23,6 +23,27 @@ const liste = computed(() =>
 function tarihYaz(iso: string) {
   return new Date(iso).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })
 }
+
+const iadeEdilen = ref<string | null>(null)
+const iadeHata = ref<{ id: string, mesaj: string } | null>(null)
+
+async function iadeEt(id: string) {
+  if (!confirm('Siparişin tamamı iade edilecek. Onaylıyor musun?')) return
+  iadeEdilen.value = id
+  iadeHata.value = null
+  try {
+    await siparisStore.iadeEt(id)
+    await Promise.all([siparisStore.siparisleriGetir(), refreshNuxtData()])
+  } catch (e) {
+    console.error('İade yapılamadı:', e)
+    iadeHata.value = {
+      id,
+      mesaj: e instanceof IadeYapilamaz ? 'Bu sipariş iade edilemiyor.' : 'İade yapılamadı, lütfen tekrar dene.'
+    }
+  } finally {
+    iadeEdilen.value = null
+  }
+}
 </script>
 
 <template>
@@ -63,8 +84,20 @@ function tarihYaz(iso: string) {
 
         <div class="alt-satir">
           <b>{{ fiyatYaz(s.toplam) }}</b>
-          <NuxtLink :to="`/siparis-alindi/${s.id}`">DETAY</NuxtLink>
+          <div class="islemler">
+            <button
+              v-if="s.durum === 'Hazırlanıyor'"
+              type="button"
+              class="iade"
+              :disabled="iadeEdilen === s.id"
+              @click="iadeEt(s.id)"
+            >
+              {{ iadeEdilen === s.id ? 'İADE EDİLİYOR...' : 'İADE ET' }}
+            </button>
+            <NuxtLink :to="`/siparis-alindi/${s.id}`">DETAY</NuxtLink>
+          </div>
         </div>
+        <p v-if="iadeHata?.id === s.id" class="hata">{{ iadeHata.mesaj }}</p>
       </article>
     </div>
   </div>
@@ -213,5 +246,33 @@ h2 {
   font-size: 11px;
   font-weight: 700;
   color: #000;
+}
+
+.islemler {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.iade {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.iade:disabled {
+  color: #777;
+  cursor: default;
+}
+
+.hata {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #c00;
 }
 </style>
