@@ -80,7 +80,7 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulur (hocanın isteği).
 - [ ] **Faz 2:** `BaseButton` ve `BaseInput` atomlarını çıkar, en az 5 yerde kullan.
 - [ ] **Faz 3:** `BaseCheckbox` ve `BaseBadge` atomlarını çıkar, en az 5 yerde kullan.
 - [ ] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar). İsteğe bağlı: şablonların veriyi dışarıdan alması (şu an `KategoriSayfasi` kendi içinde `useFetch` yapıyor). Davranış değişecekse atla.
-- [ ] **Faz 5:** README'de "Atomic Design" bölümü ve "dosyadan sunulur" cümlesinin düzeltilmesi, bu bölümün durum güncellemesi, son kontrol. Ayrıca CLAUDE.md'deki "Klasör yapısı" ve "Durum" bölümlerini güncelle.
+- [ ] **Faz 5:** README'de "Atomic Design" bölümü (hangi bileşen hangi katmanda), "Ürünler şu an dosyadan sunulur" cümlesinin düzeltilmesi (Firestore, stok, toplu iade) ve "Ürün verisi" bölümü (ilk ürünler admin hesabıyla `/admin/tohumla` ile yazılır, `ADMIN_UID` hem sayfada hem `firestore.rules` içinde kendi UID'in olmalı). `CLAUDE.md`'deki "Klasör yapısı" ve "Durum" bölümleri güncellenir, bu geçişin ilerleme listesi kapatılır. Son kontrol.
 
 ## Veri modeli
 
