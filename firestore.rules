@@ -12,6 +12,18 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Ürünler: okuma herkese açık. Oluşturma ve silme yalnızca yönetici.
+    // Güncelleme: yönetici ya da giriş yapmış kullanıcı (yalnızca stok alanı).
+    // ADMIN_UID gerçek uid ile değiştirilir.
+    match /urunler/{urunId} {
+      allow read: if true;
+      allow create, delete: if request.auth != null
+                            && request.auth.uid == 'ROidNZeqNpc0OYWeIDNHiGQSLmr2';
+      allow update: if request.auth != null
+                    && (request.auth.uid == 'ROidNZeqNpc0OYWeIDNHiGQSLmr2'
+                        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stok']));
+    }
+
     // Sepet: doküman adı kullanıcının uid'si
     match /sepetler/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
