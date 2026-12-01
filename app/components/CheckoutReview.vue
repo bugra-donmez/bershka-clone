@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { TESLIMAT_SECENEKLERI, teslimMetni } from '~/utils/teslimat'
+import { StokYetersiz } from '~/stores/siparis'
 
 const odeme = useOdemeStore()
 const sepet = useSepetStore()
@@ -91,9 +92,16 @@ async function siparisOlustur() {
     // Sepet boşalınca sayfa "sepetin boş" göstermesin
     odeme.bitti = true
     sepet.temizle()
+    // Stok düştü: ürün verisi yenilensin
+    await refreshNuxtData().catch(() => {})
     await navigateTo(`/siparis-alindi/${id}`)
   } catch (e: any) {
-    hata.value = 'Sipariş oluşturulamadı: ' + e.message
+    if (e instanceof StokYetersiz) {
+      hata.value = `Stokta yok: ${e.urunAd} / ${e.beden}`
+      await refreshNuxtData().catch(() => {})
+    } else {
+      hata.value = 'Sipariş oluşturulamadı: ' + e.message
+    }
   } finally {
     yukleniyor.value = false
   }

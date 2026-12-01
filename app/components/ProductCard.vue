@@ -7,6 +7,7 @@ const favori = useFavoriStore()
 const panelliEkle = useSepeteEkle()
 
 const bedenAcik = ref(false)
+const tukendi = computed(() => tukendiMi(props.urun))
 
 const hedef = computed(() => `/urun/${props.urun.id}`)
 const buyukAd = computed(() => props.urun.ad.toLocaleUpperCase('tr'))
@@ -28,7 +29,7 @@ function bedenSec(beden: string) {
       <span v-if="urun.yeni" class="yeni">NEW</span>
 
       <Transition name="beden">
-        <ul v-if="bedenAcik" class="bedenler">
+        <ul v-if="bedenAcik && !tukendi" class="bedenler">
           <li v-for="b in urun.bedenler" :key="b">
             <button type="button" @click="bedenSec(b)">{{ b }}</button>
           </li>
@@ -36,8 +37,18 @@ function bedenSec(beden: string) {
       </Transition>
 
       <div class="ikonlar">
-        <button type="button" class="ikon" aria-label="Sepete ekle" @click="bedenAcik = !bedenAcik">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <button
+          type="button"
+          class="ikon"
+          :class="{ tukendi }"
+          :aria-label="tukendi ? 'Tükendi' : 'Sepete ekle'"
+          @click="!tukendi && (bedenAcik = !bedenAcik)"
+        >
+          <svg v-if="tukendi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" />
+            <path d="M3 6l9 7 9-7" />
+          </svg>
+          <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 8h14l-1 13H6L5 8z" />
             <path d="M9 8V6a3 3 0 016 0v2" />
           </svg>
@@ -69,8 +80,9 @@ function bedenSec(beden: string) {
       <p class="ad">{{ buyukAd }}</p>
 
       <p class="fiyat-satir">
-        <span class="fiyat" :class="{ indirim: urun.eskiFiyat }">{{ fiyatYaz(urun.fiyat) }}</span>
+        <span class="fiyat" :class="{ indirim: urun.eskiFiyat, tukendi: tukendi && !urun.eskiFiyat }">{{ fiyatYaz(urun.fiyat) }}</span>
         <span v-if="urun.eskiFiyat" class="eski">{{ fiyatYaz(urun.eskiFiyat) }}</span>
+        <span v-if="tukendi" class="tukendi-yazi">TÜKENDİ</span>
       </p>
 
       <p class="renk">{{ urun.renkSayisi }} RENK</p>
@@ -225,6 +237,22 @@ img {
   padding: 1px 3px;
   background: #d62828;
   color: #fff;
+}
+
+.fiyat.tukendi {
+  color: var(--renk-hata);
+  text-decoration: line-through;
+}
+
+.tukendi-yazi {
+  font-size: var(--yazi-kucuk);
+  font-weight: 700;
+  color: var(--renk-hata);
+}
+
+.ikon.tukendi {
+  color: #aaa;
+  cursor: default;
 }
 
 .eski {

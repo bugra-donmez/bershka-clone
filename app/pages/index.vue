@@ -41,7 +41,7 @@ function aboneOl() {
       <span class="etiket">ÖZEL FİYATLAR</span>
     </NuxtLink>
 
-    <section class="koyu">
+    <section v-if="urunler?.length" class="koyu">
       <ProductSlider baslik="YENİ GELENLER" :urunler="(urunler ?? []).slice(0, 10)" />
       <NuxtLink to="/urunler" class="koyu-buton">TÜM ÜRÜNLERİ GÖRÜNTÜLE</NuxtLink>
     </section>

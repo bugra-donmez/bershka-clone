@@ -19,7 +19,12 @@ const bilgiPaneli = ref<'' | 'bilesim' | 'gonderi' | 'boy'>('')
 const birim = ref<'cm' | 'in'>('cm')
 const balon = ref<{ tur: 'beden' | 'boy'; deger: string } | null>(null)
 const haberVerildi = ref(false)
+const gelinceHaber = ref(false)
 const oneriBolum = ref<HTMLElement | null>(null)
+
+// Tüm bedenler tükendiyse SEPETE EKLE yerine GELİNCE HABER VER çıkar (hiçbir yere kaydedilmez)
+const tukendi = computed(() => !!urun.value && tukendiMi(urun.value))
+watch(() => urun.value?.id, () => { gelinceHaber.value = false })
 
 // ---------- Kayıttaki alanlara göre görünen bölümler ----------
 const olcuVar = computed(() => !!urun.value?.olculer && Object.keys(urun.value.olculer).length > 0)
@@ -88,7 +93,7 @@ function benzerleriGor() {
 }
 
 function sepeteEkle() {
-  if (!urun.value) return
+  if (!urun.value || tukendi.value) return
 
   if (!secilenBeden.value) {
     hata.value = 'Lütfen bir beden seç.'
@@ -357,7 +362,16 @@ watch(
 
         <p v-if="hata" class="hata">{{ hata }}</p>
 
-        <button type="button" class="ekle" @click="sepeteEkle">SEPETE EKLE</button>
+        <button
+          v-if="tukendi"
+          type="button"
+          class="ekle haber"
+          :disabled="gelinceHaber"
+          @click="gelinceHaber = true"
+        >
+          {{ gelinceHaber ? 'Haber vereceğiz ✓' : 'GELİNCE HABER VER' }}
+        </button>
+        <button v-else type="button" class="ekle" @click="sepeteEkle">SEPETE EKLE</button>
 
         <ul class="teslimat">
           <li>
@@ -449,7 +463,7 @@ watch(
       </ul>
 
       <p v-if="hata" class="hata">{{ hata }}</p>
-      <button type="button" class="ekle" @click="sepeteEkle">SEPETE EKLE</button>
+      <button v-if="!tukendi" type="button" class="ekle" @click="sepeteEkle">SEPETE EKLE</button>
 
       <h3 class="nasil">ÖLÇÜLERİNİ NASIL ALABİLİRSİN?</h3>
       <img class="nasil-gorsel" src="https://placehold.co/600x700/e5e5e5/222222?text=Olcu+alma" alt="Ölçü alma" />
@@ -827,6 +841,16 @@ hr {
   font-weight: 700;
   letter-spacing: 0.3px;
   cursor: pointer;
+}
+
+.ekle.haber {
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+.ekle.haber:disabled {
+  cursor: default;
 }
 
 .teslimat {
