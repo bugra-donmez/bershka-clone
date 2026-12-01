@@ -99,7 +99,6 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 - Değişken, dosya ve arayüz metinleri Türkçedir. Başlıklar Bershka'daki gibi büyük harfle gösterilir ve `toLocaleUpperCase('tr')` kullanılır.
 - Fiyatlar her yerde `fiyatYaz()` ile `1.299,00 TL` biçiminde yazılır.
 - Renk, boşluk ve ölçü değerleri mümkün olduğunca `main.css` içindeki CSS değişkenlerinden alınır.
-- Yeni bileşen `app/components` içine eklenir. Nuxt otomatik içe aktarma kullanıldığı için içe aktarma satırı yazılmaz.
 - Paneller (`SidePanel`) ve açılır pencereler ortak bileşenlerle kurulur. Aynı yapı yeniden yazılmaz.
 - Yeni bileşen, türüne göre `app/components` altındaki katman klasörlerinden (`atoms`, `molecules`, `organisms`, `templates`) uygun olanına eklenir. Nuxt otomatik içe aktarma kullanıldığı için içe aktarma satırı yazılmaz.
 
