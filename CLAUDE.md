@@ -86,7 +86,7 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 
 ### Fazlar ve ilerleme
 
-- [ ] **Faz 1:** `atoms`, `molecules`, `organisms` klasörleri, bileşenlerin taşınması, `pathPrefix: false` (`templates` klasörü yok).
+- [x] **Faz 1:** `atoms`, `molecules`, `organisms` klasörleri, bileşenlerin taşınması, `pathPrefix: false` (`templates` klasörü yok).
 - [ ] **Faz 2:** `BaseButton` ve `BaseInput` (en az 5 yerde kullan).
 - [ ] **Faz 3:** `BaseCheckbox`, `BaseBadge` ve diğer atomlar (Icon, Price, Rating, Tag, Spinner vb.); toplam 15 atoma ulaş.
 - [ ] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar); toplam 12 molekül.
