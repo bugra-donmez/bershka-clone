@@ -1,10 +1,12 @@
 # Bershka Klon Projesi
 
+Hocanın gereksinimleri GEREKSINIMLER.md içindedir ve geçerlidir. CLAUDE.md ile çelişirse belgeye uyulur. Faz raporunda ilgili madde numaraları (S3, P24 gibi) yazılır.
+
 Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akışı orijinaline birebir yakın bir klonu. Kapsam: ürün keşfinden ödeme adımlarına ve sipariş takibine kadar çalışan bir site. Gerçek ödeme alınmaz.
 
 ## Teknoloji
 
-- Nuxt 3, TypeScript, Vue 3 (`<script setup>`)
+- Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı; `package.json`: `nuxt ^3.21.11`), TypeScript, Vue 3 (`<script setup>`). Hocanın belgesi Nuxt 3 ister; kaynak dosyalar `app/` altındadır. Kök `tsconfig.json` Nuxt 3 biçimindedir (`extends ./.nuxt/tsconfig.json`).
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
 - Sunucu tarafı: Nuxt `server/api` (Nitro)
@@ -12,7 +14,9 @@ Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akış
 - Font: Inter (Bershka'nın Whyte fontu lisanslıdır)
 - Görseller: şimdilik placehold.co
 
-Kapsam dışı: mobil uyum, gerçek ödeme entegrasyonu.
+Kapsam dışı: gerçek ödeme entegrasyonu.
+
+Duyarlılık (mobil, tablet, masaüstü) kapsamdadır ve Atomic Design geçişi bittikten sonra yapılır.
 
 ## Komutlar
 
@@ -23,7 +27,7 @@ Kapsam dışı: mobil uyum, gerçek ödeme entegrasyonu.
 ## Klasör yapısı
 
 - `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`.
-- `app/layouts`: `default.vue` (header, paneller, footer) ve `odeme.vue` (sade ödeme çerçevesi).
+- `app/layouts`: şu an `default.vue` (header, paneller, footer) ve `odeme.vue` (sade ödeme çerçevesi). Hedef 4 layout: `default`, `odeme`, `auth`, `account`.
 - `app/components`: panel bileşenleri (`AccountPanel`, `SearchOverlay`, `MenuPanel`, `CartAddedPanel`, `SidePanel`), ürün bileşenleri (`ProductCard`, `ProductSlider`, `StockBalloon`, `StockModal`), sepet bileşenleri (`CartTabs`, `DeletedToast`, `RecommendStrip`), ödeme adımları (`CheckoutDelivery`, `CheckoutAddress`, `CheckoutPayment`, `CheckoutCardForm`, `CheckoutReview`, `CheckoutSummary`), hesap bileşenleri (`QrSahte`, `FormAlan`, `FormSecim`).
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
 - `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`).
@@ -43,23 +47,27 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulur (hocanın isteği).
 | Atom | `app/components/atoms` | Daha fazla bölünemeyen en küçük parçalar: buton, input, onay kutusu, rozet, ikon. |
 | Molekül | `app/components/molecules` | Birkaç atomun tek bir işi yapan basit birleşimi: form alanı, seçim alanı, stok balonu. |
 | Organizma | `app/components/organisms` | Arayüzün belirgin bir bölümü. Atom, molekül ve gerekirse başka organizma içerir: header, footer, paneller, filtre, ödeme adımları. |
-| Şablon | `app/components/templates` ve `app/layouts` | Sayfa iskeleti: organizmaları bir düzende bir araya getirir. Veriyi kendisi çekmez, dışarıdan alır. |
+| Şablon | `app/layouts` | Sayfa iskeleti. Veri ve store içermez, yalnızca yerleşim ve slot sağlar. |
 | Sayfa | `app/pages` | Şablonun gerçek veriyle doldurulmuş hâli. Veri çekme ve rota burada. |
 
-`layouts` ve `pages` klasör adları Nuxt gereği sabittir. `atoms`, `molecules`, `organisms` ve `templates` klasör adları yöntemin şartı değil, bu projenin uygulama kuralıdır.
+`layouts` ve `pages` klasör adları Nuxt gereği sabittir. `atoms`, `molecules` ve `organisms` klasör adları yöntemin şartı değil, bu projenin uygulama kuralıdır. `app/components/templates` klasörü yoktur.
+
+`KategoriSayfasi` ve `CinsiyetAnaSayfa` veri çekmeyen organizmalar olarak kalır. Veriyi (`useFetch`) sayfalar çeker ve prop ile geçer.
+
+Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`, `auth`, `account`).
 
 ### Sınıflandırma kuralları
 
 1. Tek bir HTML öğesi ya da ikondan ibaretse **atom**. Atom store, composable ya da `useFetch` kullanmaz, yalnızca props ve olay (emit) ile çalışır.
 2. 2-3 atomun tek bir işi yaptığı basit birleşim **molekül**.
 3. Sayfanın belirgin bir bölümü, ya da store veya composable kullanan karmaşık parça **organizma**.
-4. Sayfa iskeleti **şablon**. Aynı iskeleti farklı veriyle kullanan bileşenler buraya girer.
+4. Sayfa iskeleti **şablon** (`app/layouts`). Yalnızca yerleşim ve slot sağlar; veri ve store içermez.
 5. Emin değilsen bileşeni taşıma, faz raporunda "karar gerekenler" altında yaz.
 
 ### Kurallar
 
 - Alt katman üst katmanı çağırmaz. Organizma başka organizmayı içerebilir.
-- Yeni arayüz parçası yazmadan önce uygun bir atom ya da molekül var mı bak, yoksa doğru katmana ekle. Aynı butonu, input'u ya da rozeti her bileşende yeniden stillendirme.
+- Aynı butonu, input'u ya da rozeti her bileşende yeniden stillendirme; önce uygun atom ya da molekül var mı bak.
 - Ortak atomlar `Base` önekiyle adlanır: `BaseButton`, `BaseInput`, `BaseCheckbox`, `BaseBadge`.
 - `nuxt.config.ts` içinde bileşenler `pathPrefix: false` ile kaydedilir. Bileşen adları klasörden bağımsız kalır (`ProductCard`, `AtomsProductCard` değil), sayfalardaki kullanım satırları değişmez.
 - Renk, yazı ve boşluk değerleri `main.css` içindeki CSS değişkenlerinden (tasarım jetonları) gelir. Atomlar değerleri doğrudan yazmaz, değişkenleri kullanır.
@@ -68,7 +76,7 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulur (hocanın isteği).
 ### Geçiş kuralları (geçiş bitince bu alt bölüm silinir)
 
 - Davranış, görünüm ve veri akışı değişmez. Mevcut stilleri birleştirme: farklı stilleri `variant` ya da prop olarak koru. Görünüm birebir aynı kalmalı.
-- `server/`, `app/stores/`, `app/plugins/`, `firestore.rules` ve `.env` dosyalarına dokunulmaz.
+- `server/`, `app/stores/`, `app/plugins/`, `firestore.rules` ve `.env` dosyalarına dokunulmaz. Bu yasak yalnızca Atomic fazları için geçerlidir. Diğer fazlarda kapsam o fazın isteğinde yazılır.
 - Faz içinde kullanıcıya soru sorulmaz. Emin olunmayan bileşen taşınmaz, "atlananlar" listesine yazılır. Yalnızca faz sonunda durulur.
 - Her fazın sonunda: `npx nuxi typecheck`, önemli sayfaların `curl` ile 200 dönmesi ve `git status` ile `git diff --stat` (yalnızca okuma) çalıştırılır. `git diff --stat` ile yasak klasörlerde değişiklik olmadığı doğrulanır.
 - Faz raporu: değişen dosya sayısı, taşınan ya da çıkarılan bileşenler tablosu (eski yer, yeni yer, katman), atlananlar, karar gerekenler ve kullanıcının elle bakması gereken sayfalar. Rapordan sonra durulur, kullanıcı "devam" demeden sonraki faza geçilmez.
@@ -76,11 +84,12 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulur (hocanın isteği).
 
 ### Fazlar ve ilerleme
 
-- [ ] **Faz 1:** Envanter (her bileşenin katmanı). `atoms`, `molecules`, `organisms`, `templates` klasörleri, dosyaların taşınması, `pathPrefix: false`. `KategoriSayfasi` ve `CinsiyetAnaSayfa` şablon olarak `templates`'e.
-- [ ] **Faz 2:** `BaseButton` ve `BaseInput` atomlarını çıkar, en az 5 yerde kullan.
-- [ ] **Faz 3:** `BaseCheckbox` ve `BaseBadge` atomlarını çıkar, en az 5 yerde kullan.
-- [ ] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar). İsteğe bağlı: şablonların veriyi dışarıdan alması (şu an `KategoriSayfasi` kendi içinde `useFetch` yapıyor). Davranış değişecekse atla.
-- [ ] **Faz 5:** README'de "Atomic Design" bölümü (hangi bileşen hangi katmanda), "Ürünler şu an dosyadan sunulur" cümlesinin düzeltilmesi (Firestore, stok, toplu iade) ve "Ürün verisi" bölümü (ilk ürünler admin hesabıyla `/admin/tohumla` ile yazılır, `ADMIN_UID` hem sayfada hem `firestore.rules` içinde kendi UID'in olmalı). `CLAUDE.md`'deki "Klasör yapısı" ve "Durum" bölümleri güncellenir, bu geçişin ilerleme listesi kapatılır. Son kontrol.
+- [ ] **Faz 1:** `atoms`, `molecules`, `organisms` klasörleri, bileşenlerin taşınması, `pathPrefix: false` (`templates` klasörü yok).
+- [ ] **Faz 2:** `BaseButton` ve `BaseInput` (en az 5 yerde kullan).
+- [ ] **Faz 3:** `BaseCheckbox`, `BaseBadge` ve diğer atomlar (Icon, Price, Rating, Tag, Spinner vb.); toplam 15 atoma ulaş.
+- [ ] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar); toplam 12 molekül.
+- [ ] **Faz 5:** Layout'lar: `auth` ve `account` layout'larını ekle, layout'lardaki store kullanımını organizmalara taşı, kategori sayfalarında veri çekmeyi sayfaya al.
+- [ ] **Faz 6:** Organizma sayısı (en az 8) ve bağımlılık yönü son kontrolü; README'de Atomic Design bölümü.
 
 ## Veri modeli
 
@@ -100,7 +109,7 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 - Fiyatlar her yerde `fiyatYaz()` ile `1.299,00 TL` biçiminde yazılır.
 - Renk, boşluk ve ölçü değerleri mümkün olduğunca `main.css` içindeki CSS değişkenlerinden alınır.
 - Paneller (`SidePanel`) ve açılır pencereler ortak bileşenlerle kurulur. Aynı yapı yeniden yazılmaz.
-- Yeni bileşen, türüne göre `app/components` altındaki katman klasörlerinden (`atoms`, `molecules`, `organisms`, `templates`) uygun olanına eklenir. Nuxt otomatik içe aktarma kullanıldığı için içe aktarma satırı yazılmaz.
+- Yeni bileşen, türüne göre `app/components` altındaki katman klasörlerinden (`atoms`, `molecules`, `organisms`) uygun olanına eklenir. Nuxt otomatik içe aktarma kullanıldığı için içe aktarma satırı yazılmaz.
 
 ## Çalışma kuralları
 
@@ -111,6 +120,7 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 5. Kişisel bilgi (ad, e-posta, telefon, adres, kimlik) kullanma. Örnek veride uydurma değerler kullan.
 6. Mevcut davranışı bozmadan ilerle. Değişiklikler küçük ve geri alınabilir olsun.
 7. Git: `commit`, `push`, `switch`, `reset`, `clean`, `checkout`, `restore`, `stash` ve `rebase` komutlarını yalnızca kullanıcı çalıştırır. Sen çalıştırma. Yalnızca okuma komutları (`status`, `diff`, `log`) serbesttir.
+8. Her faz sonunda `AI-LOG.md`'ye bir kayıt taslağı eklenir. "Elle düzeltme" alanını kullanıcı doldurur, uydurma.
 
 ## Durum
 
@@ -130,12 +140,14 @@ Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tama
 
 ## Yol haritası
 
-Kalanlar:
+Sırayla:
 
-1. **README düzeltmesi.**
-2. **Atomic Design:** Faz 1-5, yukarıdaki "Atomic Design" bölümündeki fazlar ve ilerleme listesi.
-3. **Küçük düzeltmeler:** favori sayacı, sepet kaydetme hatası, fatura kutusu, `kayit.vue` ve `giris.vue` çifti.
-4. **Ürün sayısını artırma:** Kalan ürünlerin Firestore'a eklenmesi ve ilan oluşturma formu.
-5. **Bershka'ya görsel yaklaştırma:** Font, yazı boyutları, boşluklar ve renkler Bershka'nın ölçülerine göre ayarlanır (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Gerçek ürün görselleri ve videolar `public/` altından yol olarak okunur.
-6. **Eksik parçalar:** COMBO WINS % bannerı, özel sayfalar (BERSHKA MUSIC, MMBRS, YARDIM).
-7. **Teslim:** Git geçmişi, GitHub deposu, son kontrol.
+0. [x] **Nuxt 4 → Nuxt 3 geçişi (Faz N1):** `nuxt ^3.21.11`, `future.compatibilityVersion: 4`.
+1. **Atomic Design:** Faz 1-6 (yukarıdaki liste).
+2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
+3. **Nuxt gereksinimleri:** `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, en az 3 route middleware, en az 6 composable, `error.vue`, sayfa geçişi, yükleme/hata/boş durum.
+4. **Veri katmanı:** PDF'e göre Express + yerel JSON yapılacak.
+5. **Eksik sayfalar:** arama sonuçları, marka, kampanya, 6 bilgilendirme sayfası, yorumlar, adreslerim, hızlı önizleme, adres penceresi.
+6. **Responsive:** mobil, tablet, masaüstü.
+7. **Bershka'ya görsel yaklaştırma:** font, yazı boyutları, boşluklar ve renkler (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Gerçek ürün görselleri ve videolar `public/` altından okunur.
+8. **Teslim:** README, AI-LOG, en az 50 commit, temiz `npm install` denemesi, demo videosu, kısa rapor, depo erişimi.

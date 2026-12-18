@@ -8,7 +8,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 
 ## Yığın
 
-- Nuxt 3, Vue 3 (`<script setup>`), TypeScript
+- Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı), Vue 3 (`<script setup>`), TypeScript
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
 - Sunucu tarafı: Nuxt `server/api` (Nitro)

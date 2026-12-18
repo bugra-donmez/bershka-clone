@@ -1,0 +1,35 @@
+# AI-LOG
+
+Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Kullanılan araçlar: Claude Code, Claude sohbet. Her kayıt: tarih, araç, istem özeti, çıktının değerlendirmesi, elle düzeltme. "Elle düzeltme" alanlarını kullanıcı doldurur.
+
+## Kayıt 1: Gereksinim belgesinin madde listesine çevrilmesi
+
+- Tarih: 2026-12-18
+- Araç: Claude Code
+- İstem özeti: Hocanın dönem projesi gereksinim belgesinin numaralı madde listesine çevrilmesi (`GEREKSINIMLER.md`).
+- Çıktının değerlendirmesi: Belge K, T, S, AD, F, R, V, P, Y, D numaralı maddelere ayrıldı; denetim raporları bu numaralarla yazılabiliyor. Belge ile çelişirse belge geçerli.
+- Elle düzeltme: (kullanıcı doldurur)
+
+## Kayıt 2: Projenin gereksinimlere göre denetlenmesi
+
+- Tarih: 2026-12-18
+- Araç: Claude Code
+- İstem özeti: Projenin `GEREKSINIMLER.md` maddelerine göre salt okunur denetimi (`DENETIM.md`).
+- Çıktının değerlendirmesi: Sonuç: 28 Tamam, 39 Kısmen, 38 Eksik, 11 Bilinmiyor. Başlıca eksikler: Express API, `routeRules`, route middleware, atom/molekül sayıları, 4 layout, açık `any`, commit sayısı.
+- Elle düzeltme: (kullanıcı doldurur)
+
+## Kayıt 3: Belge fazı (CLAUDE.md güncellemesi)
+
+- Tarih: 2026-12-18
+- Araç: Claude Code
+- İstem özeti: Yalnızca belge fazı: CLAUDE.md'nin gereksinimlere göre güncellenmesi (Nuxt 4 notu, duyarlılığın kapsama alınması, şablonun yalnızca `layouts` olması, yeni Atomic faz listesi, yeni yol haritası, AI-LOG kuralı) ve bu dosyanın oluşturulması. Kod, store, server, plugin, `firestore.rules` ve `.env` dosyalarına dokunulmadı.
+- Çıktının değerlendirmesi: CLAUDE.md istenen maddelere göre düzenlendi; Faz 1-6 listesi işaretsiz.
+- Elle düzeltme: (kullanıcı doldurur)
+
+## Kayıt 4: Nuxt 4'ten Nuxt 3'e geçiş (Faz N1)
+
+- Tarih: 2026-12-18
+- Araç: Claude Code
+- İstem özeti: `nuxt` ^4.6.4 → ^3.21.11, `future.compatibilityVersion: 4` eklenmesi, temiz `npm install`, typecheck, curl denetimi, CLAUDE.md ve README sürüm ifadeleri. `vue-router` ^5 → ^4.6.4 (Nuxt 3 gereği), kök `tsconfig.json` Nuxt 3 biçimine çevrildi (`extends`). `server/`, `stores/`, `.env` değişmedi.
+- Çıktının değerlendirmesi: `nuxi prepare` ve `nuxi typecheck` hatasız; `/`, `/kadin`, `/erkek`, `/sepet`, `/giris` 200 döndü. `useFetch` sonuçlarının hepsi zaten `?? []`, `?.` ya da `v-if` ile korunuyor.
+- Elle düzeltme: (kullanıcı doldurur)
