@@ -33,3 +33,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: `nuxt` ^4.6.4 → ^3.21.11, `future.compatibilityVersion: 4` eklenmesi, temiz `npm install`, typecheck, curl denetimi, CLAUDE.md ve README sürüm ifadeleri. `vue-router` ^5 → ^4.6.4 (Nuxt 3 gereği), kök `tsconfig.json` Nuxt 3 biçimine çevrildi (`extends`). `server/`, `stores/`, `.env` değişmedi.
 - Çıktının değerlendirmesi: `nuxi prepare` ve `nuxi typecheck` hatasız; `/`, `/kadin`, `/erkek`, `/sepet`, `/giris` 200 döndü. `useFetch` sonuçlarının hepsi zaten `?? []`, `?.` ya da `v-if` ile korunuyor.
 - Elle düzeltme: (kullanıcı doldurur)
+
+## Kayıt 5: CLAUDE.md kural eklemeleri (AD1, AD2, TypeScript, yasaklar)
+
+- Tarih: 2026-12-18
+- Araç: Claude Code
+- İstem özeti: Yalnızca CLAUDE.md düzenlendi: sınıflandırma kurallarına AD1 ve AD2, tüm atomların `Base` önekiyle adlanması, "TypeScript kuralları" alt başlığı, "Yapılmaması gerekenler" bölümü, "Sunucu tarafı" satırının güncellenmesi (şu an Nitro + Firestore, hedef Express + yerel JSON). Kod, store, server ve diğer dosyalara dokunulmadı.
+- Çıktının değerlendirmesi: İstenen beş değişiklik uygulandı; "Emin değilsen" kuralı 7. maddeye kaydı.
+- Elle düzeltme: 

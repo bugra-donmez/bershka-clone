@@ -9,7 +9,7 @@ Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akış
 - Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı; `package.json`: `nuxt ^3.21.11`), TypeScript, Vue 3 (`<script setup>`). Hocanın belgesi Nuxt 3 ister; kaynak dosyalar `app/` altındadır. Kök `tsconfig.json` Nuxt 3 biçimindedir (`extends ./.nuxt/tsconfig.json`).
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
-- Sunucu tarafı: Nuxt `server/api` (Nitro)
+- Sunucu tarafı: şu an Nuxt `server/api` (Nitro) ve Firestore. Hedef: PDF'e göre Express + yerel JSON (`server-api/`).
 - Stil: düz CSS, bileşen başına `<style scoped>`. UI kütüphanesi kullanılmaz.
 - Font: Inter (Bershka'nın Whyte fontu lisanslıdır)
 - Görseller: şimdilik placehold.co
@@ -62,13 +62,15 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 2. 2-3 atomun tek bir işi yaptığı basit birleşim **molekül**.
 3. Sayfanın belirgin bir bölümü, ya da store veya composable kullanan karmaşık parça **organizma**.
 4. Sayfa iskeleti **şablon** (`app/layouts`). Yalnızca yerleşim ve slot sağlar; veri ve store içermez.
-5. Emin değilsen bileşeni taşıma, faz raporunda "karar gerekenler" altında yaz.
+5. Atom başka bileşene bağımlı olmaz (AD1).
+6. Molekül yalnızca props ve emit ile çalışır; store, composable ve `useFetch` kullanmaz (AD2).
+7. Emin değilsen bileşeni taşıma, faz raporunda "karar gerekenler" altında yaz.
 
 ### Kurallar
 
 - Alt katman üst katmanı çağırmaz. Organizma başka organizmayı içerebilir.
 - Aynı butonu, input'u ya da rozeti her bileşende yeniden stillendirme; önce uygun atom ya da molekül var mı bak.
-- Ortak atomlar `Base` önekiyle adlanır: `BaseButton`, `BaseInput`, `BaseCheckbox`, `BaseBadge`.
+- Tüm atomlar `Base` önekiyle adlanır: `BaseButton`, `BaseInput`, `BaseCheckbox`, `BaseBadge`, `BaseIcon` vb.
 - `nuxt.config.ts` içinde bileşenler `pathPrefix: false` ile kaydedilir. Bileşen adları klasörden bağımsız kalır (`ProductCard`, `AtomsProductCard` değil), sayfalardaki kullanım satırları değişmez.
 - Renk, yazı ve boşluk değerleri `main.css` içindeki CSS değişkenlerinden (tasarım jetonları) gelir. Atomlar değerleri doğrudan yazmaz, değişkenleri kullanır.
 - Bileşen adları tüm klasörler arasında benzersiz olmalı (`pathPrefix: false` yüzünden aynı ada sahip iki dosya çakışır).
@@ -110,6 +112,25 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 - Renk, boşluk ve ölçü değerleri mümkün olduğunca `main.css` içindeki CSS değişkenlerinden alınır.
 - Paneller (`SidePanel`) ve açılır pencereler ortak bileşenlerle kurulur. Aynı yapı yeniden yazılmaz.
 - Yeni bileşen, türüne göre `app/components` altındaki katman klasörlerinden (`atoms`, `molecules`, `organisms`) uygun olanına eklenir. Nuxt otomatik içe aktarma kullanıldığı için içe aktarma satırı yazılmaz.
+
+### TypeScript kuralları
+
+- `strict` açıktır.
+- Açık `any` yasaktır. Hata yakalamada `catch (e: unknown)` yazılır ve hata kullanılmadan önce daraltılır.
+- Tipler merkezi `app/types/` klasöründe tutulur.
+- API yanıtları, store'lar ve prop'lar tiplidir.
+- Options API kullanılmaz; yalnızca `<script setup lang="ts">`.
+
+## Yapılmaması gerekenler
+
+- Options API kullanma.
+- `json-server` kullanma.
+- Bershka'nın gerçek API'lerine istek atma (scraping).
+- Bershka logosunu, ürün fotoğrafını ya da metnini kopyalama.
+- `.env` ve gizli anahtarları okuma; repoya ya da ajan bağlamına koyma.
+- Açık `any` yazma.
+- Gerçek ödeme, kargo ya da stok entegrasyonu ekleme.
+- Tek seferde çok büyük değişiklik yapma; işi küçük, geri alınabilir fazlara böl.
 
 ## Çalışma kuralları
 
