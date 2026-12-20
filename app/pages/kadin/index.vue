@@ -1,7 +1,7 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Kadın',
-  description: 'Kadın giyimde yeni gelenler ve öne çıkan kategoriler.'
+useSayfaSeo({
+  baslik: 'Kadın',
+  aciklama: 'Kadın giyimde yeni gelenler ve öne çıkan kategoriler.'
 })
 </script>
 

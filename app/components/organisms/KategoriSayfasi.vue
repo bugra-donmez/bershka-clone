@@ -9,8 +9,8 @@ const props = defineProps<{ cinsiyet: 'kadin' | 'erkek'; slug: string; urunler: 
 const panelAcik = ref(false)
 const kolon = ref(4)
 const altSecili = ref('hepsi')
-const gorunenSayi = ref(12)
 const sentinel = ref<HTMLElement | null>(null)
+const { gorunenSayi, basaDon } = useSonsuzKaydirma(sentinel, 12)
 
 const filtre = reactive<Filtre>({
   sirala: '',
@@ -111,37 +111,7 @@ const musaitBedenler = computed(() => new Set(suz('beden').flatMap(u => u.bedenl
 const gorunen = computed(() => liste.value.slice(0, gorunenSayi.value))
 
 // Liste değişince baştan başla
-watch(liste, () => {
-  gorunenSayi.value = 12
-})
-
-// Sonsuz kaydırma: listenin sonundaki görünmez öğe ekrana girince 12 ürün daha göster
-let gozlemci: IntersectionObserver | null = null
-
-onMounted(() => {
-  gozlemci = new IntersectionObserver(
-    async (kayitlar) => {
-      if (!kayitlar[0]?.isIntersecting) return
-      gozlemci?.disconnect()
-      gorunenSayi.value += 12
-      await nextTick()
-      if (sentinel.value) gozlemci?.observe(sentinel.value)
-    },
-    { rootMargin: '400px' }
-  )
-  if (sentinel.value) gozlemci.observe(sentinel.value)
-})
-
-onUnmounted(() => gozlemci?.disconnect())
-
-watch(
-  sentinel,
-  (el) => {
-    gozlemci?.disconnect()
-    if (el) gozlemci?.observe(el)
-  },
-  { flush: 'post' }
-)
+watch(liste, basaDon)
 
 const seritRef = ref<HTMLElement | null>(null)
 const tasma = ref(false)

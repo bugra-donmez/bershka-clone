@@ -36,9 +36,9 @@ watch(
   }
 )
 
-useSeoMeta({
-  title: 'Favorilerim',
-  description: 'Favori olarak işaretlediğin ürünler.'
+useSayfaSeo({
+  baslik: 'Favorilerim',
+  aciklama: 'Favori olarak işaretlediğin ürünler.'
 })
 </script>
 

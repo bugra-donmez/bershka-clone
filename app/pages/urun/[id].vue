@@ -8,6 +8,7 @@ const { data: urun } = await useFetch<Urun>(() => `/api/urunler/${route.params.i
 const { data: tumUrunler } = await useFetch<Urun[]>('/api/urunler')
 
 const favori = useFavoriStore()
+const istemciHazir = useIstemciHazir()
 const panelliEkle = useSepeteEkle()
 
 const secilenBeden = ref('')
@@ -195,9 +196,9 @@ watch(
   }
 )
 
-useSeoMeta({
-  title: () => urun.value?.ad ?? 'Ürün',
-  description: () => urun.value ? `${urun.value.ad} ürününü incele, beden seç ve sepete ekle.` : 'Ürün detayı.'
+useSayfaSeo({
+  baslik: () => urun.value?.ad ?? 'Ürün',
+  aciklama: () => urun.value ? `${urun.value.ad} ürününü incele, beden seç ve sepete ekle.` : 'Ürün detayı.'
 })
 </script>
 
@@ -237,7 +238,7 @@ useSeoMeta({
           <BaseBadge v-else-if="urun.etiket">{{ urun.etiket }}</BaseBadge>
           <span v-else />
 
-          <FavoriteButton class="yer-imi" :aktif="favori.favoriMi(urun.id)" @click="favori.degistir(urun.id)" />
+          <FavoriteButton class="yer-imi" :aktif="istemciHazir && favori.favoriMi(urun.id)" @click="favori.degistir(urun.id)" />
         </div>
 
         <div class="ad-satir">

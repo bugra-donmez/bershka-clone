@@ -11,7 +11,7 @@ const mesaj = computed(() =>
     : 'Beklenmeyen bir sorunla karşılaştık. Lütfen daha sonra tekrar dene.'
 )
 
-useSeoMeta({ title: () => baslik.value.toLocaleLowerCase('tr'), robots: 'noindex' })
+useSayfaSeo({ baslik: () => baslik.value.toLocaleLowerCase('tr'), gizli: true })
 
 function anaSayfayaDon() {
   clearError({ redirect: '/' })

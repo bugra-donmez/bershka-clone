@@ -22,10 +22,10 @@ const kartlar = [
   { yazi: 'HER YIL İÇİN ÖZEL AVANTAJLAR', renk: '#c7b7a3' }
 ]
 
-useSeoMeta({
-  title: 'Hesabım',
-  description: 'Hesap özeti ve kısayollar.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Hesabım',
+  aciklama: 'Hesap özeti ve kısayollar.',
+  gizli: true
 })
 </script>
 

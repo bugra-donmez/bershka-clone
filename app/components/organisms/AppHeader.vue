@@ -28,8 +28,14 @@ async function menuTikla(o: MenuOgesi) {
   if (o.hedef && route.path !== o.hedef) await navigateTo(o.hedef)
 }
 
+// Giriş durumu ve sepet adedi tarayıcıda kalıcı depodan gelir; sunucuyla aynı çizim için
+// mount olana kadar varsayılan (giriş yok, adet 0) gösterilir
+const istemciHazir = useIstemciHazir()
+const girisli = computed(() => istemciHazir.value && !!kullanici.kullanici)
+const sepetAdedi = computed(() => (istemciHazir.value ? sepet.toplamAdet : 0))
+
 const gorunenAd = computed(() => {
-  const k = kullanici.kullanici
+  const k = istemciHazir.value ? kullanici.kullanici : null
   const kaynak = k?.ad || k?.email?.split('@')[0] || ''
   return (kaynak.split(' ')[0] ?? '').toLocaleUpperCase('tr')
 })
@@ -54,9 +60,9 @@ const gorunenAd = computed(() => {
     <SearchTrigger v-if="!arayuz.menuPaneli" class="arama" @click="arayuz.aramaAc()" />
 
     <div class="sag">
-      <AccountLink class="oge" :girisli="!!kullanici.kullanici" :ad="gorunenAd" @giris="arayuz.hesapAc()" />
+      <AccountLink class="oge" :girisli="girisli" :ad="gorunenAd" @giris="arayuz.hesapAc()" />
 
-      <CartLink class="oge" :adet="sepet.toplamAdet" />
+      <CartLink class="oge" :adet="sepetAdedi" />
     </div>
   </header>
 </template>

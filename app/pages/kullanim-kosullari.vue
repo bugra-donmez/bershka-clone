@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const sayfa = BILGI_SAYFALARI['kullanim-kosullari']
 
-useSeoMeta({
-  title: sayfa.baslik,
-  description: sayfa.aciklama
+useSayfaSeo({
+  baslik: sayfa.baslik,
+  aciklama: sayfa.aciklama
 })
 </script>
 

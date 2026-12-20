@@ -30,12 +30,7 @@ async function isleme() {
   }
 }
 
-function escKapat(e: KeyboardEvent) {
-  if (e.key === 'Escape') arayuz.sepetPaneliKapat()
-}
-
-onMounted(() => window.addEventListener('keydown', escKapat))
-onUnmounted(() => window.removeEventListener('keydown', escKapat))
+useEscKapat(() => arayuz.sepetPaneliKapat())
 </script>
 
 <template>

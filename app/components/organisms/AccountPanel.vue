@@ -117,12 +117,7 @@ function facebook() {
   hata.value = 'Facebook ile giriş bu projede etkin değil.'
 }
 
-function escKapat(e: KeyboardEvent) {
-  if (e.key === 'Escape') arayuz.hesapKapat()
-}
-
-onMounted(() => window.addEventListener('keydown', escKapat))
-onUnmounted(() => window.removeEventListener('keydown', escKapat))
+useEscKapat(() => arayuz.hesapKapat())
 </script>
 
 <template>

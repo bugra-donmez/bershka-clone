@@ -135,3 +135,9 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: 12 routeRules kuralı, titleTemplate, 19 sayfaya useSeoMeta (6 hazır sayfanın başlık eki temizlendi), app/error.vue, sayfa geçişi, README render tablosu, BaseTextareaVariant tip taşıması.
 - Doğrulama: typecheck temiz, any 0, nuxi build başarılı, 4 sayfa prerender edildi.
 - Elle düzeltme: (boş)
+
+## Giriş 18: Faz N2b, composable'lar, Open Graph, hidrasyon düzeltmesi
+- İstek: en az 7 composable, tüm sayfalarda Open Graph, SSR hidrasyon uyuşmazlığının giderilmesi (GEREKSINIMLER.md S7, T13, R3, R4).
+- Yapılan: 4 yeni composable (`useSayfaSeo`, `useIstemciHazir`, `useEscKapat`, `useSonsuzKaydirma`; toplam 8) ve `types/seo.ts`. 26 dosyadaki `useSeoMeta` çağrısı Edit ile tek tek `useSayfaSeo`'ya çevrildi (metinler aynı, `ogImage` yok). 7 organizmadaki Esc dinleyicisi `useEscKapat`'a, `KategoriSayfasi`ndeki sonsuz kaydırma `useSonsuzKaydirma`'ya taşındı. Hidrasyon: `AppHeader` (giriş durumu, sepet adedi), `ProductCard` (favori), `CartTabs` (sepet ve favori adedi), `urun/[id]` (favori düğmesi) mount olana kadar varsayılan değeri çizer.
+- Doğrulama: typecheck temiz, `any` 0, `useSeoMeta` yalnızca composable içinde, `nuxi build` başarılı, 4 sayfa prerender edildi, prerender çıktısında og:title, og:description, og:type, og:site_name görüldü. Tarayıcı konsolu (hidrasyon uyarısı) dev sunucusu açılmadığı için denenmedi.
+- Elle düzeltme: 

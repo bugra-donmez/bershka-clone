@@ -27,10 +27,10 @@ async function gonder() {
   }
 }
 
-useSeoMeta({
-  title: 'Giriş yap',
-  description: 'Hesabına giriş yap.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Giriş yap',
+  aciklama: 'Hesabına giriş yap.',
+  gizli: true
 })
 </script>
 

@@ -11,7 +11,9 @@ const tukendi = computed(() => tukendiMi(props.urun))
 
 const hedef = computed(() => `/urun/${props.urun.id}`)
 const buyukAd = computed(() => props.urun.ad.toLocaleUpperCase('tr'))
-const favorili = computed(() => favori.favoriMi(props.urun.id))
+// Misafir favorileri tarayıcı deposundan gelir; mount olana kadar "favori değil" çizilir
+const istemciHazir = useIstemciHazir()
+const favorili = computed(() => istemciHazir.value && favori.favoriMi(props.urun.id))
 
 function bedenSec(beden: string) {
   panelliEkle(props.urun, beden)

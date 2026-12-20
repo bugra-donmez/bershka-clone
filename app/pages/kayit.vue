@@ -32,10 +32,10 @@ async function gonder() {
   }
 }
 
-useSeoMeta({
-  title: 'Kayıt ol',
-  description: 'Yeni bir hesap oluştur.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Kayıt ol',
+  aciklama: 'Yeni bir hesap oluştur.',
+  gizli: true
 })
 </script>
 

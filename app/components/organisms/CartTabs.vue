@@ -3,8 +3,13 @@ const sepet = useSepetStore()
 const favori = useFavoriStore()
 const route = useRoute()
 
-const sepetYazi = computed(() => (sepet.toplamAdet > 0 ? `SEPET (${sepet.toplamAdet})` : 'SEPET'))
-const favoriYazi = computed(() => (favori.adet > 0 ? `FAVORİLER (${favori.adet})` : 'FAVORİLER'))
+// Adetler tarayıcı deposundan gelir; mount olana kadar 0 kabul edilir (sunucu çizimiyle aynı olsun)
+const istemciHazir = useIstemciHazir()
+const sepetAdet = computed(() => (istemciHazir.value ? sepet.toplamAdet : 0))
+const favoriAdet = computed(() => (istemciHazir.value ? favori.adet : 0))
+
+const sepetYazi = computed(() => (sepetAdet.value > 0 ? `SEPET (${sepetAdet.value})` : 'SEPET'))
+const favoriYazi = computed(() => (favoriAdet.value > 0 ? `FAVORİLER (${favoriAdet.value})` : 'FAVORİLER'))
 </script>
 
 <template>

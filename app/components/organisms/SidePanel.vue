@@ -2,12 +2,7 @@
 const props = defineProps<{ acik: boolean; baslik: string }>()
 const emit = defineEmits<{ kapat: [] }>()
 
-function escKapat(e: KeyboardEvent) {
-  if (e.key === 'Escape' && props.acik) emit('kapat')
-}
-
-onMounted(() => window.addEventListener('keydown', escKapat))
-onUnmounted(() => window.removeEventListener('keydown', escKapat))
+useEscKapat(() => emit('kapat'), () => props.acik)
 </script>
 
 <template>

@@ -22,10 +22,10 @@ function tarihYaz(iso?: string) {
   return iso ? new Date(iso).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) : ''
 }
 
-useSeoMeta({
-  title: 'İadelerim',
-  description: 'İade ettiğin siparişler.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'İadelerim',
+  aciklama: 'İade ettiğin siparişler.',
+  gizli: true
 })
 </script>
 

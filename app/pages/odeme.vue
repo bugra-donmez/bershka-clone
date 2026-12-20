@@ -30,10 +30,10 @@ function adimaGit(g: number) {
 
 const yil = new Date().getFullYear()
 
-useSeoMeta({
-  title: 'Ödeme',
-  description: 'Teslimat ve ödeme adımlarını tamamla.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Ödeme',
+  aciklama: 'Teslimat ve ödeme adımlarını tamamla.',
+  gizli: true
 })
 </script>
 

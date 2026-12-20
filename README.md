@@ -84,7 +84,9 @@ Strateji `nuxt.config.ts` içindeki `routeRules` ile tanımlıdır. Kuralı olma
 | `/sepet` | CSR (`ssr: false`) | İçerik kullanıcıya özel ve tarayıcıdaki oturuma bağlı; sunucuda çizmenin faydası yok. |
 | `/hesap/**` | CSR (`ssr: false`) | Giriş gerektiren, kullanıcıya özel sayfalar. |
 
-Her sayfada `useSeoMeta` ile başlık ve açıklama vardır; başlık şablonu `%s | Bershka Klonu`. Giriş, kayıt, hesap, ödeme, sipariş alındı ve admin sayfaları `noindex` işaretlidir.
+Her sayfa `useSayfaSeo` composable'ı ile başlık, açıklama ve Open Graph etiketlerini (`og:title`, `og:description`, `og:type`, `og:site_name`) ayarlar; başlık şablonu `%s | Bershka Klonu`. Giriş, kayıt, hesap, ödeme, sipariş alındı ve admin sayfaları `noindex` işaretlidir.
+
+Composable'lar (`app/composables`, 8 adet): `giris-gerekli`, `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo`, `useIstemciHazir` (kalıcı store değerlerini mount sonrası verip hidrasyon uyuşmazlığını önler), `useEscKapat` (Esc ile panel kapatma), `useSonsuzKaydirma` (kategori listesinde sonsuz kaydırma).
 
 ## Kurulum
 

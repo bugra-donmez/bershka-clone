@@ -47,10 +47,10 @@ async function iadeEt(id: string) {
   }
 }
 
-useSeoMeta({
-  title: 'Siparişlerim',
-  description: 'Verdiğin siparişleri görüntüle ve iade et.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Siparişlerim',
+  aciklama: 'Verdiğin siparişleri görüntüle ve iade et.',
+  gizli: true
 })
 </script>
 

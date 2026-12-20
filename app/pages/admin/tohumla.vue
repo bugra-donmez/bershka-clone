@@ -30,10 +30,10 @@ async function tohumla() {
   }
 }
 
-useSeoMeta({
-  title: 'Ürün tohumlama',
-  description: 'Yönetici aracı: ürünleri veritabanına yazar.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Ürün tohumlama',
+  aciklama: 'Yönetici aracı: ürünleri veritabanına yazar.',
+  gizli: true
 })
 </script>
 

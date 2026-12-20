@@ -38,12 +38,7 @@ function aramayaGec() {
   arayuz.aramaAc()
 }
 
-function escKapat(e: KeyboardEvent) {
-  if (e.key === 'Escape') arayuz.menuKapat()
-}
-
-onMounted(() => window.addEventListener('keydown', escKapat))
-onUnmounted(() => window.removeEventListener('keydown', escKapat))
+useEscKapat(() => arayuz.menuKapat())
 </script>
 
 <template>

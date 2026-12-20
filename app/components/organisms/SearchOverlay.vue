@@ -58,12 +58,7 @@ function girisAc() {
   arayuz.hesapAc()
 }
 
-function escKapat(e: KeyboardEvent) {
-  if (e.key === 'Escape') arayuz.aramaKapat()
-}
-
-onMounted(() => window.addEventListener('keydown', escKapat))
-onUnmounted(() => window.removeEventListener('keydown', escKapat))
+useEscKapat(() => arayuz.aramaKapat())
 </script>
 
 <template>

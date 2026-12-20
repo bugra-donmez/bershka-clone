@@ -27,10 +27,10 @@ function tarihYaz(iso: string) {
   return new Date(iso).toLocaleDateString('tr-TR', { dateStyle: 'medium' })
 }
 
-useSeoMeta({
-  title: 'Bakiyem',
-  description: 'Bakiye ve bekleyen iade tutarları.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Bakiyem',
+  aciklama: 'Bakiye ve bekleyen iade tutarları.',
+  gizli: true
 })
 </script>
 

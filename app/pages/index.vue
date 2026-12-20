@@ -19,9 +19,9 @@ function aboneOl() {
   aboneDurum.value = gecerli ? 'tamam' : 'hata'
 }
 
-useSeoMeta({
-  title: 'Ana sayfa',
-  description: 'Kadın ve erkek giyiminde yeni gelenler, öne çıkan ürünler ve kampanyalar.'
+useSayfaSeo({
+  baslik: 'Ana sayfa',
+  aciklama: 'Kadın ve erkek giyiminde yeni gelenler, öne çıkan ürünler ve kampanyalar.'
 })
 </script>
 

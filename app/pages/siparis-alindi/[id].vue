@@ -52,10 +52,10 @@ async function iadeEt() {
   }
 }
 
-useSeoMeta({
-  title: 'Siparişin alındı',
-  description: 'Sipariş özeti ve teslimat bilgileri.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Siparişin alındı',
+  aciklama: 'Sipariş özeti ve teslimat bilgileri.',
+  gizli: true
 })
 </script>
 

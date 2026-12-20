@@ -112,10 +112,10 @@ async function faturaKaydet() {
   }
 }
 
-useSeoMeta({
-  title: 'Bilgilerim',
-  description: 'Kişisel ve hesap bilgilerini düzenle.',
-  robots: 'noindex'
+useSayfaSeo({
+  baslik: 'Bilgilerim',
+  aciklama: 'Kişisel ve hesap bilgilerini düzenle.',
+  gizli: true
 })
 </script>
 
