@@ -4,9 +4,7 @@ import type { Filtre } from '~/types/filtre'
 import { ALT_SEKMELER, sekmeUyar } from '~/utils/alt-sekmeler'
 import { cinsiyeteUygun, menuBaslikBul } from '~/utils/menu'
 
-const props = defineProps<{ cinsiyet: 'kadin' | 'erkek'; slug: string }>()
-
-const { data: urunler } = await useFetch<Urun[]>('/api/urunler')
+const props = defineProps<{ cinsiyet: 'kadin' | 'erkek'; slug: string; urunler: Urun[] }>()
 
 const panelAcik = ref(false)
 const kolon = ref(4)
@@ -29,7 +27,7 @@ const altSekmeler = computed(() => ALT_SEKMELER[`${props.cinsiyet}/${props.slug}
 
 // Bu sayfanın kategorisindeki tüm ürünler (filtre uygulanmamış)
 const kategoriUrunleri = computed(() => {
-  const hepsi = (urunler.value ?? []).filter(u => cinsiyeteUygun(u, props.cinsiyet))
+  const hepsi = props.urunler.filter(u => cinsiyeteUygun(u, props.cinsiyet))
   if (props.slug === 'hepsi') return hepsi
   if (props.slug === 'yeni') return hepsi.filter(u => u.yeni)
   if (props.slug === 'ozel-fiyatlar') return hepsi.filter(u => u.eskiFiyat)
