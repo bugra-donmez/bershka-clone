@@ -11,7 +11,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 - Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı), Vue 3 (`<script setup>`), TypeScript
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
-- Sunucu tarafı: Nuxt `server/api` (Nitro)
+- Sunucu tarafı: Nuxt `server/api` (Nitro); ürünler Firestore'dan okunur
 - Stil: düz CSS, bileşen başına `<style scoped>` (UI kütüphanesi yok)
 - Font: Inter, görseller: placehold.co
 
@@ -22,8 +22,51 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 - Kadın ve erkek kategori sayfaları (alt sekmeler, filtre, sonsuz kaydırma)
 - Ürün detay sayfası (galeri, beden kılavuzu, stok bilgisi, mağaza penceresi)
 - Sepet ve favoriler (giriş yapınca Firestore'da saklanır)
+- Stok beden bazında tutulur ve sipariş verilirken düşer; tükenen ürün kartta TÜKENDİ görünür
 - Ödeme akışı: gönderi yöntemi, adres, ödeme yöntemi, sipariş özeti
 - Sipariş alındı sayfası ve hesap sayfaları (siparişler, iadeler, bakiye, bilgilerim)
+- Toplu iade: "Hazırlanıyor" durumundaki sipariş tümüyle iade edilir, stok geri döner
+
+## Ürün verisi
+
+Ürünler Firestore'daki `urunler` koleksiyonunda durur (doküman adı ürün id'si). Her renk ayrı bir kayıttır; boylar, beden stoğu, ölçü tablosu, bileşim gibi bilgiler kayıtta saklanır.
+
+İlk ürünleri yazmak (ve iade testi için stoğu başa almak) için:
+
+1. `app/pages/admin/tohumla.vue` içindeki `ADMIN_UID` değerini kendi Firebase kullanıcı UID'inle değiştir.
+2. `firestore.rules` içindeki `ADMIN_UID` değerini de aynı UID ile değiştir ve kuralları Firebase konsolunda yayınla.
+3. Bu hesapla giriş yapıp `/admin/tohumla` sayfasını aç ve ürünleri yaz.
+
+`ADMIN_UID` yer tutucudur; gerçek UID'ini paylaşma.
+
+## Atomic Design
+
+Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adları klasörden bağımsızdır (`nuxt.config.ts` içinde `pathPrefix: false`), bu yüzden `AtomsProductCard` değil `ProductCard` yazılır.
+
+| Katman | Klasör | Rol |
+|---|---|---|
+| Atom | `app/components/atoms` | En küçük parçalar. Yalnızca props ve emit; başka bileşen, store ya da composable yok. Hepsi `Base` önekiyle adlanır. |
+| Molekül | `app/components/molecules` | Birkaç atomun tek bir iş yapan birleşimi. Yalnızca props, emit ve slot. |
+| Organizma | `app/components/organisms` | Arayüzün belirgin bölümü. Atom, molekül ve başka organizma içerebilir; store ve composable burada kullanılır. |
+| Şablon | `app/layouts` | Sayfa iskeleti: yalnızca yerleşim ve slot. Veri, store ve script yok. |
+| Sayfa | `app/pages` | Şablonun gerçek veriyle dolu hâli. Rota ve veri çekme (`useFetch`, `useUrunler`) burada. |
+
+### Bileşenler
+
+| Katman | Bileşenler |
+|---|---|
+| Atom (14) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseSelect |
+| Molekül (14) | AccountLink, CaptchaKutu, CartLink, CheckoutStepActions, FavoriteButton, FormAlan, FormSecim, OrderCard, OrderLineItem, ProductPrice, SearchTrigger, SizeSelector, StockBalloon, SummaryRow |
+| Organizma (30) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder |
+| Şablon (4) | `default`, `odeme`, `auth`, `account` |
+
+### Bağımlılık kuralları
+
+- Alt katman üst katmanı çağırmaz: atom → hiçbir bileşen; molekül → yalnızca atom; organizma → atom, molekül ve başka organizma.
+- Atom ve molekül store, composable, `useFetch`, `useRoute` ya da `useRouter` kullanmaz.
+- `layouts` yalnızca `AppShell` ve çerçeve organizmalarını (`AuthFrame`, `AccountShell`) yerleştirir. `default`, `auth` ve `account` aynı üst çerçeveyi `AppShell` ile paylaşır.
+- Renk, yazı ve boşluk değerleri `app/assets/css/main.css` içindeki CSS değişkenlerinden gelir.
+- Bileşen adları tüm klasörlerde benzersizdir.
 
 ## Kurulum
 
@@ -67,8 +110,9 @@ npx nuxi typecheck
 
 ## Notlar
 
-- Ürünler şu an dosyadan sunulur (`/api/urunler`).
-- Mobil uyum ve gerçek ödeme entegrasyonu kapsam dışıdır.
+- Ürünler Firestore'daki `urunler` koleksiyonundan okunur (`/api/urunler`).
+- Stok ve iade işlemleri tarayıcıdan yazılır (sunucu doğrulaması yok); ders projesi için kabul edildi.
+- Mobil uyum henüz yapılmadı (yol haritasında). Gerçek ödeme entegrasyonu kapsam dışıdır.
 
 ## Geliştirme süreci
 

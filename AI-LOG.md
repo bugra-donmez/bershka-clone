@@ -97,3 +97,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: `layouts/auth.vue` ve `layouts/account.vue` eklendi (toplam 4 layout); ikisi de default ile aynı üst çerçeveyi kullanır. `AuthFrame` (giriş/kayıt ortak çerçeve stili), `AccountShell` (giriş koruması, profil yükleme, yükleniyor metni, ızgara) ve `AccountSidebar` (yan menü, store'lu) organizmaları eklendi. `giris`, `kayit` ve `hesap/*` sayfaları `definePageMeta` ile layout seçer. `pages/hesap.vue` kaldırıldı (URL'ler aynı, koruma `AccountShell` içinde). `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl ve görsel karşılaştırma yapılamadı.
 - Elle düzeltme: 
+
+## Kayıt 13: Atomic Design Faz 6 (AppShell, bağımlılık denetimi, belgeler)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: `default`, `auth` ve `account` layout'larında tekrar eden üst çerçeve (AppHeader, AccountPanel, SearchOverlay, MenuPanel, CartAddedPanel, DeletedToast, FavoriteToast, AppMain, AppFooter) `AppShell` organizmasında toplandı; layout'lar yalnızca `<AppShell>` (ve `AuthFrame`/`AccountShell`) kullanıyor. Bağımlılık yönü tarandı (atom/molekül ihlali bulunmadı). Sayımlar `ls` ile alındı: 14 atom, 14 molekül, 30 organizma, 4 layout. README'ye "Ürün verisi" ve "Atomic Design" bölümleri eklendi, güncel olmayan notlar düzeltildi. CLAUDE.md'den geçiş kuralları ve faz listesi silindi, klasör yapısı ve durum güncellendi. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
+- Çıktının değerlendirmesi: bkz. faz raporu (typecheck sonucu). Dev sunucusu başlatılmadı, curl ve görsel karşılaştırma yapılamadı.
+- Elle düzeltme: 

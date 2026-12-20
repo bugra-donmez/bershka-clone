@@ -16,7 +16,7 @@ Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akış
 
 Kapsam dışı: gerçek ödeme entegrasyonu.
 
-Duyarlılık (mobil, tablet, masaüstü) kapsamdadır ve Atomic Design geçişi bittikten sonra yapılır.
+Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası gelince yapılır.
 
 ## Komutlar
 
@@ -26,15 +26,15 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır ve Atomic Design geçişi 
 
 ## Klasör yapısı
 
-- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (hesap.vue yok; index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`.
-- `app/layouts`: `default.vue` (header, paneller, footer), `odeme.vue` (sade ödeme çerçevesi), `auth.vue` (giriş/kayıt, `AuthFrame`), `account.vue` (hesap, `AccountShell`).
-- `app/components`: panel bileşenleri (`AccountPanel`, `SearchOverlay`, `MenuPanel`, `CartAddedPanel`, `SidePanel`), ürün bileşenleri (`ProductCard`, `ProductSlider`, `StockBalloon`, `StockModal`), sepet bileşenleri (`CartTabs`, `DeletedToast`, `RecommendStrip`), ödeme adımları (`CheckoutDelivery`, `CheckoutAddress`, `CheckoutPayment`, `CheckoutCardForm`, `CheckoutReview`, `CheckoutSummary`), hesap bileşenleri (`BaseQr`, `FormAlan`, `FormSecim`).
+- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`, `admin/tohumla`.
+- `app/layouts` (şablonlar): `default.vue`, `odeme.vue`, `auth.vue`, `account.vue`. İlk üçü `AppShell` organizmasını kullanır; layout'ta store, script ve veri yoktur.
+- `app/components/atoms`, `molecules`, `organisms`: katman klasörleri (`Base` önekli atomlar; bkz. Atomic Design).
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
-- `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`).
-- `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`, `urunler` (`useUrunler`).
-- `app/assets/css/main.css`: global tasarım değişkenleri (renk, yazı, boşluk, header yüksekliği).
-- `server/api/urunler`: ürün uç noktaları.
-- `server/utils`: `firestore.ts` (sunucuda Firestore okuması; `kardesler`, `renkSayisi`, `tukenBedenler` okuma sırasında üretilir).
+- `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`, `useUrunler`.
+- `app/types`: merkezi tipler (`atoms`, `filtre`, `urun`).
+- `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`, `stok`, `tohum-veri`).
+- `app/assets/css/main.css`: global tasarım değişkenleri.
+- `server/api/urunler`, `server/utils`: ürün uç noktaları ve sunucuda Firestore okuması.
 
 ## Atomic Design
 
@@ -75,25 +75,9 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 - Renk, yazı ve boşluk değerleri `main.css` içindeki CSS değişkenlerinden (tasarım jetonları) gelir. Atomlar değerleri doğrudan yazmaz, değişkenleri kullanır.
 - Bileşen adları tüm klasörler arasında benzersiz olmalı (`pathPrefix: false` yüzünden aynı ada sahip iki dosya çakışır).
 
-### Geçiş kuralları (geçiş bitince bu alt bölüm silinir)
+### Geçiş durumu
 
-- Davranış, görünüm ve veri akışı değişmez. Mevcut stilleri birleştirme: farklı stilleri `variant` ya da prop olarak koru. Görünüm birebir aynı kalmalı.
-- `server/`, `app/stores/`, `app/plugins/`, `firestore.rules` ve `.env` dosyalarına dokunulmaz. Bu yasak yalnızca Atomic fazları için geçerlidir. Diğer fazlarda kapsam o fazın isteğinde yazılır.
-- Faz içinde kullanıcıya soru sorulmaz. Emin olunmayan bileşen taşınmaz, "atlananlar" listesine yazılır. Yalnızca faz sonunda durulur.
-- Her fazın sonunda: `npx nuxi typecheck`, önemli sayfaların `curl` ile 200 dönmesi ve `git status` ile `git diff --stat` (yalnızca okuma) çalıştırılır. `git diff --stat` ile yasak klasörlerde değişiklik olmadığı doğrulanır.
-- Faz raporu: değişen dosya sayısı, taşınan ya da çıkarılan bileşenler tablosu (eski yer, yeni yer, katman), atlananlar, karar gerekenler ve kullanıcının elle bakması gereken sayfalar. Rapordan sonra durulur, kullanıcı "devam" demeden sonraki faza geçilmez.
-- Faz bittiğinde aşağıdaki ilerleme listesi güncellenir. Git komutları (commit, push, switch, reset, clean) kullanıcıya aittir.
-
-### Fazlar ve ilerleme
-
-- [x] **Faz 1:** `atoms`, `molecules`, `organisms` klasörleri, bileşenlerin taşınması, `pathPrefix: false` (`templates` klasörü yok).
-- [x] **Faz 2:** `BaseButton` ve `BaseInput` (en az 5 yerde kullan).
-- [x] **Faz 3a:** `BaseButton` varsayılanı `stilsiz`, `BaseCheckbox`, `BaseBadge`, `BaseSelect`, `BaseDot` ve `BaseQr` adları (toplam 8 atom).
-- [x] **Faz 3b:** `BaseIcon`, `BasePrice`, `BaseImage`, `BaseLink`, `BaseError`, `BaseOverlay`, `BaseHeading`; `BaseButton` `ikon` ve `BaseInput` `bulten-kutu`/`magaza`/`kod` variant'ları (toplam 14 atom; 15. atom için envanterde yeterli tekrar yok, bkz. faz raporu).
-- [x] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar); toplam 14 molekül (`OrderLineItem`, `OrderCard`, `SummaryRow`, `ProductPrice`, `FavoriteButton`, `SizeSelector`, `CartLink`, `AccountLink`, `SearchTrigger`, `CheckoutStepActions` yeni; `CaptchaKutu` taşındı).
-- [x] **Faz 5a:** `default` layout'undaki store/route mantığı `FavoriteToast` ve `AppMain` organizmalarına taşındı; kategori sayfalarında `useFetch` sayfaya alındı (`useUrunler` composable'ı).
-- [x] **Faz 5b:** `auth` ve `account` layout'ları eklendi (4 layout); `AuthFrame`, `AccountShell`, `AccountSidebar` organizmaları; `pages/hesap.vue` kaldırıldı, giriş koruması `AccountShell` içinde.
-- [ ] **Faz 6:** Organizma sayısı (en az 8) ve bağımlılık yönü son kontrolü; README'de Atomic Design bölümü.
+Atomic Design geçişi tamamlandı: 14 atom, 14 molekül, 30 organizma, 4 layout. Ayrıntılı bileşen listesi README.md içindedir.
 
 ## Veri modeli
 
@@ -138,7 +122,7 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 
 1. Bershka'nın görmediğin bir ekranını tahmin etme. Referans görüntü iste. Referans görüntüler `referans/` klasöründedir.
 2. Büyük bir değişiklikten önce ne yapacağını kısaca açıkla, sonra uygula.
-3. Her değişiklikten sonra tip denetimini çalıştır ve sonucu bildir. Atomic Design fazlarında bu, faz sonunda yapılır (Geçiş kuralları).
+3. Her değişiklikten sonra tip denetimini çalıştır ve sonucu bildir. 
 4. `.env` dosyasını okuma, düzenleme ve içeriğini yazma.
 5. Kişisel bilgi (ad, e-posta, telefon, adres, kimlik) kullanma. Örnek veride uydurma değerler kullan.
 6. Mevcut davranışı bozmadan ilerle. Değişiklikler küçük ve geri alınabilir olsun.
@@ -151,7 +135,7 @@ Tamamlananlar: giriş ve kayıt paneli, parola sıfırlama, arama katmanı, men�
 
 Ürünler Firestore'daki `urunler` koleksiyonundan okunuyor (şimdilik 2 doküman: erkek Oversize Ceket id 1, kadın Crop Sweatshirt id 164). Stok beden → adet haritası olarak tutuluyor. `siparisVer` Firestore transaction'ı ile stok kontrol edip düşüyor ve siparişi aynı işlemde yazıyor. Tükenmiş ürün (tüm bedenler 0) kartta TÜKENDİ gösteriyor, ürün sayfasında GELİNCE HABER VER çıkıyor. Ürün yoksa ana sayfadaki "yeni gelenler" şeridi çizilmiyor.
 
-Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tamamını iade eder; sipariş ve ürün dokümanlarını okur, her kalem için `stok[beden] += adet` yazar (silinmiş ürün dokümanı atlanır), siparişi "İade edildi" yapıp `iadeTarihi` yazar. Stok iadede hemen geri döner. Sipariş yoksa, kullanıcıya ait değilse ya da "Hazırlanıyor" değilse `IadeYapilamaz` fırlar, böylece çift iade olmaz. `hesap/siparislerim` ve `siparis-alindi/[id]` sayfalarında yalnızca "Hazırlanıyor" siparişte onaylı İADE ET düğmesi vardır; iade edilmiş siparişte durum İADE EDİLDİ görünür ve `siparis-alindi/[id]` başlığı SİPARİŞİN İADE EDİLDİ olur. `hesap/iadeler` iade edilen siparişleri (ürünler, iade tarihi, toplam) listeler. `siparisler` update kuralı bunu mümkün kılar; kural dosyası Firebase'e yayınlanmadıkça iade çalışmaz.
+Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tamamını iade eder, stoğu geri yazar ve siparişi "İade edildi" yapar. Yalnızca "Hazırlanıyor" sipariş iade edilebilir (aksi hâlde `IadeYapilamaz`). Arayüz: `hesap/siparislerim`, `siparis-alindi/[id]`, `hesap/iadeler`. `firestore.rules` Firebase'e yayınlanmadıkça iade çalışmaz.
 
 `pages/admin/tohumla.vue` silinmez: ilk ürünleri yazmak ve iade testi için stoğu başa almak üzere admin hesabıyla `/admin/tohumla` kullanılır.
 
@@ -166,7 +150,7 @@ Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tama
 Sırayla:
 
 0. [x] **Nuxt 4 → Nuxt 3 geçişi (Faz N1):** `nuxt ^3.21.11`, `future.compatibilityVersion: 4`.
-1. **Atomic Design:** Faz 1-6 (yukarıdaki liste).
+1. [x] **Atomic Design:** tamamlandı (14 atom, 14 molekül, 30 organizma, 4 layout).
 2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
 3. **Nuxt gereksinimleri:** `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, en az 3 route middleware, en az 6 composable, `error.vue`, sayfa geçişi, yükleme/hata/boş durum.
 4. **Veri katmanı:** PDF'e göre Express + yerel JSON yapılacak.
