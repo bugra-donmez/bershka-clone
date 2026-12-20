@@ -129,3 +129,9 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: 6 statik bilgilendirme sayfası (`hakkimizda`, `sss`, `iletisim`, `gizlilik`, `iade-kosullari`, `kullanim-kosullari`) eklendi; her biri `useSeoMeta` ile kendi başlık ve açıklamasını tanımlar, veri çekmez. Yeni bileşenler: `BaseTextarea` (15. atom), `FormMetin`, `AkordeonMaddesi`, `BilgiGezinti` (molekül), `BilgiSayfasi`, `IletisimFormu` (organizma). Metin verisi `utils/bilgi-sayfalari.ts`, tipler `types/bilgi.ts`. İletişim formu istemci tarafı doğrulama yapar (boş alan, e-posta biçimi, mesaj en az 10 karakter), hiçbir yere yazmaz. `AppFooter` içinde 4 giriş gerçek `NuxtLink` oldu. `main.css`'e 3 değişken eklendi. CLAUDE.md ve README güncellendi. `stores/`, `composables/`, `server/`, `plugins/`, `firestore.rules`, `.env`, `nuxt.config.ts`, `package.json` değişmedi.
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız, `any` araması 0. Dev sunucusu açılmadı, sayfalar tarayıcıda görülmedi.
 - Elle düzeltme: 
+
+## Giriş 17: Faz N2a, render stratejisi, SEO, hata sayfası, sayfa geçişi
+- İstek: routeRules ile 6 SSR / 4 SSG / 2 CSR, tüm sayfalarda useSeoMeta, error.vue, sayfa geçişi.
+- Yapılan: 12 routeRules kuralı, titleTemplate, 19 sayfaya useSeoMeta (6 hazır sayfanın başlık eki temizlendi), app/error.vue, sayfa geçişi, README render tablosu, BaseTextareaVariant tip taşıması.
+- Doğrulama: typecheck temiz, any 0, nuxi build başarılı, 4 sayfa prerender edildi.
+- Elle düzeltme: (boş)
