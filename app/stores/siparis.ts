@@ -1,61 +1,7 @@
 import { defineStore } from 'pinia'
 import { collection, doc, getDoc, getDocs, query, runTransaction, where } from 'firebase/firestore'
-import type { SepetKalemi } from '~/stores/sepet'
-
-export interface Adres {
-  adSoyad: string
-  telefon: string
-  sehir: string
-  adres: string
-}
-
-export interface SiparisKalemi {
-  urunId: number
-  ad: string
-  fiyat: number
-  beden: string
-  renk: string
-  adet: number
-  gorsel: string
-}
-
-export interface TeslimatBilgisi {
-  yontem: string
-  baslik: string
-  ucret: number
-  magaza: string | null
-}
-
-export interface OdemeKaydi {
-  tur: string
-  marka: string
-  taksit: number
-}
-
-export interface Siparis {
-  id: string
-  kullaniciId: string
-  tarih: string
-  urunler: SiparisKalemi[]
-  adres: Adres
-  altToplam?: number
-  kargo?: number
-  toplam: number
-  teslimat?: TeslimatBilgisi
-  odeme?: OdemeKaydi
-  durum: string
-  iadeTarihi?: string
-}
-
-export interface SiparisGirdisi {
-  kalemler: SepetKalemi[]
-  adres: Adres
-  altToplam: number
-  kargo: number
-  toplam: number
-  teslimat: TeslimatBilgisi
-  odeme: OdemeKaydi
-}
+import type { SepetKalemi } from '~/types/sepet'
+import type { Siparis, SiparisGirdisi, SiparisKalemi } from '~/types/siparis'
 
 // Sipariş sırasında bir bedenin stoğu yetmediğinde fırlatılır
 export class StokYetersiz extends Error {

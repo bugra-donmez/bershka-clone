@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { OdemeTuru } from '~/stores/odeme'
+import type { OdemeTuru } from '~/types/odeme'
 
 const odeme = useOdemeStore()
 

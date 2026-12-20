@@ -2,14 +2,7 @@ import { defineStore } from 'pinia'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 import type { Firestore } from 'firebase/firestore'
 import type { Urun } from '~/types/urun'
-
-export interface SepetKalemi {
-  anahtar: string
-  urun: Urun
-  beden: string
-  renk: string
-  adet: number
-}
+import type { SepetKalemi } from '~/types/sepet'
 
 function anahtarOlustur(id: number, beden: string, renk: string) {
   return `${id}-${beden}-${renk}`

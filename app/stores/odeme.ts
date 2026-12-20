@@ -1,19 +1,6 @@
 import { defineStore } from 'pinia'
 import type { TeslimatAnahtari } from '~/utils/teslimat'
-
-export type Adim = 'gonderi' | 'adres' | 'odeme' | 'kart' | 'ozet'
-export type OdemeTuru = 'kart' | 'giftcard' | 'incard' | 'troy'
-
-export interface KartBilgisi {
-  tur: OdemeTuru
-  marka: string
-  son4: string
-}
-
-export interface MagazaSecimi {
-  ad: string
-  adres: string
-}
+import type { Adim, KartBilgisi, MagazaSecimi, OdemeTuru } from '~/types/odeme'
 
 export const useOdemeStore = defineStore('odeme', {
   state: () => ({

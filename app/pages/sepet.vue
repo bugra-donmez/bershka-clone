@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Urun } from '~/types/urun'
-import type { SepetKalemi } from '~/stores/sepet'
+import type { SepetKalemi } from '~/types/sepet'
 import { UCRETSIZ_KARGO_SINIRI } from '~/utils/teslimat'
 
 const sepet = useSepetStore()

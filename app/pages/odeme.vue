@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Adim } from '~/stores/odeme'
+import type { Adim } from '~/types/odeme'
 
 definePageMeta({ layout: 'odeme' })
 

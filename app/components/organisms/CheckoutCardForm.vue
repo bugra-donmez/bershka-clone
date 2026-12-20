@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { OdemeTuru } from '~/stores/odeme'
+import type { OdemeTuru } from '~/types/odeme'
 import { kartNoBicimle, markaBul, rakamlar, sktBicimle, sktGecerliMi } from '~/utils/kart'
 
 const odeme = useOdemeStore()

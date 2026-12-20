@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import type { Urun } from '~/types/urun'
-import type { SepetKalemi } from '~/stores/sepet'
+import type { SepetKalemi } from '~/types/sepet'
 
 export type HesapGorunumu = 'giris' | 'kayit' | 'unuttum'
 export type MenuAnahtari = 'kadin' | 'erkek' | 'influencers'

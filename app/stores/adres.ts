@@ -1,19 +1,6 @@
 import { defineStore } from 'pinia'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
-
-export interface KayitliAdres {
-  id: string
-  ad: string
-  soyad: string
-  eposta: string
-  telKod: string
-  telefon: string
-  sokak: string
-  katDaire: string
-  postaKodu: string
-  sehir: string
-  mahalle: string
-}
+import type { KayitliAdres } from '~/types/adres'
 
 export const useAdresStore = defineStore('adres', {
   state: () => ({

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { KayitliAdres } from '~/stores/adres'
+import type { KayitliAdres } from '~/types/adres'
 import { rakamlar } from '~/utils/kart'
 import { SEHIRLER } from '~/utils/sehirler'
 

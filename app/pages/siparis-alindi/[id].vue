@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Siparis } from '~/stores/siparis'
+import type { Siparis } from '~/types/siparis'
 
 definePageMeta({ layout: 'odeme' })
 
