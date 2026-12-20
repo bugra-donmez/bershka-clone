@@ -232,32 +232,12 @@ watch(
           <BaseBadge v-else-if="urun.etiket">{{ urun.etiket }}</BaseBadge>
           <span v-else />
 
-          <button
-            type="button"
-            class="yer-imi"
-            :aria-label="favori.favoriMi(urun.id) ? 'Favorilerden çıkar' : 'Favorilere ekle'"
-            @click="favori.degistir(urun.id)"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              :fill="favori.favoriMi(urun.id) ? 'currentColor' : 'none'"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <path d="M6 3h12v18l-6-4-6 4z" />
-            </svg>
-          </button>
+          <FavoriteButton class="yer-imi" :aktif="favori.favoriMi(urun.id)" @click="favori.degistir(urun.id)" />
         </div>
 
         <div class="ad-satir">
           <h1>{{ urun.ad.toLocaleUpperCase('tr') }}</h1>
-          <div class="fiyat-kolon">
-            <BasePrice :deger="urun.fiyat" boyut="normal" :indirim="!!urun.eskiFiyat" />
-            <BasePrice v-if="urun.eskiFiyat" :deger="urun.eskiFiyat" variant="eski" />
-          </div>
+          <ProductPrice class="fiyat-kolon" :fiyat="urun.fiyat" :eski-fiyat="urun.eskiFiyat" boyut="normal" />
         </div>
 
         <div v-if="urun.kardesler.length > 1" class="renkler">
@@ -285,38 +265,22 @@ watch(
           <button v-if="olcuVar" type="button" @click="rehberAcik = true">ÖLÇÜLERİ GÖR</button>
         </div>
 
-        <div class="bedenler">
-          <div v-for="b in urun.bedenler" :key="b" class="oge">
-            <button
-              type="button"
-              class="beden"
-              :class="{ secili: secilenBeden === b, tukendi: urun.tukenBedenler.includes(b) }"
-              @click.stop="urun.tukenBedenler.includes(b) ? tukenTikla('beden', b) : bedenSec(b)"
-            >
-              {{ b }}
-              <svg
-                v-if="urun.tukenBedenler.includes(b)"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <rect x="3" y="5" width="18" height="14" />
-                <path d="M3 6l9 7 9-7" />
-              </svg>
-            </button>
-
+        <SizeSelector
+          :secenekler="urun.bedenler"
+          :secili="secilenBeden"
+          :tukenler="urun.tukenBedenler"
+          @sec="bedenSec"
+          @tuken-tikla="b => tukenTikla('beden', b)"
+        >
+          <template #balon="{ deger }">
             <StockBalloon
-              v-if="balonAcik('beden', b)"
+              v-if="balonAcik('beden', deger)"
               :haber-verildi="haberVerildi"
               @haber="haberVerildi = true"
               @benzer="benzerleriGor"
             />
-          </div>
-        </div>
+          </template>
+        </SizeSelector>
 
         <template v-if="urun.boylar?.length">
           <div class="beden-baslik">
@@ -324,38 +288,22 @@ watch(
             <button type="button" @click="bilgiPaneli = 'boy'">BOYLAR HAKKINDA YARDIM</button>
           </div>
 
-          <div class="bedenler">
-            <div v-for="b in urun.boylar" :key="b" class="oge">
-              <button
-                type="button"
-                class="beden"
-                :class="{ secili: secilenBoy === b, tukendi: urun.tukenBoylar.includes(b) }"
-                @click.stop="urun.tukenBoylar.includes(b) ? tukenTikla('boy', b) : boySec(b)"
-              >
-                {{ b }}
-                <svg
-                  v-if="urun.tukenBoylar.includes(b)"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="5" width="18" height="14" />
-                  <path d="M3 6l9 7 9-7" />
-                </svg>
-              </button>
-
+          <SizeSelector
+            :secenekler="urun.boylar"
+            :secili="secilenBoy"
+            :tukenler="urun.tukenBoylar"
+            @sec="boySec"
+            @tuken-tikla="b => tukenTikla('boy', b)"
+          >
+            <template #balon="{ deger }">
               <StockBalloon
-                v-if="balonAcik('boy', b)"
+                v-if="balonAcik('boy', deger)"
                 :haber-verildi="haberVerildi"
                 @haber="haberVerildi = true"
                 @benzer="benzerleriGor"
               />
-            </div>
-          </div>
+            </template>
+          </SizeSelector>
 
           <p v-if="urun.modelBoyu" class="model-boyu">Modelin boyu: {{ urun.modelBoyu }}</p>
         </template>
@@ -754,16 +702,11 @@ hr {
   cursor: pointer;
 }
 
-.bedenler,
 .rehber-bedenler {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 6px;
   margin: 10px 0 16px;
-}
-
-.oge {
-  position: relative;
 }
 
 .beden {

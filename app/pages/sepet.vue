@@ -94,10 +94,7 @@ function kodUygula() {
               }}
             </p>
 
-            <div class="toplam">
-              <span>TOPLAM <small>(KDV dahil)</small></span>
-              <b>{{ fiyatYaz(sepet.toplamFiyat) }}</b>
-            </div>
+            <SummaryRow variant="sepet" etiket="TOPLAM" not="(KDV dahil)" :deger="fiyatYaz(sepet.toplamFiyat)" />
 
             <button type="button" class="yesil" @click="isleme">
               SİPARİŞİ İŞLEME AL ({{ sepet.toplamAdet }})
@@ -268,28 +265,6 @@ function kodUygula() {
   background: #f1f4f8;
   font-size: 12px;
   line-height: 1.5;
-}
-
-.toplam {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 22px;
-  font-size: 15px;
-}
-
-.toplam > span {
-  font-weight: 700;
-}
-
-.toplam small {
-  font-size: 12px;
-  font-weight: 400;
-  color: #777;
-}
-
-.toplam b {
-  font-size: 18px;
 }
 
 .yesil {

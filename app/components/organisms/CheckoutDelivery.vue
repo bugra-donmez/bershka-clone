@@ -52,9 +52,7 @@ function magazaSecildi(m: { ad: string; adres: string }) {
       <b class="ucret" :class="{ yesil: ucret(s.anahtar) === 0 }">{{ ucretYaz(s.anahtar) }}</b>
     </button>
 
-    <div class="ck-alt">
-      <BaseButton variant="devam" class="ck-sag" :disabled="!odeme.yontem" @click="devam">DEVAM ET</BaseButton>
-    </div>
+    <CheckoutStepActions devam-yazi="DEVAM ET" :devam-pasif="!odeme.yontem" @devam="devam" />
 
     <StoreFinder :acik="magazaAcik" :baslik="finderBaslik" @kapat="magazaAcik = false" @sec="magazaSecildi" />
   </div>

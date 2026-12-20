@@ -54,24 +54,7 @@ function bedenSec(beden: string) {
           </svg>
         </button>
 
-        <button
-          type="button"
-          class="ikon"
-          :aria-label="favorili ? 'Favorilerden çıkar' : 'Favorilere ekle'"
-          @click="favori.degistir(urun.id)"
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            :fill="favorili ? 'currentColor' : 'none'"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path d="M6 3h12v18l-6-4-6 4z" />
-          </svg>
-        </button>
+        <FavoriteButton class="ikon" :aktif="favorili" @click="favori.degistir(urun.id)" />
       </div>
     </div>
 
@@ -79,11 +62,9 @@ function bedenSec(beden: string) {
       <p v-if="urun.etiket" class="etiket" :class="{ kampanya: urun.etiket.startsWith('KAMPANYA') }">{{ urun.etiket }}</p>
       <p class="ad">{{ buyukAd }}</p>
 
-      <p class="fiyat-satir">
-        <BasePrice :deger="urun.fiyat" boyut="orta" :indirim="!!urun.eskiFiyat" :tukendi="tukendi && !urun.eskiFiyat" />
-        <BasePrice v-if="urun.eskiFiyat" :deger="urun.eskiFiyat" variant="eski" />
+      <ProductPrice class="fiyat-satir" :fiyat="urun.fiyat" :eski-fiyat="urun.eskiFiyat" :tukendi="tukendi">
         <BaseBadge v-if="tukendi" variant="tukendi">TÜKENDİ</BaseBadge>
-      </p>
+      </ProductPrice>
 
       <p class="renk">{{ urun.renkSayisi }} RENK</p>
     </NuxtLink>

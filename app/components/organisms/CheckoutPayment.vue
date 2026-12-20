@@ -44,13 +44,13 @@ function geri() {
       </button>
     </div>
 
-    <div class="ck-alt">
-      <BaseButton variant="metin" @click="geri">
-        <BaseIcon ad="ok-sol" :boyut="16" />
-        GÖNDERİ YÖNTEMİNE DÖN
-      </BaseButton>
-      <BaseButton variant="devam" class="ck-sag" :disabled="!odeme.odemeTuru" @click="odeme.adim = 'kart'">DEVAM ET</BaseButton>
-    </div>
+    <CheckoutStepActions
+      geri-yazi="GÖNDERİ YÖNTEMİNE DÖN"
+      devam-yazi="DEVAM ET"
+      :devam-pasif="!odeme.odemeTuru"
+      @geri="geri"
+      @devam="odeme.adim = 'kart'"
+    />
   </div>
 </template>
 

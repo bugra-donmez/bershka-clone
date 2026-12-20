@@ -27,18 +27,13 @@ const kargoGoster = computed(() => odeme.adim === 'odeme' || odeme.adim === 'kar
       </div>
 
       <div class="toplamlar">
-        <div class="satir">
-          <span>ALT TOPLAM</span>
-          <b>{{ fiyatYaz(alt) }}</b>
-        </div>
-        <div v-if="kargoGoster" class="satir">
-          <span>KARGO ÜCRETİ</span>
-          <b>{{ kargo === 0 ? 'ÜCRETSİZ' : fiyatYaz(kargo) }}</b>
-        </div>
-        <div class="satir buyuk">
-          <span>TOPLAM <small>(KDV dahil)</small></span>
-          <b>{{ fiyatYaz(toplam) }}</b>
-        </div>
+        <SummaryRow etiket="ALT TOPLAM" :deger="fiyatYaz(alt)" />
+        <SummaryRow
+          v-if="kargoGoster"
+          etiket="KARGO ÜCRETİ"
+          :deger="kargo === 0 ? 'ÜCRETSİZ' : fiyatYaz(kargo)"
+        />
+        <SummaryRow buyuk etiket="TOPLAM" not="(KDV dahil)" :deger="fiyatYaz(toplam)" />
       </div>
     </aside>
   </div>
@@ -99,26 +94,4 @@ h2 {
   color: #000;
 }
 
-.satir {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 10px;
-}
-
-.satir.buyuk {
-  margin: 20px 0 0;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.satir.buyuk small {
-  font-size: 10px;
-  font-weight: 400;
-  color: #777;
-}
-
-.satir b {
-  font-weight: 700;
-}
 </style>

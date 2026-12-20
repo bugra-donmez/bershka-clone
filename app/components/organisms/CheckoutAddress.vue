@@ -119,13 +119,13 @@ function satir1(a: KayitliAdres) {
         ADRES EKLE
       </button>
 
-      <div class="ck-alt">
-        <BaseButton variant="metin" @click="odeme.adim = 'gonderi'">
-          <BaseIcon ad="ok-sol" :boyut="16" />
-          GÖNDERİ YÖNTEMİNE DÖN
-        </BaseButton>
-        <BaseButton variant="devam" class="ck-sag" :disabled="!adresSecili" @click="odeme.adim = 'odeme'">DEVAM ET</BaseButton>
-      </div>
+      <CheckoutStepActions
+        geri-yazi="GÖNDERİ YÖNTEMİNE DÖN"
+        devam-yazi="DEVAM ET"
+        :devam-pasif="!adresSecili"
+        @geri="odeme.adim = 'gonderi'"
+        @devam="odeme.adim = 'odeme'"
+      />
     </template>
 
     <!-- Adres formu -->
@@ -175,15 +175,13 @@ function satir1(a: KayitliAdres) {
 
         <BaseError v-if="genelHata" boyut="12" class="genel-hata">{{ genelHata }}</BaseError>
 
-        <div class="ck-alt">
-          <BaseButton variant="metin" @click="odeme.adim = 'gonderi'">
-            <BaseIcon ad="ok-sol" :boyut="16" />
-            GÖNDERİ YÖNTEMİNE DÖN
-          </BaseButton>
-          <BaseButton type="submit" variant="devam" class="ck-sag" :disabled="kaydediliyor">
-            {{ kaydediliyor ? 'KAYDEDİLİYOR...' : 'DEVAM ET' }}
-          </BaseButton>
-        </div>
+        <CheckoutStepActions
+          geri-yazi="GÖNDERİ YÖNTEMİNE DÖN"
+          :devam-yazi="kaydediliyor ? 'KAYDEDİLİYOR...' : 'DEVAM ET'"
+          devam-tip="submit"
+          :devam-pasif="kaydediliyor"
+          @geri="odeme.adim = 'gonderi'"
+        />
       </form>
     </template>
   </div>

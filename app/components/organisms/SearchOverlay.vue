@@ -78,34 +78,9 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
             KAPAT
           </button>
 
-          <NuxtLink v-if="kullanici.kullanici" to="/hesap" class="oge">
-            <BaseDot :boyut="20" />
-            {{ gorunenAd }}
-          </NuxtLink>
-          <button v-else type="button" class="oge" @click="girisAc">
-            <BaseDot :boyut="20" />
-            OTURUM AÇ
-          </button>
+          <AccountLink class="oge" :girisli="!!kullanici.kullanici" :ad="gorunenAd" @giris="girisAc" />
 
-          <NuxtLink to="/sepet" class="oge">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M4 8h11v13H4z" />
-              <path d="M15 12h5V3h-9v5" />
-              <text
-                v-if="sepet.toplamAdet > 0"
-                x="9.5"
-                y="17.5"
-                text-anchor="middle"
-                font-size="9"
-                font-weight="700"
-                fill="currentColor"
-                stroke="none"
-              >
-                {{ sepet.toplamAdet }}
-              </text>
-            </svg>
-            SEPET
-          </NuxtLink>
+          <CartLink class="oge" :adet="sepet.toplamAdet" />
         </div>
       </div>
 

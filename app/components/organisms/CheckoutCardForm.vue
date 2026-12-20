@@ -120,13 +120,12 @@ function devam() {
       <p class="uyari">Bu bir ders projesidir, gerçek kart bilgisi girme.</p>
     </div>
 
-    <div class="ck-alt">
-      <BaseButton variant="metin" @click="odeme.adim = 'odeme'">
-        <BaseIcon ad="ok-sol" :boyut="16" />
-        ÖDEME YÖNTEMİNE DÖN
-      </BaseButton>
-      <BaseButton type="submit" variant="devam" class="ck-sag">{{ kartFormu ? 'SİPARİŞE GÖZ AT' : 'KARTI ONAYLA' }}</BaseButton>
-    </div>
+    <CheckoutStepActions
+      geri-yazi="ÖDEME YÖNTEMİNE DÖN"
+      :devam-yazi="kartFormu ? 'SİPARİŞE GÖZ AT' : 'KARTI ONAYLA'"
+      devam-tip="submit"
+      @geri="odeme.adim = 'odeme'"
+    />
   </form>
 </template>
 

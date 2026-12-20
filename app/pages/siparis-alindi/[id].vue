@@ -63,28 +63,28 @@ async function iadeEt() {
       <h1>{{ siparis.durum === 'İade edildi' ? 'SİPARİŞİN İADE EDİLDİ' : 'SİPARİŞİN ALINDI' }}</h1>
       <p class="no">Sipariş no: {{ siparis.id }}</p>
 
-      <div v-for="(u, i) in siparis.urunler" :key="i" class="kalem">
-        <BaseImage :src="u.gorsel" :alt="u.ad" zemin />
-        <div>
-          <p class="ad">{{ u.ad.toLocaleUpperCase('tr') }}</p>
-          <p class="alt">{{ u.beden }} · {{ u.renk.toLocaleUpperCase('tr') }} · {{ u.adet }} ADET</p>
-        </div>
+      <OrderLineItem
+        v-for="(u, i) in siparis.urunler"
+        :key="i"
+        variant="detay"
+        :gorsel="u.gorsel"
+        :ad="u.ad"
+        :beden="u.beden"
+        :renk="u.renk"
+        :adet="u.adet"
+      >
         <BasePrice :deger="u.fiyat * u.adet" etiket="p" />
-      </div>
+      </OrderLineItem>
 
       <div class="toplamlar">
-        <div v-if="siparis.altToplam !== undefined" class="satir">
-          <span>ALT TOPLAM</span>
-          <b>{{ fiyatYaz(siparis.altToplam) }}</b>
-        </div>
-        <div v-if="siparis.kargo !== undefined" class="satir">
-          <span>KARGO ÜCRETİ</span>
-          <b>{{ siparis.kargo === 0 ? 'ÜCRETSİZ' : fiyatYaz(siparis.kargo) }}</b>
-        </div>
-        <div class="satir buyuk">
-          <span>TOPLAM</span>
-          <b>{{ fiyatYaz(siparis.toplam) }}</b>
-        </div>
+        <SummaryRow v-if="siparis.altToplam !== undefined" variant="siparis" etiket="ALT TOPLAM" :deger="fiyatYaz(siparis.altToplam)" />
+        <SummaryRow
+          v-if="siparis.kargo !== undefined"
+          variant="siparis"
+          etiket="KARGO ÜCRETİ"
+          :deger="siparis.kargo === 0 ? 'ÜCRETSİZ' : fiyatYaz(siparis.kargo)"
+        />
+        <SummaryRow variant="siparis" buyuk etiket="TOPLAM" :deger="fiyatYaz(siparis.toplam)" />
       </div>
 
       <div v-if="siparis.teslimat" class="bilgi">
@@ -133,53 +133,9 @@ h1 {
   color: #777;
 }
 
-.kalem {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 0;
-  border-top: 1px solid var(--renk-kenar);
-}
-
-.kalem img {
-  width: 56px;
-  height: 78px;
-}
-
-.kalem > div {
-  flex: 1;
-}
-
-.kalem p {
-  margin: 0;
-  font-size: 11px;
-}
-
-.ad {
-  font-weight: 700;
-}
-
-.alt {
-  margin-top: 4px !important;
-  color: #777;
-}
-
 .toplamlar {
   padding: 16px 0;
   border-top: 1px solid var(--renk-kenar);
-}
-
-.satir {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 11px;
-}
-
-.satir.buyuk {
-  margin-top: 12px;
-  font-size: 14px;
-  font-weight: 700;
 }
 
 .bilgi {

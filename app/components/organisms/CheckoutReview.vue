@@ -190,15 +190,14 @@ async function siparisOlustur() {
 
     <BaseError v-if="hata" boyut="11" class="hata">{{ hata }}</BaseError>
 
-    <div class="ck-alt">
-      <BaseButton variant="metin" @click="odeme.adim = 'odeme'">
-        <BaseIcon ad="ok-sol" :boyut="16" />
-        ÖDEME YÖNTEMİNE DÖN
-      </BaseButton>
-      <BaseButton variant="devam" class="ck-sag ode" :disabled="yukleniyor" @click="siparisOlustur">
-        {{ yukleniyor ? 'ÖDEME İŞLENİYOR...' : 'ÖDE VE SİPARİŞİNİ OLUŞTUR' }}
-      </BaseButton>
-    </div>
+    <CheckoutStepActions
+      geri-yazi="ÖDEME YÖNTEMİNE DÖN"
+      :devam-yazi="yukleniyor ? 'ÖDEME İŞLENİYOR...' : 'ÖDE VE SİPARİŞİNİ OLUŞTUR'"
+      :devam-pasif="yukleniyor"
+      devam-genis
+      @geri="odeme.adim = 'odeme'"
+      @devam="siparisOlustur"
+    />
   </div>
 </template>
 
@@ -320,7 +319,4 @@ async function siparisOlustur() {
   margin: 14px 0 0;
 }
 
-.ck-sag.ode {
-  min-width: 190px;
-}
 </style>

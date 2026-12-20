@@ -50,10 +50,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
   <Transition name="menu">
     <div v-if="arayuz.menuPaneli" class="kaplama">
       <aside class="panel">
-        <button type="button" class="arama" @click="aramayaGec">
-          <BaseIcon ad="ara" :boyut="16" />
-          BURADA ARA
-        </button>
+        <SearchTrigger class="arama" @click="aramayaGec" />
 
         <!-- KADIN ve ERKEK -->
         <div v-if="cinsiyetMenusu && arayuz.menuPaneli !== 'influencers'" class="liste">
