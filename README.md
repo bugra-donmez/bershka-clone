@@ -4,6 +4,8 @@ Bershka e-ticaret sitesinin ders projesi olarak hazırlanmış bir klonu. Ürün
 
 ## Yasal not
 
+Bilgilendirme sayfaları (`/hakkimizda`, `/sss`, `/iletisim`, `/gizlilik`, `/iade-kosullari`, `/kullanim-kosullari`) örnek metindir; her birinde "Örnek metin, ders projesi" notu bulunur. İletişim formu doğrulama yapar ama hiçbir yere göndermez; `destek@ornek.example` uydurma bir adrestir.
+
 Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grubu ile hiçbir bağlantısı, onayı ya da ortaklığı yoktur. Bershka adı, logosu ve tasarımı ile ürün, marka ve karakter adları ilgili hak sahiplerine aittir. Projede orijinal fotoğraf, video, logo ya da site kodu kullanılmamıştır. Görseller örnek (placeholder) görsellerdir. Proje ticari amaçla kullanılamaz ve yayınlanamaz.
 
 ## Yığın
@@ -55,9 +57,9 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 
 | Katman | Bileşenler |
 |---|---|
-| Atom (14) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseSelect |
-| Molekül (14) | AccountLink, CaptchaKutu, CartLink, CheckoutStepActions, FavoriteButton, FormAlan, FormSecim, OrderCard, OrderLineItem, ProductPrice, SearchTrigger, SizeSelector, StockBalloon, SummaryRow |
-| Organizma (30) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder |
+| Atom (15) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseSelect, BaseTextarea |
+| Molekül (17) | AccountLink, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, FavoriteButton, FormAlan, FormMetin, FormSecim, OrderCard, OrderLineItem, ProductPrice, SearchTrigger, SizeSelector, StockBalloon, SummaryRow |
+| Organizma (32) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
 ### Bağımlılık kuralları

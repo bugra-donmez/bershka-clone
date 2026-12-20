@@ -26,7 +26,7 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası
 
 ## Klasör yapısı
 
-- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`, `admin/tohumla`.
+- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`, `admin/tohumla`, bilgilendirme sayfaları (`hakkimizda`, `sss`, `iletisim`, `gizlilik`, `iade-kosullari`, `kullanim-kosullari`).
 - `app/layouts` (şablonlar): `default.vue`, `odeme.vue`, `auth.vue`, `account.vue`. `default`, `auth` ve `account` `AppShell` organizmasını kullanır; `odeme` sade kendi çerçevesidir. Layout'ta store, script ve veri yoktur.
 - `app/components/atoms`, `molecules`, `organisms`: katman klasörleri (`Base` önekli atomlar; bkz. Atomic Design).
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
@@ -77,7 +77,7 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 
 ### Geçiş durumu
 
-Atomic Design geçişi tamamlandı: 14 atom, 14 molekül, 30 organizma, 4 layout. Ayrıntılı bileşen listesi README.md içindedir.
+Atomic Design geçişi tamamlandı: 15 atom, 17 molekül, 32 organizma, 4 layout. Ayrıntılı bileşen listesi README.md içindedir.
 
 ## Veri modeli
 
@@ -151,11 +151,11 @@ Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tama
 Sırayla:
 
 0. [x] **Nuxt 4 → Nuxt 3 geçişi (Faz N1):** `nuxt ^3.21.11`, `future.compatibilityVersion: 4`.
-1. [x] **Atomic Design:** tamamlandı (14 atom, 14 molekül, 30 organizma, 4 layout). 15. atom (`BaseSpinner`) madde 3'te eklenecek.
+1. [x] **Atomic Design:** tamamlandı (şu an 15 atom, 17 molekül, 32 organizma, 4 layout). Faz S1'de `BaseTextarea` 15. atom oldu; `BaseSpinner` madde 3'te 16. atom olarak eklenecek.
 2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
-3. **Nuxt gereksinimleri:** `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, en az 3 route middleware, en az 6 composable, `error.vue`, sayfa geçişi, yükleme/hata/boş durum, 15. atom `BaseSpinner`.
+3. **Nuxt gereksinimleri:** `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, en az 3 route middleware, en az 6 composable, `error.vue`, sayfa geçişi, yükleme/hata/boş durum, `BaseSpinner` atomu.
 4. **Veri katmanı:** PDF'e göre Express + yerel JSON yapılacak.
-5. **Eksik sayfalar:** arama sonuçları, marka, kampanya, 6 bilgilendirme sayfası, yorumlar, adreslerim, hızlı önizleme, adres penceresi.
+5. **Eksik sayfalar:** arama sonuçları, marka, kampanya, yorumlar, adreslerim, hızlı önizleme, adres penceresi.
 6. **Responsive:** mobil, tablet, masaüstü.
 7. **Bershka'ya görsel yaklaştırma:** font, yazı boyutları, boşluklar ve renkler (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Görseller yer tutucu ya da telifsizdir; telifli görsel kullanılmaz.
 8. **Teslim:** README, AI-LOG, en az 50 commit, temiz `npm install` denemesi, demo videosu, kısa rapor, depo erişimi.

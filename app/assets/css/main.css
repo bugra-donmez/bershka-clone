@@ -66,6 +66,9 @@
   --kutu-20: 20px;
   --girdi-genislik-bulten: 280px;
   --girdi-genislik-bulten-kutu: 300px;
+  --girdi-yukseklik-mesaj: 140px;
+  --bilgi-yan-genislik: 220px;
+  --bilgi-icerik-genislik: 800px;
 
   /* Katman sırası */
   --z-panel: 200;

@@ -42,6 +42,14 @@ const yardim = [
 
 const biz = ['BERSHKA HAKKINDA', 'BİZİMLE ÇALIŞ', 'MAĞAZALARIMIZ']
 
+// Gerçek sayfası olan girişler; diğerleri henüz bağlı değil
+const sayfaYollari: Record<string, string> = {
+  'İADELER': '/iade-kosullari',
+  'BERSHKA HAKKINDA': '/hakkimizda',
+  'SATIN ALMA ŞARTLARI VE KOŞULLARI': '/kullanim-kosullari',
+  'GİZLİLİK POLİTİKASI': '/gizlilik'
+}
+
 const sosyal = ['IG', 'FB', 'X', 'TT', 'SC', 'YT', 'PN', 'SP']
 
 const yasal = [
@@ -96,12 +104,18 @@ const yasal = [
 
       <div class="kolon">
         <h3>YARDIM</h3>
-        <BaseLink v-for="y in yardim" :key="y">{{ y }}</BaseLink>
+        <template v-for="y in yardim" :key="y">
+          <NuxtLink v-if="sayfaYollari[y]" :to="sayfaYollari[y]">{{ y }}</NuxtLink>
+          <BaseLink v-else>{{ y }}</BaseLink>
+        </template>
       </div>
 
       <div class="kolon">
         <h3>WE ARE BERSHKA</h3>
-        <BaseLink v-for="b in biz" :key="b">{{ b }}</BaseLink>
+        <template v-for="b in biz" :key="b">
+          <NuxtLink v-if="sayfaYollari[b]" :to="sayfaYollari[b]">{{ b }}</NuxtLink>
+          <BaseLink v-else>{{ b }}</BaseLink>
+        </template>
       </div>
 
       <div class="kolon">
@@ -116,7 +130,10 @@ const yasal = [
 
     <div class="alt">
       <div class="yasal">
-        <BaseLink v-for="y in yasal" :key="y">{{ y }}</BaseLink>
+        <template v-for="y in yasal" :key="y">
+          <NuxtLink v-if="sayfaYollari[y]" :to="sayfaYollari[y]">{{ y }}</NuxtLink>
+          <BaseLink v-else>{{ y }}</BaseLink>
+        </template>
       </div>
 
       <div class="sag">
