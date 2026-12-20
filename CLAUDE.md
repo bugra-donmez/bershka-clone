@@ -28,7 +28,7 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır ve Atomic Design geçişi 
 
 - `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`.
 - `app/layouts`: şu an `default.vue` (header, paneller, footer) ve `odeme.vue` (sade ödeme çerçevesi). Hedef 4 layout: `default`, `odeme`, `auth`, `account`.
-- `app/components`: panel bileşenleri (`AccountPanel`, `SearchOverlay`, `MenuPanel`, `CartAddedPanel`, `SidePanel`), ürün bileşenleri (`ProductCard`, `ProductSlider`, `StockBalloon`, `StockModal`), sepet bileşenleri (`CartTabs`, `DeletedToast`, `RecommendStrip`), ödeme adımları (`CheckoutDelivery`, `CheckoutAddress`, `CheckoutPayment`, `CheckoutCardForm`, `CheckoutReview`, `CheckoutSummary`), hesap bileşenleri (`QrSahte`, `FormAlan`, `FormSecim`).
+- `app/components`: panel bileşenleri (`AccountPanel`, `SearchOverlay`, `MenuPanel`, `CartAddedPanel`, `SidePanel`), ürün bileşenleri (`ProductCard`, `ProductSlider`, `StockBalloon`, `StockModal`), sepet bileşenleri (`CartTabs`, `DeletedToast`, `RecommendStrip`), ödeme adımları (`CheckoutDelivery`, `CheckoutAddress`, `CheckoutPayment`, `CheckoutCardForm`, `CheckoutReview`, `CheckoutSummary`), hesap bileşenleri (`BaseQr`, `FormAlan`, `FormSecim`).
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
 - `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`).
 - `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`.
@@ -88,7 +88,8 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 
 - [x] **Faz 1:** `atoms`, `molecules`, `organisms` klasörleri, bileşenlerin taşınması, `pathPrefix: false` (`templates` klasörü yok).
 - [x] **Faz 2:** `BaseButton` ve `BaseInput` (en az 5 yerde kullan).
-- [ ] **Faz 3:** `BaseCheckbox`, `BaseBadge` ve diğer atomlar (Icon, Price, Rating, Tag, Spinner vb.); toplam 15 atoma ulaş.
+- [x] **Faz 3a:** `BaseButton` varsayılanı `stilsiz`, `BaseCheckbox`, `BaseBadge`, `BaseSelect`, `BaseDot` ve `BaseQr` adları (toplam 8 atom).
+- [ ] **Faz 3b:** Kalan atomlar (Icon, Price, Rating, Tag, Spinner vb. envanterde gerçekten tekrar edenler); toplam 15 atoma ulaş.
 - [ ] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar); toplam 12 molekül.
 - [ ] **Faz 5:** Layout'lar: `auth` ve `account` layout'larını ekle, layout'lardaki store kullanımını organizmalara taşı, kategori sayfalarında veri çekmeyi sayfaya al.
 - [ ] **Faz 6:** Organizma sayısı (en az 8) ve bağımlılık yönü son kontrolü; README'de Atomic Design bölümü.

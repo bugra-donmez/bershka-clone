@@ -57,3 +57,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: `atoms/BaseButton.vue` (variant: devam, metin, sayfa, cerceveli, etiket) ve `atoms/BaseInput.vue` (variant: sayfa, arac, bulten, alan; `defineModel`, `hata` prop) eklendi; 5 ödeme organizması, `giris`, `kayit`, `index`, `urunler` ve `FormAlan` bunlara geçirildi. Yeni CSS değişkenleri `main.css`'e eklendi, `.ck-geri`/`.ck-devam` kaldırılıp `.ck-sag` bırakıldı. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız; `/`, `/kadin`, `/erkek`, `/sepet`, `/giris`, `/kayit`, `/urunler`, `/urun/1`, `/odeme` 200. Görünüm tarayıcıda gözle karşılaştırılmadı.
 - Elle düzeltme: 
+
+## Kayıt 8: Atomic Design Faz 3a (BaseCheckbox, BaseBadge, BaseSelect, yeniden adlandırma)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: `BaseButton` varsayılan variant'ı `stilsiz` yapıldı (tüm kullanımlar zaten açık variant veriyordu). Envanter çıkarıldı; `BaseCheckbox` (onay, sart, hesap, filtre), `BaseBadge` (yeni, kart, cerceveli, altin, tukendi) ve `BaseSelect` (form, arac, telefon) eklendi ve 3+ yerde kullanıldı. `BaseRadio` envanterde radio olmadığı için çıkarılmadı. `IkonNokta` → `BaseDot`, `QrSahte` → `BaseQr`. `main.css`'e yeni değişkenler eklendi. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. Not: oturum sırasında bir kez `git mv` çalıştırıldı (yalnızca `IkonNokta` → `BaseDot` adı index'e alındı).
+- Elle düzeltme: 
