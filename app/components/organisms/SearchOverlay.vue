@@ -74,9 +74,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
         <div class="sag">
           <button type="button" class="oge" @click="arayuz.aramaKapat()">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M4 4l16 16M20 4L4 20" />
-            </svg>
+            <BaseIcon ad="kapat" :kalinlik="2.2" />
             KAPAT
           </button>
 
@@ -113,10 +111,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
       <div class="govde">
         <form class="kutu" @submit.prevent="git(metin)">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
+          <BaseIcon ad="ara" :boyut="24" />
 
           <input
             ref="girdi"
@@ -138,10 +133,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
           <ul v-if="oneriler.length" class="oneriler">
             <li v-for="o in oneriler" :key="o">
               <button type="button" @click="git(o)">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M20 20l-3.5-3.5" />
-                </svg>
+                <BaseIcon ad="ara" :boyut="16" />
                 {{ o }}
               </button>
             </li>

@@ -66,11 +66,11 @@ function kodUygula() {
         <div class="kalemler">
           <article v-for="k in sepet.liste" :key="k.anahtar" class="kalem">
             <NuxtLink :to="`/urun/${k.urun.id}`" class="resim">
-              <img :src="k.urun.gorsel" :alt="k.urun.ad" />
+              <BaseImage :src="k.urun.gorsel" :alt="k.urun.ad" blok zemin />
             </NuxtLink>
 
             <NuxtLink :to="`/urun/${k.urun.id}`" class="ad">{{ k.urun.ad.toLocaleUpperCase('tr') }}</NuxtLink>
-            <p class="fiyat" :class="{ indirim: k.urun.eskiFiyat }">{{ fiyatYaz(k.urun.fiyat) }}</p>
+            <BasePrice :deger="k.urun.fiyat" etiket="p" boyut="orta" :indirim="!!k.urun.eskiFiyat" class="fiyat" />
             <p class="secenek">
               <span>{{ k.beden }}</span>
               {{ k.renk.toLocaleUpperCase('tr') }}
@@ -111,9 +111,9 @@ function kodUygula() {
             </button>
 
             <div v-if="kodAcik" class="kod-alan">
-              <input v-model="kod" type="text" placeholder="KODU GİR" @keyup.enter="kodUygula" />
+              <BaseInput v-model="kod" variant="kod" placeholder="KODU GİR" @keyup.enter="kodUygula" />
               <button type="button" @click="kodUygula">UYGULA</button>
-              <p v-if="kodHata" class="kod-hata">{{ kodHata }}</p>
+              <BaseError v-if="kodHata" boyut="11" class="kod-hata">{{ kodHata }}</BaseError>
             </div>
           </div>
         </aside>
@@ -193,9 +193,6 @@ function kodUygula() {
 .resim img {
   width: 100%;
   aspect-ratio: 2 / 3;
-  object-fit: cover;
-  display: block;
-  background: var(--renk-gorsel-zemin);
 }
 
 .kalem p {
@@ -214,14 +211,6 @@ function kodUygula() {
 .fiyat {
   display: inline-block;
   margin-top: 8px !important;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.fiyat.indirim {
-  padding: 1px 3px;
-  background: #d62828;
-  color: #fff;
 }
 
 .secenek {
@@ -353,20 +342,6 @@ function kodUygula() {
   padding: 0 20px 20px;
 }
 
-.kod-alan input {
-  flex: 1;
-  height: 42px;
-  padding: 0 12px;
-  border: 1px solid #999;
-  font-size: 12px;
-  letter-spacing: 0.3px;
-}
-
-.kod-alan input:focus {
-  outline: none;
-  border-color: #000;
-}
-
 .kod-alan button {
   width: 96px;
   border: none;
@@ -380,7 +355,5 @@ function kodUygula() {
 .kod-hata {
   flex-basis: 100%;
   margin: 0;
-  font-size: 11px;
-  color: var(--renk-hata);
 }
 </style>

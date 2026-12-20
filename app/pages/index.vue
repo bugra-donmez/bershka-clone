@@ -31,13 +31,13 @@ function aboneOl() {
         :to="`/urunler?kategori=${k.slug}`"
         class="kategori"
       >
-        <img :src="`https://placehold.co/600x750/e5e5e5/000?text=${k.slug}`" :alt="k.ad" />
+        <BaseImage :src="`https://placehold.co/600x750/e5e5e5/000?text=${k.slug}`" :alt="k.ad" blok zemin />
         <span>{{ k.ad }}</span>
       </NuxtLink>
     </section>
 
     <NuxtLink to="/urunler" class="promo">
-      <img src="https://placehold.co/1600x700/555/fff?text=OZEL+FIYATLAR" alt="Özel fiyatlar" />
+      <BaseImage src="https://placehold.co/1600x700/555/fff?text=OZEL+FIYATLAR" alt="Özel fiyatlar" blok />
       <span class="etiket">ÖZEL FİYATLAR</span>
     </NuxtLink>
 
@@ -57,7 +57,7 @@ function aboneOl() {
         <BaseButton type="submit" variant="cerceveli">ABONE OL</BaseButton>
       </form>
 
-      <p v-if="aboneDurum === 'hata'" class="hata">Geçerli bir e-posta adresi gir.</p>
+      <BaseError v-if="aboneDurum === 'hata'" boyut="13" class="hata">Geçerli bir e-posta adresi gir.</BaseError>
     </section>
   </div>
 </template>
@@ -77,9 +77,6 @@ function aboneOl() {
 .kategori img {
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  display: block;
-  background: var(--renk-gorsel-zemin);
 }
 
 .kategori span {
@@ -104,8 +101,6 @@ function aboneOl() {
 .promo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 .etiket {
@@ -181,7 +176,5 @@ function aboneOl() {
 
 .hata {
   margin: 12px 0 0;
-  font-size: 13px;
-  color: var(--renk-hata);
 }
 </style>

@@ -195,9 +195,7 @@ onUnmounted(() => window.removeEventListener('resize', seritGuncelle))
     aria-label="Geri"
     @click="seritKaydir(-1)"
   >
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-      <path d="M15 5l-7 7 7 7" />
-    </svg>
+    <BaseIcon ad="ok-sol-ince" :boyut="14" :kalinlik="2.6" />
   </button>
 
   <nav ref="seritRef" class="sekmeler" @scroll="seritGuncelle">
@@ -223,9 +221,7 @@ onUnmounted(() => window.removeEventListener('resize', seritGuncelle))
     aria-label="İleri"
     @click="seritKaydir(1)"
   >
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-      <path d="M9 5l7 7-7 7" />
-    </svg>
+    <BaseIcon ad="ok-sag-ince" :boyut="14" :kalinlik="2.6" />
   </button>
 </div>
     </header>

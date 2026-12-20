@@ -14,9 +14,9 @@ const kargoGoster = computed(() => odeme.adim === 'odeme' || odeme.adim === 'kar
         <h2>SİPARİŞİN ÖZETİ ({{ sepet.toplamAdet }})</h2>
 
         <div v-for="k in sepet.liste" :key="k.anahtar" class="kalem">
-          <img :src="k.urun.gorsel" :alt="k.urun.ad" />
+          <BaseImage :src="k.urun.gorsel" :alt="k.urun.ad" zemin />
           <div>
-            <p class="fiyat">{{ fiyatYaz(k.urun.fiyat * k.adet) }}</p>
+            <BasePrice :deger="k.urun.fiyat * k.adet" etiket="p" />
             <p class="ad">{{ k.urun.ad.toLocaleUpperCase('tr') }}</p>
             <p class="alt-yazi">
               <span>{{ k.beden }}</span>
@@ -79,8 +79,6 @@ h2 {
   flex: 0 0 56px;
   width: 56px;
   height: 78px;
-  object-fit: cover;
-  background: var(--renk-gorsel-zemin);
 }
 
 .kalem p {
@@ -88,7 +86,6 @@ h2 {
   font-size: 10px;
 }
 
-.kalem .fiyat,
 .kalem .ad {
   font-weight: 700;
 }

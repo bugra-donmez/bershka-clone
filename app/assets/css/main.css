@@ -13,7 +13,10 @@
   --renk-pasif-koyu: #888;
   --renk-kenar-orta: #999;
   --renk-altin: #a8741a;
-  --renk-yazi-gri: #444;
+  --renk-indirim: #d62828;
+  --renk-perde-10: rgba(0, 0, 0, 0.1);
+  --renk-perde-15: rgba(0, 0, 0, 0.15);
+  --renk-perde-20: rgba(0, 0, 0, 0.2);
 
   /* Yazı */
   --font-ana: 'Inter', Arial, Helvetica, sans-serif;
@@ -24,12 +27,14 @@
   --yazi-8: 8px;
   --yazi-10: 10px;
   --yazi-11: 11px;
+  --yazi-16: 16px;
   --harf-araligi: 1px;
   --harf-araligi-ince: 0.3px;
 
   /* Boşluklar */
   --bosluk-1: 1px;
   --bosluk-2: 2px;
+  --bosluk-3: 3px;
   --bosluk-4: 4px;
   --bosluk-5: 5px;
   --bosluk-6: 6px;
@@ -37,6 +42,7 @@
   --bosluk-12: 12px;
   --bosluk-14: 14px;
   --bosluk-18: 18px;
+  --bosluk-22: 22px;
   --bosluk-32: 32px;
   --bosluk-34: 34px;
   --bosluk-s: 8px;
@@ -50,11 +56,18 @@
   --dugme-min-genislik: 96px;
   --girdi-yukseklik: 40px;
   --girdi-yukseklik-buyuk: 48px;
+  --girdi-yukseklik-50: 50px;
+  --girdi-yukseklik-42: 42px;
   --kutu-14: 14px;
   --kutu-16: 16px;
   --kutu-18: 18px;
   --kutu-20: 20px;
   --girdi-genislik-bulten: 280px;
+  --girdi-genislik-bulten-kutu: 300px;
+
+  /* Katman sırası */
+  --z-panel: 200;
+  --z-modal: 250;
 }
 
 *,
@@ -89,13 +102,6 @@ textarea {
   flex: 1;
   display: flex;
   flex-direction: column;
-}
-
-.ck-baslik {
-  margin: 0 0 22px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
 }
 
 .ck-alt {

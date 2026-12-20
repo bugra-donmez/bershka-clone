@@ -64,12 +64,12 @@ async function iadeEt() {
       <p class="no">Sipariş no: {{ siparis.id }}</p>
 
       <div v-for="(u, i) in siparis.urunler" :key="i" class="kalem">
-        <img :src="u.gorsel" :alt="u.ad" />
+        <BaseImage :src="u.gorsel" :alt="u.ad" zemin />
         <div>
           <p class="ad">{{ u.ad.toLocaleUpperCase('tr') }}</p>
           <p class="alt">{{ u.beden }} · {{ u.renk.toLocaleUpperCase('tr') }} · {{ u.adet }} ADET</p>
         </div>
-        <p class="fiyat">{{ fiyatYaz(u.fiyat * u.adet) }}</p>
+        <BasePrice :deger="u.fiyat * u.adet" etiket="p" />
       </div>
 
       <div class="toplamlar">
@@ -144,8 +144,6 @@ h1 {
 .kalem img {
   width: 56px;
   height: 78px;
-  object-fit: cover;
-  background: var(--renk-gorsel-zemin);
 }
 
 .kalem > div {
@@ -157,8 +155,7 @@ h1 {
   font-size: 11px;
 }
 
-.ad,
-.fiyat {
+.ad {
   font-weight: 700;
 }
 

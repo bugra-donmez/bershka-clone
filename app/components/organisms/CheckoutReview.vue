@@ -110,7 +110,7 @@ async function siparisOlustur() {
 
 <template>
   <div class="ck-adim">
-    <h1 class="ck-baslik">SİPARİŞİNE GÖZ AT</h1>
+    <BaseHeading>SİPARİŞİNE GÖZ AT</BaseHeading>
 
     <div class="mmbrs">
       <BaseDot :boyut="16" />
@@ -123,11 +123,9 @@ async function siparisOlustur() {
         <p>{{ teslimMetni(teslimat) }}</p>
         <p>{{ kargo === 0 ? 'ÜCRETSİZ' : fiyatYaz(kargo) }}</p>
       </div>
-      <button type="button" class="kalem" aria-label="Düzenle" @click="odeme.adim = 'gonderi'">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" />
-        </svg>
-      </button>
+      <BaseButton variant="ikon" aria-label="Düzenle" @click="odeme.adim = 'gonderi'">
+        <BaseIcon ad="kalem" :boyut="14" />
+      </BaseButton>
     </section>
 
     <section class="blok">
@@ -140,11 +138,9 @@ async function siparisOlustur() {
         <h2>{{ odeme.magaza.ad }}</h2>
         <p>{{ odeme.magaza.adres }}</p>
       </div>
-      <button type="button" class="kalem" aria-label="Düzenle" @click="adresDuzenle">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" />
-        </svg>
-      </button>
+      <BaseButton variant="ikon" aria-label="Düzenle" @click="adresDuzenle">
+        <BaseIcon ad="kalem" :boyut="14" />
+      </BaseButton>
     </section>
 
     <section v-if="odeme.kartBilgisi" class="blok kart-blok">
@@ -153,11 +149,9 @@ async function siparisOlustur() {
           <span class="marka">{{ odeme.kartBilgisi.marka }}</span>
           <span class="no">•••• {{ odeme.kartBilgisi.son4 }}</span>
         </div>
-        <button type="button" class="kalem" aria-label="Düzenle" @click="odeme.adim = 'odeme'">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" />
-          </svg>
-        </button>
+        <BaseButton variant="ikon" aria-label="Düzenle" @click="odeme.adim = 'odeme'">
+          <BaseIcon ad="kalem" :boyut="14" />
+        </BaseButton>
       </div>
 
       <div v-if="kartFormu" class="taksit">
@@ -179,30 +173,26 @@ async function siparisOlustur() {
       <summary>İPTAL POLİTİKASI</summary>
       <p>Bu bölüm projede örnek metindir.</p>
     </details>
-    <a href="#" class="yasal link" @click.prevent>
+    <BaseLink class="yasal link">
       GİZLİLİK POLİTİKASI
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M4 12h16M14 6l6 6-6 6" />
-      </svg>
-    </a>
+      <BaseIcon ad="ok-sag" :boyut="16" />
+    </BaseLink>
 
     <BaseCheckbox v-model="fatura" class="onay">Fatura talep et</BaseCheckbox>
 
     <BaseCheckbox v-model="kabul" class="onay">
       Kabul ediyorum:
-      <a href="#" @click.prevent>Şartlar ve Koşullar</a> -
-      <a href="#" @click.prevent>Mesafeli Satış Sözleşmesi</a> -
-      <a href="#" @click.prevent>İptal Politikası</a> -
-      <a href="#" @click.prevent>Gizlilik Politikası</a>
+      <BaseLink>Şartlar ve Koşullar</BaseLink> -
+      <BaseLink>Mesafeli Satış Sözleşmesi</BaseLink> -
+      <BaseLink>İptal Politikası</BaseLink> -
+      <BaseLink>Gizlilik Politikası</BaseLink>
     </BaseCheckbox>
 
-    <p v-if="hata" class="hata">{{ hata }}</p>
+    <BaseError v-if="hata" boyut="11" class="hata">{{ hata }}</BaseError>
 
     <div class="ck-alt">
       <BaseButton variant="metin" @click="odeme.adim = 'odeme'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M20 12H4M10 6l-6 6 6 6" />
-        </svg>
+        <BaseIcon ad="ok-sol" :boyut="16" />
         ÖDEME YÖNTEMİNE DÖN
       </BaseButton>
       <BaseButton variant="devam" class="ck-sag ode" :disabled="yukleniyor" @click="siparisOlustur">
@@ -241,14 +231,6 @@ async function siparisOlustur() {
 .blok p {
   margin: 0 0 3px;
   font-size: 9px;
-}
-
-.kalem {
-  padding: 0;
-  border: none;
-  background: none;
-  color: #000;
-  cursor: pointer;
 }
 
 .kart-blok {
@@ -336,8 +318,6 @@ async function siparisOlustur() {
 
 .hata {
   margin: 14px 0 0;
-  font-size: 11px;
-  color: var(--renk-hata);
 }
 
 .ck-sag.ode {

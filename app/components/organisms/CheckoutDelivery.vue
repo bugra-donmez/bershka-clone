@@ -36,7 +36,7 @@ function magazaSecildi(m: { ad: string; adres: string }) {
 
 <template>
   <div class="ck-adim">
-    <h1 class="ck-baslik">BİR GÖNDERİ YÖNTEMİ SEÇ</h1>
+    <BaseHeading>BİR GÖNDERİ YÖNTEMİ SEÇ</BaseHeading>
 
     <button
       v-for="s in TESLIMAT_SECENEKLERI"

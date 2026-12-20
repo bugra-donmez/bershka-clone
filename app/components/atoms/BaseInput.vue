@@ -53,6 +53,45 @@ withDefaults(
   font-size: var(--yazi-normal);
 }
 
+/* Kategori ve cinsiyet ana sayfalarındaki bülten kutusu */
+.base-input--bulten-kutu {
+  width: var(--girdi-genislik-bulten-kutu);
+  height: var(--girdi-yukseklik-50);
+  padding: 0 var(--bosluk-14);
+  border: 1px solid var(--renk-ana);
+  font-size: var(--yazi-normal);
+}
+
+/* Mağaza bulucudaki adres araması */
+.base-input--magaza {
+  flex: 1;
+  height: var(--girdi-yukseklik);
+  padding: 0 var(--bosluk-12);
+  border: 1px solid var(--renk-kenar-orta);
+  font-size: var(--yazi-11);
+  letter-spacing: var(--harf-araligi-ince);
+}
+
+.base-input--magaza:focus {
+  outline: none;
+  border-color: var(--renk-ana);
+}
+
+/* Sepetteki indirim kodu alanı */
+.base-input--kod {
+  flex: 1;
+  height: var(--girdi-yukseklik-42);
+  padding: 0 var(--bosluk-12);
+  border: 1px solid var(--renk-kenar-orta);
+  font-size: var(--yazi-kucuk);
+  letter-spacing: var(--harf-araligi-ince);
+}
+
+.base-input--kod:focus {
+  outline: none;
+  border-color: var(--renk-ana);
+}
+
 /* FormAlan: ödeme ve hesap formları */
 .base-input--alan {
   width: 100%;

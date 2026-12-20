@@ -74,7 +74,7 @@ async function iadeEt(id: string) {
 
         <div class="urunler">
           <div v-for="(u, i) in s.urunler" :key="i" class="urun">
-            <img :src="u.gorsel" :alt="u.ad" />
+            <BaseImage :src="u.gorsel" :alt="u.ad" zemin />
             <div>
               <p class="ad">{{ u.ad.toLocaleUpperCase('tr') }}</p>
               <p class="alt">{{ u.beden }} · {{ u.renk.toLocaleUpperCase('tr') }} · {{ u.adet }} ADET</p>
@@ -214,8 +214,6 @@ h2 {
 .urun img {
   width: 48px;
   height: 66px;
-  object-fit: cover;
-  background: var(--renk-gorsel-zemin);
 }
 
 .urun p {

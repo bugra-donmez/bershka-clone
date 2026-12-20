@@ -12,36 +12,24 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
 <template>
   <Transition name="yan">
-    <div v-if="acik" class="kaplama" @click.self="emit('kapat')">
+    <BaseOverlay v-if="acik" @click.self="emit('kapat')">
       <aside class="panel" role="dialog" :aria-label="baslik">
         <header>
           <span>{{ baslik }}</span>
-          <button type="button" aria-label="Kapat" @click="emit('kapat')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M4 4l16 16M20 4L4 20" />
-            </svg>
-          </button>
+          <BaseButton variant="ikon" aria-label="Kapat" @click="emit('kapat')">
+            <BaseIcon ad="kapat" :kalinlik="2.2" />
+          </BaseButton>
         </header>
 
         <div class="govde">
           <slot />
         </div>
       </aside>
-    </div>
+    </BaseOverlay>
   </Transition>
 </template>
 
 <style scoped>
-.kaplama {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  justify-content: flex-end;
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(20px);
-}
-
 .panel {
   width: min(100%, 615px);
   height: 100%;
@@ -66,11 +54,6 @@ header button {
   top: 0;
   right: 16px;
   height: 100%;
-  padding: 0;
-  border: none;
-  background: none;
-  color: #000;
-  cursor: pointer;
 }
 
 .govde {

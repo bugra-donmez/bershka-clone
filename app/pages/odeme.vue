@@ -57,10 +57,10 @@ const yil = new Date().getFullYear()
 
       <footer>
         <div class="linkler">
-          <a href="#" @click.prevent>SATIN ALMA ŞARTLARI VE KOŞULLARI</a>
-          <a href="#" @click.prevent>#BERSHKASTYLE ŞARTLAR VE KOŞULLARI</a>
-          <a href="#" @click.prevent>GİZLİLİK POLİTİKASI</a>
-          <a href="#" @click.prevent>ÇEREZLER POLİTİKASI</a>
+          <BaseLink>SATIN ALMA ŞARTLARI VE KOŞULLARI</BaseLink>
+          <BaseLink>#BERSHKASTYLE ŞARTLAR VE KOŞULLARI</BaseLink>
+          <BaseLink>GİZLİLİK POLİTİKASI</BaseLink>
+          <BaseLink>ÇEREZLER POLİTİKASI</BaseLink>
         </div>
         <span>© {{ yil }} BERSHKA</span>
       </footer>

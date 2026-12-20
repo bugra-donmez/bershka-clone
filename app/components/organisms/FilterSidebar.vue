@@ -84,9 +84,7 @@ function tl(n: number) {
     <div class="bolum">
       <button type="button" class="satir" @click="renkAcik = !renkAcik">
         <span class="baslik">RENK</span>
-        <svg :class="{ acik: renkAcik }" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-          <path d="M5 9l7 7 7-7" />
-        </svg>
+        <BaseIcon ad="ok-asagi" :boyut="14" :kalinlik="2.6" :class="{ acik: renkAcik }" />
       </button>
       <div v-if="renkAcik" class="renk-liste">
   <button
@@ -110,9 +108,7 @@ function tl(n: number) {
     <div class="bolum">
       <button type="button" class="satir" @click="bedenAcik = !bedenAcik">
         <span class="baslik">BEDEN</span>
-        <svg :class="{ acik: bedenAcik }" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-          <path d="M5 9l7 7 7-7" />
-        </svg>
+        <BaseIcon ad="ok-asagi" :boyut="14" :kalinlik="2.6" :class="{ acik: bedenAcik }" />
       </button>
      <div v-if="bedenAcik" class="beden-izgara">
   <button

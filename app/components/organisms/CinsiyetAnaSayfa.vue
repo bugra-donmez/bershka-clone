@@ -47,14 +47,14 @@ function aboneOl() {
     <!-- Kategori görselleri -->
     <section class="vitrin">
       <NuxtLink v-for="(k, i) in vitrin" :key="k.slug" :to="`/${cinsiyet}/${k.slug}`" class="kart">
-        <img :src="vitrinGorsel(k.slug, i)" :alt="k.ad" />
+        <BaseImage :src="vitrinGorsel(k.slug, i)" :alt="k.ad" blok />
         <span>{{ k.ad }}</span>
       </NuxtLink>
     </section>
 
     <!-- Özel fiyatlar -->
     <NuxtLink :to="`/${cinsiyet}/ozel-fiyatlar`" class="ozel">
-      <img :src="OZEL_GORSEL" alt="Özel fiyatlar" />
+      <BaseImage :src="OZEL_GORSEL" alt="Özel fiyatlar" blok />
       <span class="kutu">ÖZEL FİYATLAR</span>
     </NuxtLink>
 
@@ -63,10 +63,10 @@ function aboneOl() {
       <h2>GET THE LOOK</h2>
 
       <div class="stil-grid">
-        <a v-for="(s, i) in stiller" :key="s" href="#" class="stil-kart" @click.prevent>
-          <img :src="stilGorsel(i)" :alt="s" />
+        <BaseLink v-for="(s, i) in stiller" :key="s" class="stil-kart">
+          <BaseImage :src="stilGorsel(i)" :alt="s" blok />
           <span>{{ s }}</span>
-        </a>
+        </BaseLink>
       </div>
 
       <div class="stil-alt">
@@ -76,7 +76,7 @@ function aboneOl() {
 
     <!-- MMBRS -->
     <section class="mmbrs">
-      <img :src="MMBRS_GORSEL" alt="MMBRS" />
+      <BaseImage :src="MMBRS_GORSEL" alt="MMBRS" blok />
 
       <div class="mmbrs-icerik">
         <div class="logo">
@@ -89,7 +89,7 @@ function aboneOl() {
     </section>
 
     <!-- Bershka Music -->
-    <a href="#" class="muzik" @click.prevent>
+    <BaseLink class="muzik">
       <div class="muzik-yazi">
         <span>BERSHKA</span>
         <span>MUSIC</span>
@@ -104,7 +104,7 @@ function aboneOl() {
         <span>events</span>
         <span>playlists</span>
       </div>
-    </a>
+    </BaseLink>
 
     <!-- Bülten -->
     <section class="bulten">
@@ -116,11 +116,11 @@ function aboneOl() {
       <button v-else-if="!aboneAcik" type="button" class="abone" @click="aboneAcik = true">ABONE OL</button>
 
       <form v-else novalidate @submit.prevent="aboneOl">
-        <input v-model="email" type="email" placeholder="E-POSTA" />
+        <BaseInput v-model="email" variant="bulten-kutu" type="email" placeholder="E-POSTA" />
         <button type="submit" class="abone">GÖNDER</button>
       </form>
 
-      <p v-if="aboneDurum === 'hata'" class="hata">Geçerli bir e-posta adresi gir.</p>
+      <BaseError v-if="aboneDurum === 'hata'" boyut="13" class="hata">Geçerli bir e-posta adresi gir.</BaseError>
     </section>
   </div>
 </template>
@@ -141,8 +141,6 @@ function aboneOl() {
 .kart img {
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  display: block;
 }
 
 .kart span {
@@ -162,8 +160,6 @@ function aboneOl() {
 .ozel img {
   width: 100%;
   aspect-ratio: 1896 / 842;
-  object-fit: cover;
-  display: block;
 }
 
 .ozel .kutu {
@@ -209,8 +205,6 @@ function aboneOl() {
 .stil-kart img {
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  display: block;
 }
 
 .stil-kart span {
@@ -253,8 +247,6 @@ function aboneOl() {
 .mmbrs img {
   width: 100%;
   aspect-ratio: 1895 / 713;
-  object-fit: cover;
-  display: block;
 }
 
 .mmbrs-icerik {
@@ -388,14 +380,6 @@ function aboneOl() {
   gap: 8px;
 }
 
-.bulten input {
-  width: 300px;
-  height: 50px;
-  padding: 0 14px;
-  border: 1px solid #000;
-  font-size: 14px;
-}
-
 .tesekkur {
   margin: 0;
   font-size: 16px;
@@ -404,7 +388,5 @@ function aboneOl() {
 
 .hata {
   margin: 14px 0 0;
-  font-size: 13px;
-  color: var(--renk-hata);
 }
 </style>

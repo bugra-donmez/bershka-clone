@@ -51,10 +51,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
     <div v-if="arayuz.menuPaneli" class="kaplama">
       <aside class="panel">
         <button type="button" class="arama" @click="aramayaGec">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
+          <BaseIcon ad="ara" :boyut="16" />
           BURADA ARA
         </button>
 
@@ -92,24 +89,24 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
           </div>
 
           <div class="alt">
-            <a v-for="a in alt" :key="a" href="#" @click.prevent>
+            <BaseLink v-for="a in alt" :key="a">
               <BaseDot v-if="a === 'MMBRS'" :boyut="16" />
               {{ a }}
-            </a>
+            </BaseLink>
           </div>
         </div>
 
         <!-- BY INFLUENCERS -->
         <div v-else class="influencer">
           <section v-for="(g, i) in influencerGruplari" :key="i" class="inf-grup">
-            <a href="#" class="inf-gorsel" @click.prevent>
-              <img :src="g.gorsel" alt="" />
+            <BaseLink class="inf-gorsel">
+              <BaseImage :src="g.gorsel" alt="" blok zemin />
               <span>HEPSİNİ KEŞFET</span>
-            </a>
+            </BaseLink>
 
             <div class="inf-liste">
               <p v-if="g.baslik" class="inf-baslik">{{ g.baslik }}</p>
-              <a v-for="o in g.ogeler" :key="o" href="#" @click.prevent>{{ o }}</a>
+              <BaseLink v-for="o in g.ogeler" :key="o">{{ o }}</BaseLink>
             </div>
           </section>
         </div>
@@ -256,9 +253,6 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 .inf-gorsel img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
-  background: var(--renk-gorsel-zemin);
 }
 
 .inf-gorsel span {

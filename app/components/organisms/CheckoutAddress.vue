@@ -95,7 +95,7 @@ function satir1(a: KayitliAdres) {
 
     <!-- Kayıtlı adresler -->
     <template v-else-if="!formGoster">
-      <h1 class="ck-baslik">STANDART TESLİMAT</h1>
+      <BaseHeading>STANDART TESLİMAT</BaseHeading>
       <h2 class="alt-baslik">ADRESLERİM</h2>
 
       <div
@@ -121,9 +121,7 @@ function satir1(a: KayitliAdres) {
 
       <div class="ck-alt">
         <BaseButton variant="metin" @click="odeme.adim = 'gonderi'">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M20 12H4M10 6l-6 6 6 6" />
-          </svg>
+          <BaseIcon ad="ok-sol" :boyut="16" />
           GÖNDERİ YÖNTEMİNE DÖN
         </BaseButton>
         <BaseButton variant="devam" class="ck-sag" :disabled="!adresSecili" @click="odeme.adim = 'odeme'">DEVAM ET</BaseButton>
@@ -132,7 +130,7 @@ function satir1(a: KayitliAdres) {
 
     <!-- Adres formu -->
     <template v-else>
-      <h1 class="ck-baslik">ADRESE STANDART GÖNDERİ</h1>
+      <BaseHeading>ADRESE STANDART GÖNDERİ</BaseHeading>
       <h2 class="alt-baslik">ALICI BİLGİLERİ</h2>
 
       <form novalidate class="form" @submit.prevent="kaydetDevam">
@@ -175,13 +173,11 @@ function satir1(a: KayitliAdres) {
           <FormAlan v-model="form.mahalle" etiket="MAHALLE" :hata="hatalar.mahalle" />
         </div>
 
-        <p v-if="genelHata" class="genel-hata">{{ genelHata }}</p>
+        <BaseError v-if="genelHata" boyut="12" class="genel-hata">{{ genelHata }}</BaseError>
 
         <div class="ck-alt">
           <BaseButton variant="metin" @click="odeme.adim = 'gonderi'">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M20 12H4M10 6l-6 6 6 6" />
-            </svg>
+            <BaseIcon ad="ok-sol" :boyut="16" />
             GÖNDERİ YÖNTEMİNE DÖN
           </BaseButton>
           <BaseButton type="submit" variant="devam" class="ck-sag" :disabled="kaydediliyor">
@@ -280,7 +276,5 @@ function satir1(a: KayitliAdres) {
 
 .genel-hata {
   margin: 0;
-  font-size: 12px;
-  color: var(--renk-hata);
 }
 </style>

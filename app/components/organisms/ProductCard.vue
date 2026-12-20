@@ -23,7 +23,7 @@ function bedenSec(beden: string) {
   <div class="card" @mouseleave="bedenAcik = false">
     <div class="gorsel">
       <NuxtLink :to="hedef" class="gorsel-link">
-        <img :src="urun.gorsel" :alt="urun.ad" />
+        <BaseImage :src="urun.gorsel" :alt="urun.ad" blok zemin />
       </NuxtLink>
 
       <BaseBadge v-if="urun.yeni" variant="kart" class="yeni">NEW</BaseBadge>
@@ -80,8 +80,8 @@ function bedenSec(beden: string) {
       <p class="ad">{{ buyukAd }}</p>
 
       <p class="fiyat-satir">
-        <span class="fiyat" :class="{ indirim: urun.eskiFiyat, tukendi: tukendi && !urun.eskiFiyat }">{{ fiyatYaz(urun.fiyat) }}</span>
-        <span v-if="urun.eskiFiyat" class="eski">{{ fiyatYaz(urun.eskiFiyat) }}</span>
+        <BasePrice :deger="urun.fiyat" boyut="orta" :indirim="!!urun.eskiFiyat" :tukendi="tukendi && !urun.eskiFiyat" />
+        <BasePrice v-if="urun.eskiFiyat" :deger="urun.eskiFiyat" variant="eski" />
         <BaseBadge v-if="tukendi" variant="tukendi">TÜKENDİ</BaseBadge>
       </p>
 
@@ -108,9 +108,6 @@ function bedenSec(beden: string) {
 img {
   width: 100%;
   aspect-ratio: 2 / 3;
-  object-fit: cover;
-  display: block;
-  background: var(--renk-gorsel-zemin);
 }
 
 .yeni {
@@ -222,31 +219,9 @@ img {
   margin-bottom: 6px !important;
 }
 
-.fiyat {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.fiyat.indirim {
-  padding: 1px 3px;
-  background: #d62828;
-  color: #fff;
-}
-
-.fiyat.tukendi {
-  color: var(--renk-hata);
-  text-decoration: line-through;
-}
-
 .ikon.tukendi {
   color: #aaa;
   cursor: default;
-}
-
-.eski {
-  font-size: 12px;
-  color: #888;
-  text-decoration: line-through;
 }
 
 .renk {

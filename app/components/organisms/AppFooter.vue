@@ -63,12 +63,12 @@ const yasal = [
       <div class="yardim-kutu">
         <h3>YARDIMA İHTİYACIN VAR MI?</h3>
 
-        <a href="#" class="whatsapp" @click.prevent>
+        <BaseLink class="whatsapp">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.8-1z" />
           </svg>
           WHATSAPP
-        </a>
+        </BaseLink>
 
         <div class="iletisim">
           <p class="baslik soluk">
@@ -96,12 +96,12 @@ const yasal = [
 
       <div class="kolon">
         <h3>YARDIM</h3>
-        <a v-for="y in yardim" :key="y" href="#" @click.prevent>{{ y }}</a>
+        <BaseLink v-for="y in yardim" :key="y">{{ y }}</BaseLink>
       </div>
 
       <div class="kolon">
         <h3>WE ARE BERSHKA</h3>
-        <a v-for="b in biz" :key="b" href="#" @click.prevent>{{ b }}</a>
+        <BaseLink v-for="b in biz" :key="b">{{ b }}</BaseLink>
       </div>
 
       <div class="kolon">
@@ -110,13 +110,13 @@ const yasal = [
       </div>
 
       <div class="sosyal">
-        <a v-for="s in sosyal" :key="s" href="#" :aria-label="s" @click.prevent>{{ s }}</a>
+        <BaseLink v-for="s in sosyal" :key="s" :aria-label="s">{{ s }}</BaseLink>
       </div>
     </div>
 
     <div class="alt">
       <div class="yasal">
-        <a v-for="y in yasal" :key="y" href="#" @click.prevent>{{ y }}</a>
+        <BaseLink v-for="y in yasal" :key="y">{{ y }}</BaseLink>
       </div>
 
       <div class="sag">

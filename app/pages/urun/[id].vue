@@ -203,7 +203,7 @@ watch(
       <div ref="galeri" class="galeri">
         <template v-if="urun.gorseller.length">
           <div v-for="(g, i) in urun.gorseller" :key="i" class="slayt">
-            <img :src="g" :alt="`${urun.ad} ${i + 1}`" />
+            <BaseImage :src="g" :alt="`${urun.ad} ${i + 1}`" blok />
           </div>
         </template>
         <div v-else class="slayt gorsel-yok" />
@@ -255,8 +255,8 @@ watch(
         <div class="ad-satir">
           <h1>{{ urun.ad.toLocaleUpperCase('tr') }}</h1>
           <div class="fiyat-kolon">
-            <span class="fiyat" :class="{ indirim: urun.eskiFiyat }">{{ fiyatYaz(urun.fiyat) }}</span>
-            <span v-if="urun.eskiFiyat" class="eski">{{ fiyatYaz(urun.eskiFiyat) }}</span>
+            <BasePrice :deger="urun.fiyat" boyut="normal" :indirim="!!urun.eskiFiyat" />
+            <BasePrice v-if="urun.eskiFiyat" :deger="urun.eskiFiyat" variant="eski" />
           </div>
         </div>
 
@@ -269,7 +269,7 @@ watch(
             :class="{ aktif: k.id === urun.id }"
             :aria-label="k.renk"
           >
-            <img :src="k.gorsel" :alt="k.renk" />
+            <BaseImage :src="k.gorsel" :alt="k.renk" blok />
           </NuxtLink>
         </div>
 
@@ -360,7 +360,7 @@ watch(
           <p v-if="urun.modelBoyu" class="model-boyu">Modelin boyu: {{ urun.modelBoyu }}</p>
         </template>
 
-        <p v-if="hata" class="hata">{{ hata }}</p>
+        <BaseError v-if="hata" boyut="12" class="hata">{{ hata }}</BaseError>
 
         <button
           v-if="tukendi"
@@ -395,15 +395,13 @@ watch(
     <!-- Ürün fotoğrafı ve bilgi satırları -->
     <section class="detay-alt">
       <div class="sol">
-        <img v-if="urun.gorsel" :src="urun.gorsel" :alt="urun.ad" />
+        <BaseImage v-if="urun.gorsel" :src="urun.gorsel" :alt="urun.ad" blok />
       </div>
 
       <div class="sag">
         <button v-for="b in bilgiler" :key="b.anahtar" type="button" class="satir" @click="bilgiAc(b.anahtar)">
           <span>{{ b.baslik }}</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 12h16M14 6l6 6-6 6" />
-          </svg>
+          <BaseIcon ad="ok-sag" :boyut="22" />
         </button>
       </div>
     </section>
@@ -420,9 +418,7 @@ watch(
     <!-- Tam ekran galeri -->
     <div v-if="tamEkran" class="tam" @click.self="tamEkran = false">
       <button type="button" class="tam-kapat" aria-label="Kapat" @click="tamEkran = false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M4 4l16 16M20 4L4 20" />
-        </svg>
+        <BaseIcon ad="kapat" :boyut="24" :kalinlik="2.2" />
       </button>
       <button type="button" class="tam-ok sol" aria-label="Önceki" @click="tamGit(-1)">‹</button>
       <img :src="urun.gorseller[tamIndex]" :alt="urun.ad" />
@@ -462,7 +458,7 @@ watch(
         </li>
       </ul>
 
-      <p v-if="hata" class="hata">{{ hata }}</p>
+      <BaseError v-if="hata" boyut="12" class="hata">{{ hata }}</BaseError>
       <button v-if="!tukendi" type="button" class="ekle" @click="sepeteEkle">SEPETE EKLE</button>
 
       <h3 class="nasil">ÖLÇÜLERİNİ NASIL ALABİLİRSİN?</h3>
@@ -574,7 +570,7 @@ watch(
           <li>Saç ürünleri</li>
           <li>Şapkalar</li>
         </ul>
-        <a href="#" class="alt-link" @click.prevent>İade ve değişim koşulları</a>
+        <BaseLink class="alt-link">İade ve değişim koşulları</BaseLink>
       </div>
 
       <!-- Boylar hakkında yardım -->
@@ -623,8 +619,6 @@ watch(
 .slayt img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 .slayt.gorsel-yok {
@@ -704,23 +698,6 @@ h1 {
   flex: 0 0 auto;
 }
 
-.fiyat {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.fiyat.indirim {
-  padding: 1px 3px;
-  background: #d62828;
-  color: #fff;
-}
-
-.eski {
-  font-size: 12px;
-  color: #888;
-  text-decoration: line-through;
-}
-
 .renkler {
   display: flex;
   flex-wrap: wrap;
@@ -743,8 +720,6 @@ h1 {
 .renk-kutu img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 .renk-adi {
@@ -819,8 +794,6 @@ hr {
 
 .hata {
   margin: 0 0 12px;
-  font-size: 12px;
-  color: var(--renk-hata);
 }
 
 .ekle {
@@ -876,8 +849,6 @@ hr {
   width: 55%;
   max-width: 420px;
   aspect-ratio: 2 / 3;
-  object-fit: cover;
-  display: block;
 }
 
 .sag {

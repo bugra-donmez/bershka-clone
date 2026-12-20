@@ -89,6 +89,14 @@ withDefaults(
   color: var(--renk-zemin);
 }
 
+/* İkon düğmesi: yalnızca ikon taşıyan, çerçevesiz ve zeminsiz düğme */
+.base-button--ikon {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--renk-ana);
+}
+
 /* Seçilebilir etiket düğmesi (kategori çipi) */
 .base-button--etiket {
   padding: var(--bosluk-s) var(--bosluk-14);

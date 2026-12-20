@@ -127,7 +127,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
 <template>
   <Transition name="panel">
-    <div v-if="arayuz.hesapPaneli" class="kaplama" @click.self="arayuz.hesapKapat()">
+    <BaseOverlay v-if="arayuz.hesapPaneli" @click.self="arayuz.hesapKapat()">
       <aside class="panel" role="dialog" aria-label="Hesap">
         <!-- Üst çubuk: geri oku, başlık ve kapat -->
         <div class="ust" :class="{ cizgili: arayuz.gorunum === 'kayit' }">
@@ -138,9 +138,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
             aria-label="Geri"
             @click="arayuz.gorunum = 'giris'"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 12H4M10 6l-6 6 6 6" />
-            </svg>
+            <BaseIcon ad="ok-sol" :boyut="22" />
           </button>
 
           <span v-if="arayuz.gorunum === 'kayit'" class="ust-baslik">HESAP OLUŞTUR</span>
@@ -152,9 +150,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
             aria-label="Kapat"
             @click="arayuz.hesapKapat()"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M4 4l16 16M20 4L4 20" />
-            </svg>
+            <BaseIcon ad="kapat" :kalinlik="2.2" />
           </button>
         </div>
 
@@ -177,7 +173,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
           <p class="gizlilik">
             Sosyal medya hesabımla giriş yaparak hesaplarımın
-            <a href="#" @click.prevent>Gizlilik Politikasına</a>
+            <BaseLink>Gizlilik Politikasına</BaseLink>
             uygun şekilde bağlanmasını kabul ediyorum
           </p>
 
@@ -192,10 +188,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
                 autocomplete="current-password"
               />
               <button type="button" class="goz" aria-label="Şifreyi göster" @click="sifreGoster = !sifreGoster">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
-                  <circle cx="12" cy="12" r="3" fill="currentColor" />
-                </svg>
+                <BaseIcon ad="goz" :boyut="22" />
               </button>
             </div>
 
@@ -203,7 +196,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
             <BaseCheckbox v-model="surdur" variant="hesap" class="onay">Oturumu sürdür</BaseCheckbox>
 
-            <p v-if="hata" class="hata">{{ hata }}</p>
+            <BaseError v-if="hata" boyut="12" class="hata">{{ hata }}</BaseError>
 
             <button type="submit" class="mavi" :disabled="yukleniyor">
               <BaseDot renk="#fff" :boyut="18" />
@@ -235,10 +228,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
                 autocomplete="new-password"
               />
               <button type="button" class="goz" aria-label="Şifreyi göster" @click="sifreGoster = !sifreGoster">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
-                  <circle cx="12" cy="12" r="3" fill="currentColor" />
-                </svg>
+                <BaseIcon ad="goz" :boyut="22" />
               </button>
             </div>
 
@@ -263,10 +253,10 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
             </BaseCheckbox>
 
             <BaseCheckbox v-model="gizlilik" variant="hesap" class="onay">
-              <a href="#" @click.prevent>Gizlilik Politikasını</a> okudum ve kabul ediyorum
+              <BaseLink>Gizlilik Politikasını</BaseLink> okudum ve kabul ediyorum
             </BaseCheckbox>
 
-            <p v-if="hata" class="hata">{{ hata }}</p>
+            <BaseError v-if="hata" boyut="12" class="hata">{{ hata }}</BaseError>
 
             <button type="submit" class="mavi" :disabled="yukleniyor">
               <BaseDot renk="#fff" :boyut="18" />
@@ -283,7 +273,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
           <form novalidate @submit.prevent="sifirla">
             <input v-model="email" type="email" placeholder="E-POSTA" autocomplete="email" />
 
-            <p v-if="hata" class="hata ust-bosluk">{{ hata }}</p>
+            <BaseError v-if="hata" boyut="12" class="hata ust-bosluk">{{ hata }}</BaseError>
             <p v-if="bilgi" class="basari ust-bosluk">{{ bilgi }}</p>
 
             <button type="submit" class="mavi ust-bosluk-l" :disabled="yukleniyor">
@@ -293,21 +283,11 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
           </form>
         </div>
       </aside>
-    </div>
+    </BaseOverlay>
   </Transition>
 </template>
 
 <style scoped>
-.kaplama {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  justify-content: flex-end;
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(20px);
-}
-
 .panel {
   width: min(100%, 390px);
   height: 100%;
@@ -511,8 +491,6 @@ form input::placeholder {
 
 .hata {
   margin: 0 0 12px;
-  font-size: 12px;
-  color: var(--renk-hata);
 }
 
 .basari {

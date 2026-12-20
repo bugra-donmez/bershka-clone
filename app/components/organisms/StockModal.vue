@@ -26,13 +26,11 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
 <template>
   <Transition name="modal">
-    <div v-if="acik" class="kaplama" @click.self="emit('kapat')">
+    <BaseOverlay v-if="acik" konum="orta" koyuluk="15" @click.self="emit('kapat')">
       <div class="kutu" role="dialog" aria-label="Mağazada mevcudiyet">
-        <button type="button" class="kapat" aria-label="Kapat" @click="emit('kapat')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M4 4l16 16M20 4L4 20" />
-          </svg>
-        </button>
+        <BaseButton variant="ikon" class="kapat" aria-label="Kapat" @click="emit('kapat')">
+          <BaseIcon ad="kapat" :boyut="18" :kalinlik="2.2" />
+        </BaseButton>
 
         <h2>Mağazada mevcudiyet</h2>
 
@@ -64,22 +62,11 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
           STOK DURUMUNU GÖRÜNTÜLE
         </button>
       </div>
-    </div>
+    </BaseOverlay>
   </Transition>
 </template>
 
 <style scoped>
-.kaplama {
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(20px);
-}
-
 .kutu {
   position: relative;
   width: min(544px, calc(100% - 32px));
@@ -91,11 +78,6 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
   position: absolute;
   top: 18px;
   right: 22px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: #000;
-  cursor: pointer;
 }
 
 h2 {

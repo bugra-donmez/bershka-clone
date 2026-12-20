@@ -33,7 +33,7 @@ async function gonder() {
     <BaseInput v-model="email" type="email" placeholder="E-posta" />
     <BaseInput v-model="sifre" type="password" placeholder="Şifre" @keyup.enter="gonder" />
 
-    <p v-if="hata" class="hata">{{ hata }}</p>
+    <BaseError v-if="hata" boyut="13" class="hata">{{ hata }}</BaseError>
 
     <BaseButton variant="sayfa" :disabled="yukleniyor" @click="gonder">
       {{ yukleniyor ? 'GİRİŞ YAPILIYOR...' : 'GİRİŞ YAP' }}
@@ -62,8 +62,6 @@ h1 {
 
 
 .hata {
-  color: #d00;
-  font-size: 13px;
   margin: 0;
 }
 

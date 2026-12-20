@@ -40,21 +40,19 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
 <template>
   <Transition name="sepetpanel">
-    <div v-if="arayuz.sepetPaneli && arayuz.eklenen" class="kaplama" @click.self="arayuz.sepetPaneliKapat()">
+    <BaseOverlay v-if="arayuz.sepetPaneli && arayuz.eklenen" @click.self="arayuz.sepetPaneliKapat()">
       <aside class="panel" role="dialog" aria-label="Ürün eklendi">
-        <button type="button" class="kapat" aria-label="Kapat" @click="arayuz.sepetPaneliKapat()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M4 4l16 16M20 4L4 20" />
-          </svg>
-        </button>
+        <BaseButton variant="ikon" class="kapat" aria-label="Kapat" @click="arayuz.sepetPaneliKapat()">
+          <BaseIcon ad="kapat" :kalinlik="2.2" />
+        </BaseButton>
 
         <h2>ÜRÜN EKLENDİ</h2>
 
         <div class="urun">
-          <img :src="arayuz.eklenen.urun.gorsel" :alt="arayuz.eklenen.urun.ad" />
+          <BaseImage :src="arayuz.eklenen.urun.gorsel" :alt="arayuz.eklenen.urun.ad" zemin />
           <div class="bilgi">
             <p class="ad">{{ arayuz.eklenen.urun.ad.toLocaleUpperCase('tr') }}</p>
-            <p class="fiyat">{{ fiyatYaz(arayuz.eklenen.urun.fiyat) }}</p>
+            <BasePrice :deger="arayuz.eklenen.urun.fiyat" etiket="p" />
             <p class="beden">BEDEN {{ arayuz.eklenen.beden.toLocaleUpperCase('tr') }}</p>
           </div>
         </div>
@@ -67,25 +65,15 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
         <h3>BEĞENEBİLECEĞİN DİĞER ÜRÜNLER</h3>
         <div class="grid">
           <NuxtLink v-for="u in onerilenler" :key="u.id" :to="`/urun/${u.id}`" class="oneri">
-            <img :src="u.gorsel" :alt="u.ad" />
+            <BaseImage :src="u.gorsel" :alt="u.ad" blok zemin />
           </NuxtLink>
         </div>
       </aside>
-    </div>
+    </BaseOverlay>
   </Transition>
 </template>
 
 <style scoped>
-.kaplama {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  justify-content: flex-end;
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(20px);
-}
-
 .panel {
   position: relative;
   width: min(100%, 450px);
@@ -99,10 +87,6 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
   position: absolute;
   top: 12px;
   right: 14px;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
 }
 
 h2 {
@@ -122,8 +106,6 @@ h2 {
   flex: 0 0 120px;
   width: 120px;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: var(--renk-gorsel-zemin);
 }
 
 .bilgi p {
@@ -181,9 +163,6 @@ h3 {
 .oneri img {
   width: 100%;
   aspect-ratio: 1 / 1.2;
-  object-fit: cover;
-  display: block;
-  background: var(--renk-gorsel-zemin);
 }
 
 .sepetpanel-enter-active,

@@ -17,7 +17,7 @@ defineProps<{
         <option v-for="s in secenekler" :key="s.deger" :value="s.deger">{{ s.ad }}</option>
       </BaseSelect>
     </div>
-    <p v-if="hata" class="mesaj">{{ hata }}</p>
+    <BaseError v-if="hata" boyut="11" class="mesaj">{{ hata }}</BaseError>
   </div>
 </template>
 
@@ -40,7 +40,5 @@ defineProps<{
 
 .mesaj {
   margin: 4px 0 0;
-  font-size: 11px;
-  color: var(--renk-hata);
 }
 </style>

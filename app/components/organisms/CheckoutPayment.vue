@@ -19,7 +19,7 @@ function geri() {
   <CheckoutCardForm v-if="odeme.adim === 'kart'" />
 
   <div v-else class="ck-adim">
-    <h1 class="ck-baslik">BİR ÖDEME YÖNTEMİ SEÇ</h1>
+    <BaseHeading>BİR ÖDEME YÖNTEMİ SEÇ</BaseHeading>
 
     <div class="izgara">
       <button
@@ -46,9 +46,7 @@ function geri() {
 
     <div class="ck-alt">
       <BaseButton variant="metin" @click="geri">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M20 12H4M10 6l-6 6 6 6" />
-        </svg>
+        <BaseIcon ad="ok-sol" :boyut="16" />
         GÖNDERİ YÖNTEMİNE DÖN
       </BaseButton>
       <BaseButton variant="devam" class="ck-sag" :disabled="!odeme.odemeTuru" @click="odeme.adim = 'kart'">DEVAM ET</BaseButton>

@@ -30,7 +30,7 @@ onUnmounted(() => clearTimeout(zaman))
 <template>
   <Transition name="silindi">
     <div v-if="arayuz.silindi" class="cubuk" role="status">
-      <img :src="arayuz.silindi.gorsel" alt="" />
+      <BaseImage :src="arayuz.silindi.gorsel" alt="" />
       <span>Ürün silindi</span>
       <button type="button" @click="geriAl">GERİ AL</button>
     </div>
@@ -59,7 +59,6 @@ img {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  object-fit: cover;
   background: #fff;
 }
 

@@ -40,7 +40,7 @@ function girdi(e: Event) {
       />
     </div>
     <p v-if="sayac && azami" class="sayac">{{ modelValue.length }}/{{ azami }}</p>
-    <p v-if="hata" class="mesaj">{{ hata }}</p>
+    <BaseError v-if="hata" boyut="11" class="mesaj">{{ hata }}</BaseError>
   </div>
 </template>
 
@@ -82,7 +82,5 @@ function girdi(e: Event) {
 
 .mesaj {
   margin: 4px 0 0;
-  font-size: 11px;
-  color: var(--renk-hata);
 }
 </style>

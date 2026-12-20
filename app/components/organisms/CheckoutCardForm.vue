@@ -66,7 +66,7 @@ function devam() {
 
 <template>
   <form novalidate class="ck-adim" @submit.prevent="devam">
-    <h1 class="ck-baslik">{{ baslik }}</h1>
+    <BaseHeading>{{ baslik }}</BaseHeading>
 
     <div class="form">
       <div :class="kartFormu ? 'uc' : 'iki-kart'">
@@ -112,9 +112,9 @@ function devam() {
         </div>
 
         <BaseCheckbox v-if="tur === 'giftcard'" v-model="sart" variant="sart">
-          Kabul et <a href="#" @click.prevent>Şartları ve Koşullar</a>
+          Kabul et <BaseLink>Şartları ve Koşullar</BaseLink>
         </BaseCheckbox>
-        <p v-if="hatalar.sart" class="hata">{{ hatalar.sart }}</p>
+        <BaseError v-if="hatalar.sart" boyut="11" class="hata">{{ hatalar.sart }}</BaseError>
       </template>
 
       <p class="uyari">Bu bir ders projesidir, gerçek kart bilgisi girme.</p>
@@ -122,9 +122,7 @@ function devam() {
 
     <div class="ck-alt">
       <BaseButton variant="metin" @click="odeme.adim = 'odeme'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M20 12H4M10 6l-6 6 6 6" />
-        </svg>
+        <BaseIcon ad="ok-sol" :boyut="16" />
         ÖDEME YÖNTEMİNE DÖN
       </BaseButton>
       <BaseButton type="submit" variant="devam" class="ck-sag">{{ kartFormu ? 'SİPARİŞE GÖZ AT' : 'KARTI ONAYLA' }}</BaseButton>
@@ -166,8 +164,6 @@ function devam() {
 
 .hata {
   margin: -8px 0 0;
-  font-size: 11px;
-  color: var(--renk-hata);
 }
 
 .uyari {
