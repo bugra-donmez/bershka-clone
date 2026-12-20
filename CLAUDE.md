@@ -1,4 +1,4 @@
-# Bershka Klon Projesi
+ho# Bershka Klon Projesi
 
 Hocanın gereksinimleri GEREKSINIMLER.md içindedir ve geçerlidir. CLAUDE.md ile çelişirse belgeye uyulur. Faz raporunda ilgili madde numaraları (S3, P24 gibi) yazılır.
 
@@ -12,7 +12,7 @@ Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akış
 - Sunucu tarafı: şu an Nuxt `server/api` (Nitro) ve Firestore. Hedef: PDF'e göre Express + yerel JSON (`server-api/`).
 - Stil: düz CSS, bileşen başına `<style scoped>`. UI kütüphanesi kullanılmaz.
 - Font: Inter (Bershka'nın Whyte fontu lisanslıdır)
-- Görseller: şimdilik placehold.co
+- Görseller: placehold.co yer tutucuları ya da telifsiz görseller. Telifli görsel (Bershka'nınkiler dahil) kullanılmaz.
 
 Kapsam dışı: gerçek ödeme entegrasyonu.
 
@@ -27,7 +27,7 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası
 ## Klasör yapısı
 
 - `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`, `admin/tohumla`.
-- `app/layouts` (şablonlar): `default.vue`, `odeme.vue`, `auth.vue`, `account.vue`. İlk üçü `AppShell` organizmasını kullanır; layout'ta store, script ve veri yoktur.
+- `app/layouts` (şablonlar): `default.vue`, `odeme.vue`, `auth.vue`, `account.vue`. `default`, `auth` ve `account` `AppShell` organizmasını kullanır; `odeme` sade kendi çerçevesidir. Layout'ta store, script ve veri yoktur.
 - `app/components/atoms`, `molecules`, `organisms`: katman klasörleri (`Base` önekli atomlar; bkz. Atomic Design).
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
 - `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`, `useUrunler`.
@@ -112,7 +112,7 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 - Options API kullanma.
 - `json-server` kullanma.
 - Bershka'nın gerçek API'lerine istek atma (scraping).
-- Bershka logosunu, ürün fotoğrafını ya da metnini kopyalama.
+- Bershka logosunu, ürün fotoğrafını, videosunu ya da metnini kopyalama. Telifli hiçbir görsel, video ya da logo kullanma.
 - `.env` ve gizli anahtarları okuma; repoya ya da ajan bağlamına koyma.
 - Açık `any` yazma.
 - Gerçek ödeme, kargo ya da stok entegrasyonu ekleme.
@@ -128,6 +128,7 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 6. Mevcut davranışı bozmadan ilerle. Değişiklikler küçük ve geri alınabilir olsun.
 7. Git: `commit`, `push`, `switch`, `reset`, `clean`, `checkout`, `restore`, `stash` ve `rebase` komutlarını yalnızca kullanıcı çalıştırır. Sen çalıştırma. Yalnızca okuma komutları (`status`, `diff`, `log`) serbesttir.
 8. Her faz sonunda `AI-LOG.md`'ye bir kayıt taslağı eklenir. "Elle düzeltme" alanını kullanıcı doldurur, uydurma.
+9. Süreç sonlandırma komutları (`taskkill`, `Stop-Process`) çalıştırma. Geliştirme sunucusunu (`npm run dev`) kullanıcı açar.
 
 ## Durum
 
@@ -150,11 +151,11 @@ Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tama
 Sırayla:
 
 0. [x] **Nuxt 4 → Nuxt 3 geçişi (Faz N1):** `nuxt ^3.21.11`, `future.compatibilityVersion: 4`.
-1. [x] **Atomic Design:** tamamlandı (14 atom, 14 molekül, 30 organizma, 4 layout).
+1. [x] **Atomic Design:** tamamlandı (14 atom, 14 molekül, 30 organizma, 4 layout). 15. atom (`BaseSpinner`) madde 3'te eklenecek.
 2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
-3. **Nuxt gereksinimleri:** `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, en az 3 route middleware, en az 6 composable, `error.vue`, sayfa geçişi, yükleme/hata/boş durum.
+3. **Nuxt gereksinimleri:** `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, en az 3 route middleware, en az 6 composable, `error.vue`, sayfa geçişi, yükleme/hata/boş durum, 15. atom `BaseSpinner`.
 4. **Veri katmanı:** PDF'e göre Express + yerel JSON yapılacak.
 5. **Eksik sayfalar:** arama sonuçları, marka, kampanya, 6 bilgilendirme sayfası, yorumlar, adreslerim, hızlı önizleme, adres penceresi.
 6. **Responsive:** mobil, tablet, masaüstü.
-7. **Bershka'ya görsel yaklaştırma:** font, yazı boyutları, boşluklar ve renkler (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Gerçek ürün görselleri ve videolar `public/` altından okunur.
+7. **Bershka'ya görsel yaklaştırma:** font, yazı boyutları, boşluklar ve renkler (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Görseller yer tutucu ya da telifsizdir; telifli görsel kullanılmaz.
 8. **Teslim:** README, AI-LOG, en az 50 commit, temiz `npm install` denemesi, demo videosu, kısa rapor, depo erişimi.

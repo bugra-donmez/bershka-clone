@@ -1,6 +1,6 @@
 # Bershka Klonu
 
-Bershka e-ticaret sitesinin ders projesi olarak hazırlanmış bir klonu. Ürün keşfinden ödeme adımlarına ve sipariş takibine kadar çalışır. **Gerçek ödeme alınmaz.** Kart bilgisi girilmemelidir.
+Bershka e-ticaret sitesinin ders projesi olarak hazırlanmış bir klonu. Ürün keşfinden ödeme adımlarına ve sipariş takibine kadar çalışır. **Gerçek ödeme alınmaz.** Gerçek kart bilgisi girilmemelidir; deneme için aşağıdaki "Test için" bölümündeki numara kullanılır.
 
 ## Yasal not
 
@@ -117,3 +117,4 @@ npx nuxi typecheck
 ## Geliştirme süreci
 
 Proje önce bir sohbet asistanıyla adım adım kuruldu, sonrasında Claude Code ile proje klasöründe geliştirildi (tip denetimi, hata düzeltmeleri, belgeler). Değişiklikler `git` geçmişinde küçük commit'lerle izlenebilir.
+Yapay zeka kullanımının kaydı [AI-LOG.md](AI-LOG.md) dosyasındadır. Hocanın gereksinimlerinin madde madde listesi [GEREKSINIMLER.md](GEREKSINIMLER.md) dosyasındadır.
