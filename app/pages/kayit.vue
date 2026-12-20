@@ -25,8 +25,8 @@ async function gonder() {
   try {
     await store.kayitOl(ad.value.trim(), email.value.trim(), sifre.value)
     await navigateTo('/')
-  } catch (e: any) {
-    hata.value = e.message
+  } catch (e: unknown) {
+    hata.value = hataMesaji(e)
   } finally {
     yukleniyor.value = false
   }

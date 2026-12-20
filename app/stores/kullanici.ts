@@ -10,13 +10,11 @@ import {
   updateProfile
 } from 'firebase/auth'
 
-export interface Kullanici {
-  uid: string
-  email: string
-  ad: string
-}
+import type { Kullanici } from '~/types/kullanici'
 
-function hataMesaji(kod: string) {
+export type { Kullanici }
+
+function girisHataMesaji(kod: string | undefined) {
   switch (kod) {
     case 'auth/email-already-in-use': return 'Bu e-posta zaten kayıtlı.'
     case 'auth/invalid-email': return 'Geçersiz e-posta adresi.'
@@ -42,8 +40,8 @@ export const useKullaniciStore = defineStore('kullanici', {
         const sonuc = await createUserWithEmailAndPassword($auth, email, sifre)
         await updateProfile(sonuc.user, { displayName: ad })
         this.kullanici = { uid: sonuc.user.uid, email, ad }
-      } catch (e: any) {
-        throw new Error(hataMesaji(e.code))
+      } catch (e: unknown) {
+        throw new Error(girisHataMesaji(hataKodu(e)))
       }
     },
 
@@ -52,8 +50,8 @@ export const useKullaniciStore = defineStore('kullanici', {
   try {
     await setPersistence($auth, surdur ? browserLocalPersistence : browserSessionPersistence)
     await signInWithEmailAndPassword($auth, email, sifre)
-  } catch (e: any) {
-    throw new Error(hataMesaji(e.code))
+  } catch (e: unknown) {
+    throw new Error(girisHataMesaji(hataKodu(e)))
   }
 },
 
@@ -63,8 +61,8 @@ async hesapOlustur(email: string, sifre: string, surdur = true) {
     await setPersistence($auth, surdur ? browserLocalPersistence : browserSessionPersistence)
     const sonuc = await createUserWithEmailAndPassword($auth, email, sifre)
     this.kullanici = { uid: sonuc.user.uid, email, ad: '' }
-  } catch (e: any) {
-    throw new Error(hataMesaji(e.code))
+  } catch (e: unknown) {
+    throw new Error(girisHataMesaji(hataKodu(e)))
   }
 },
 
@@ -72,8 +70,8 @@ async sifreSifirla(email: string) {
   const { $auth } = useNuxtApp()
   try {
     await sendPasswordResetEmail($auth, email)
-  } catch (e: any) {
-    throw new Error(hataMesaji(e.code))
+  } catch (e: unknown) {
+    throw new Error(girisHataMesaji(hataKodu(e)))
   }
 },
 

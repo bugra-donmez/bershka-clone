@@ -71,8 +71,8 @@ async function kisiselKaydet() {
       tercih: tercih.value
     })
     kisiselMesaj.value = 'Kaydedildi ✓'
-  } catch (e: any) {
-    kisiselMesaj.value = 'Kaydedilemedi: ' + e.message
+  } catch (e: unknown) {
+    kisiselMesaj.value = 'Kaydedilemedi: ' + hataMesaji(e)
   }
 }
 
@@ -84,8 +84,8 @@ async function parolaDegistir() {
   try {
     await kullanici.sifreSifirla(e)
     hesapMesaj.value = 'Parola sıfırlama bağlantısını e-posta adresine gönderdik.'
-  } catch (err: any) {
-    hesapMesaj.value = err.message
+  } catch (err: unknown) {
+    hesapMesaj.value = hataMesaji(err)
   }
 }
 
@@ -107,8 +107,8 @@ async function faturaKaydet() {
     const { tc, ...fatura } = f
     await profil.kaydet({ fatura })
     faturaMesaj.value = 'Kaydedildi ✓'
-  } catch (e: any) {
-    faturaMesaj.value = 'Kaydedilemedi: ' + e.message
+  } catch (e: unknown) {
+    faturaMesaj.value = 'Kaydedilemedi: ' + hataMesaji(e)
   }
 }
 </script>

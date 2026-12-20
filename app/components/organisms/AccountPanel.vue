@@ -55,8 +55,8 @@ async function girisYap() {
   try {
     await kullanici.girisYap(email.value.trim(), sifre.value, surdur.value)
     arayuz.hesapKapat()
-  } catch (e: any) {
-    hata.value = e.message
+  } catch (e: unknown) {
+    hata.value = hataMesaji(e)
   } finally {
     yukleniyor.value = false
   }
@@ -86,8 +86,8 @@ async function hesapOlustur() {
   try {
     await kullanici.hesapOlustur(email.value.trim(), sifre.value, surdur.value)
     arayuz.hesapKapat()
-  } catch (e: any) {
-    hata.value = e.message
+  } catch (e: unknown) {
+    hata.value = hataMesaji(e)
   } finally {
     yukleniyor.value = false
   }
@@ -106,8 +106,8 @@ async function sifirla() {
   try {
     await kullanici.sifreSifirla(email.value.trim())
     bilgi.value = 'Parola sıfırlama talimatlarını e-posta adresine gönderdik.'
-  } catch (e: any) {
-    hata.value = e.message
+  } catch (e: unknown) {
+    hata.value = hataMesaji(e)
   } finally {
     yukleniyor.value = false
   }

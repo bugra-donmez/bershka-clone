@@ -23,8 +23,8 @@ async function tohumla() {
       await setDoc(doc($db, 'urunler', String(u.id)), u)
     }
     mesaj.value = `${TOHUM_URUNLER.length} ürün yazıldı.`
-  } catch (e: any) {
-    hata.value = 'Yazılamadı: ' + e.message
+  } catch (e: unknown) {
+    hata.value = 'Yazılamadı: ' + hataMesaji(e)
   } finally {
     yukleniyor.value = false
   }

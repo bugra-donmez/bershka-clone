@@ -1,3 +1,5 @@
+import { hataMesaji } from '../../../app/utils/hata'
+
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id') ?? ''
 
@@ -8,8 +10,8 @@ export default defineEventHandler(async (event) => {
   let urun
   try {
     urun = await urunOku(event, id)
-  } catch (e: any) {
-    throw createError({ statusCode: 500, statusMessage: 'Ürün okunamadı: ' + e.message })
+  } catch (e: unknown) {
+    throw createError({ statusCode: 500, statusMessage: 'Ürün okunamadı: ' + hataMesaji(e) })
   }
 
   if (!urun) {

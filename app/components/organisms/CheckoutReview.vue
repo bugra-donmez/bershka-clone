@@ -95,12 +95,12 @@ async function siparisOlustur() {
     // Stok düştü: ürün verisi yenilensin
     await refreshNuxtData().catch(() => {})
     await navigateTo(`/siparis-alindi/${id}`)
-  } catch (e: any) {
+  } catch (e: unknown) {
     if (e instanceof StokYetersiz) {
       hata.value = `Stokta yok: ${e.urunAd} / ${e.beden}`
       await refreshNuxtData().catch(() => {})
     } else {
-      hata.value = 'Sipariş oluşturulamadı: ' + e.message
+      hata.value = 'Sipariş oluşturulamadı: ' + hataMesaji(e)
     }
   } finally {
     yukleniyor.value = false

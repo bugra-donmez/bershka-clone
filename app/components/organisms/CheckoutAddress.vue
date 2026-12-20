@@ -77,8 +77,8 @@ async function kaydetDevam() {
     odeme.adresId = kayit.id
     formAcik.value = false
     odeme.adim = 'odeme'
-  } catch (e: any) {
-    genelHata.value = 'Adres kaydedilemedi: ' + e.message
+  } catch (e: unknown) {
+    genelHata.value = 'Adres kaydedilemedi: ' + hataMesaji(e)
   } finally {
     kaydediliyor.value = false
   }
