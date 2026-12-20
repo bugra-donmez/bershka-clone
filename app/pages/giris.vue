@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ layout: 'auth' })
+
 const store = useKullaniciStore()
 
 const email = ref('')
@@ -27,31 +29,21 @@ async function gonder() {
 </script>
 
 <template>
-  <div class="form-sayfa">
-    <h1>Giriş Yap</h1>
+  <h1>Giriş Yap</h1>
 
-    <BaseInput v-model="email" type="email" placeholder="E-posta" />
-    <BaseInput v-model="sifre" type="password" placeholder="Şifre" @keyup.enter="gonder" />
+  <BaseInput v-model="email" type="email" placeholder="E-posta" />
+  <BaseInput v-model="sifre" type="password" placeholder="Şifre" @keyup.enter="gonder" />
 
-    <BaseError v-if="hata" boyut="13" class="hata">{{ hata }}</BaseError>
+  <BaseError v-if="hata" boyut="13" class="hata">{{ hata }}</BaseError>
 
-    <BaseButton variant="sayfa" :disabled="yukleniyor" @click="gonder">
-      {{ yukleniyor ? 'GİRİŞ YAPILIYOR...' : 'GİRİŞ YAP' }}
-    </BaseButton>
+  <BaseButton variant="sayfa" :disabled="yukleniyor" @click="gonder">
+    {{ yukleniyor ? 'GİRİŞ YAPILIYOR...' : 'GİRİŞ YAP' }}
+  </BaseButton>
 
-    <p class="alt">Hesabın yok mu? <NuxtLink to="/kayit">Kayıt ol</NuxtLink></p>
-  </div>
+  <p class="alt">Hesabın yok mu? <NuxtLink to="/kayit">Kayıt ol</NuxtLink></p>
 </template>
 
 <style scoped>
-.form-sayfa {
-  max-width: 380px;
-  margin: 40px auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 h1 {
   font-size: 20px;
   margin: 0 0 8px;

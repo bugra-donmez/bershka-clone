@@ -1,16 +1,7 @@
 <script setup lang="ts">
-const kullanici = useGirisGerekli()
+const kullanici = useKullaniciStore()
 const profil = useProfilStore()
 const route = useRoute()
-
-watch(
-  () => kullanici.kullanici,
-  (k) => {
-    if (k) profil.yukle()
-    else profil.sifirla()
-  },
-  { immediate: true }
-)
 
 const ad = computed(() => {
   const k = kullanici.kullanici
@@ -33,47 +24,24 @@ async function cikis() {
 </script>
 
 <template>
-  <p v-if="!kullanici.hazir || !kullanici.kullanici" class="yukleniyor">Yükleniyor...</p>
+  <aside class="sol">
+    <h1>
+      <BaseDot :boyut="26" />
+      MERHABA, {{ ad }}!
+    </h1>
 
-  <div v-else class="kabuk">
-    <aside class="sol">
-      <h1>
-        <BaseDot :boyut="26" />
-        MERHABA, {{ ad }}!
-      </h1>
+    <nav>
+      <NuxtLink v-for="m in menu" :key="m.to" :to="m.to" :class="{ aktif: route.path === m.to }">
+        {{ m.ad }}
+        <BaseBadge v-if="m.rozet" variant="altin">{{ m.rozet }}</BaseBadge>
+      </NuxtLink>
 
-      <nav>
-        <NuxtLink v-for="m in menu" :key="m.to" :to="m.to" :class="{ aktif: route.path === m.to }">
-          {{ m.ad }}
-          <BaseBadge v-if="m.rozet" variant="altin">{{ m.rozet }}</BaseBadge>
-        </NuxtLink>
-
-        <button type="button" class="cikis" @click="cikis">OTURUMU KAPAT</button>
-      </nav>
-    </aside>
-
-    <section class="sag">
-      <NuxtPage />
-    </section>
-  </div>
+      <button type="button" class="cikis" @click="cikis">OTURUMU KAPAT</button>
+    </nav>
+  </aside>
 </template>
 
 <style scoped>
-.yukleniyor {
-  padding: 64px 24px;
-  font-size: 13px;
-  color: #777;
-}
-
-.kabuk {
-  display: grid;
-  grid-template-columns: 390px minmax(0, 1fr);
-  gap: 20px;
-  width: min(1320px, calc(100% - 64px));
-  margin: 0 auto;
-  padding: 36px 0 96px;
-}
-
 h1 {
   display: flex;
   align-items: center;
@@ -114,10 +82,5 @@ nav a:hover {
 
 .cikis {
   margin-top: 18px;
-}
-
-.sag {
-  min-width: 0;
-  max-width: 990px;
 }
 </style>

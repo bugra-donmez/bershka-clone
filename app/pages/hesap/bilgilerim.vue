@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ layout: 'account' })
+
 import { rakamlar } from '~/utils/kart'
 import { SEHIRLER } from '~/utils/sehirler'
 

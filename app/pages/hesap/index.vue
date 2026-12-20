@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ layout: 'account' })
+
 const kullanici = useKullaniciStore()
 const profil = useProfilStore()
 

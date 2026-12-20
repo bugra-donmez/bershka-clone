@@ -1,4 +1,6 @@
 <script setup lang="ts">
+definePageMeta({ layout: 'auth' })
+
 const store = useKullaniciStore()
 
 const ad = ref('')
@@ -32,32 +34,22 @@ async function gonder() {
 </script>
 
 <template>
-  <div class="form-sayfa">
-    <h1>Kayıt Ol</h1>
+  <h1>Kayıt Ol</h1>
 
-    <BaseInput v-model="ad" type="text" placeholder="Ad Soyad" />
-    <BaseInput v-model="email" type="email" placeholder="E-posta" />
-    <BaseInput v-model="sifre" type="password" placeholder="Şifre (en az 6 karakter)" @keyup.enter="gonder" />
+  <BaseInput v-model="ad" type="text" placeholder="Ad Soyad" />
+  <BaseInput v-model="email" type="email" placeholder="E-posta" />
+  <BaseInput v-model="sifre" type="password" placeholder="Şifre (en az 6 karakter)" @keyup.enter="gonder" />
 
-    <BaseError v-if="hata" boyut="13" class="hata">{{ hata }}</BaseError>
+  <BaseError v-if="hata" boyut="13" class="hata">{{ hata }}</BaseError>
 
-    <BaseButton variant="sayfa" :disabled="yukleniyor" @click="gonder">
-      {{ yukleniyor ? 'KAYDEDİLİYOR...' : 'KAYIT OL' }}
-    </BaseButton>
+  <BaseButton variant="sayfa" :disabled="yukleniyor" @click="gonder">
+    {{ yukleniyor ? 'KAYDEDİLİYOR...' : 'KAYIT OL' }}
+  </BaseButton>
 
-    <p class="alt">Zaten hesabın var mı? <NuxtLink to="/giris">Giriş yap</NuxtLink></p>
-  </div>
+  <p class="alt">Zaten hesabın var mı? <NuxtLink to="/giris">Giriş yap</NuxtLink></p>
 </template>
 
 <style scoped>
-.form-sayfa {
-  max-width: 380px;
-  margin: 40px auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 h1 {
   font-size: 20px;
   margin: 0 0 8px;
