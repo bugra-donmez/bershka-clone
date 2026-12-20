@@ -26,8 +26,8 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır ve Atomic Design geçişi 
 
 ## Klasör yapısı
 
-- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`.
-- `app/layouts`: şu an `default.vue` (header, paneller, footer) ve `odeme.vue` (sade ödeme çerçevesi). Hedef 4 layout: `default`, `odeme`, `auth`, `account`.
+- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (hesap.vue yok; index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`.
+- `app/layouts`: `default.vue` (header, paneller, footer), `odeme.vue` (sade ödeme çerçevesi), `auth.vue` (giriş/kayıt, `AuthFrame`), `account.vue` (hesap, `AccountShell`).
 - `app/components`: panel bileşenleri (`AccountPanel`, `SearchOverlay`, `MenuPanel`, `CartAddedPanel`, `SidePanel`), ürün bileşenleri (`ProductCard`, `ProductSlider`, `StockBalloon`, `StockModal`), sepet bileşenleri (`CartTabs`, `DeletedToast`, `RecommendStrip`), ödeme adımları (`CheckoutDelivery`, `CheckoutAddress`, `CheckoutPayment`, `CheckoutCardForm`, `CheckoutReview`, `CheckoutSummary`), hesap bileşenleri (`BaseQr`, `FormAlan`, `FormSecim`).
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
 - `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`).
@@ -92,7 +92,7 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 - [x] **Faz 3b:** `BaseIcon`, `BasePrice`, `BaseImage`, `BaseLink`, `BaseError`, `BaseOverlay`, `BaseHeading`; `BaseButton` `ikon` ve `BaseInput` `bulten-kutu`/`magaza`/`kod` variant'ları (toplam 14 atom; 15. atom için envanterde yeterli tekrar yok, bkz. faz raporu).
 - [x] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar); toplam 14 molekül (`OrderLineItem`, `OrderCard`, `SummaryRow`, `ProductPrice`, `FavoriteButton`, `SizeSelector`, `CartLink`, `AccountLink`, `SearchTrigger`, `CheckoutStepActions` yeni; `CaptchaKutu` taşındı).
 - [x] **Faz 5a:** `default` layout'undaki store/route mantığı `FavoriteToast` ve `AppMain` organizmalarına taşındı; kategori sayfalarında `useFetch` sayfaya alındı (`useUrunler` composable'ı).
-- [ ] **Faz 5b:** `auth` ve `account` layout'larını ekle.
+- [x] **Faz 5b:** `auth` ve `account` layout'ları eklendi (4 layout); `AuthFrame`, `AccountShell`, `AccountSidebar` organizmaları; `pages/hesap.vue` kaldırıldı, giriş koruması `AccountShell` içinde.
 - [ ] **Faz 6:** Organizma sayısı (en az 8) ve bağımlılık yönü son kontrolü; README'de Atomic Design bölümü.
 
 ## Veri modeli

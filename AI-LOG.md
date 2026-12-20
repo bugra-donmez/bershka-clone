@@ -89,3 +89,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: `layouts/default.vue` yalnızca organizmaları ve `<slot />` yerleştirir hâle getirildi; favori toast'ı ve süre zamanlayıcısı `FavoriteToast`, `route` tabanlı tam genişlik mantığı `AppMain` organizmasına taşındı. `layouts/odeme.vue` veri/store içermediği için değişmedi. `KategoriSayfasi` içindeki `useFetch` kaldırıldı; `useUrunler` composable'ı ile `kadin/[kategori]` ve `erkek/[kategori]` sayfaları veriyi çekip `urunler` prop'u olarak geçiyor. `CinsiyetAnaSayfa` zaten `useFetch` içermiyordu. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi ve F5/SSR/hydration kontrolü yapılamadı. Görünüm tarayıcıda karşılaştırılmadı.
 - Elle düzeltme: 
+
+## Kayıt 12: Atomic Design Faz 5b (auth ve account layout'ları)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: `layouts/auth.vue` ve `layouts/account.vue` eklendi (toplam 4 layout); ikisi de default ile aynı üst çerçeveyi kullanır. `AuthFrame` (giriş/kayıt ortak çerçeve stili), `AccountShell` (giriş koruması, profil yükleme, yükleniyor metni, ızgara) ve `AccountSidebar` (yan menü, store'lu) organizmaları eklendi. `giris`, `kayit` ve `hesap/*` sayfaları `definePageMeta` ile layout seçer. `pages/hesap.vue` kaldırıldı (URL'ler aynı, koruma `AccountShell` içinde). `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl ve görsel karşılaştırma yapılamadı.
+- Elle düzeltme: 
