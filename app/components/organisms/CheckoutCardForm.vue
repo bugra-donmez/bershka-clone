@@ -122,13 +122,13 @@ function devam() {
     </div>
 
     <div class="ck-alt">
-      <button type="button" class="ck-geri" @click="odeme.adim = 'odeme'">
+      <BaseButton variant="metin" @click="odeme.adim = 'odeme'">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M20 12H4M10 6l-6 6 6 6" />
         </svg>
         ÖDEME YÖNTEMİNE DÖN
-      </button>
-      <button type="submit" class="ck-devam">{{ kartFormu ? 'SİPARİŞE GÖZ AT' : 'KARTI ONAYLA' }}</button>
+      </BaseButton>
+      <BaseButton type="submit" variant="devam" class="ck-sag">{{ kartFormu ? 'SİPARİŞE GÖZ AT' : 'KARTI ONAYLA' }}</BaseButton>
     </div>
   </form>
 </template>

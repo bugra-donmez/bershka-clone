@@ -53,8 +53,8 @@ function aboneOl() {
       <p v-if="aboneDurum === 'tamam'" class="tesekkur">Teşekkürler, abone oldun ✓</p>
 
       <form v-else @submit.prevent="aboneOl">
-        <input v-model="email" type="text" placeholder="E-posta adresin" />
-        <button type="submit">ABONE OL</button>
+        <BaseInput v-model="email" variant="bulten" placeholder="E-posta adresin" />
+        <BaseButton type="submit" variant="cerceveli">ABONE OL</BaseButton>
       </form>
 
       <p v-if="aboneDurum === 'hata'" class="hata">Geçerli bir e-posta adresi gir.</p>
@@ -172,26 +172,8 @@ function aboneOl() {
   gap: 8px;
 }
 
-.bulten input {
-  width: 280px;
-  padding: 12px;
-  border: 1px solid #000;
-  font-size: 14px;
-}
 
-.bulten button {
-  padding: 12px 24px;
-  border: 1px solid #000;
-  background: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
 
-.bulten button:hover {
-  background: #000;
-  color: #fff;
-}
 
 .tesekkur {
   font-weight: 700;

@@ -54,7 +54,7 @@ const gorunenUrunler = computed(() => {
     <h1>Ürünler</h1>
 
     <div class="araclar">
-      <input v-model="arama" type="text" placeholder="Ürün ara..." />
+      <BaseInput v-model="arama" variant="arac" placeholder="Ürün ara..." />
 
       <select v-model="siralama">
         <option value="varsayilan">Sıralama</option>
@@ -64,15 +64,15 @@ const gorunenUrunler = computed(() => {
     </div>
 
     <div class="kategoriler">
-      <button
+      <BaseButton
         v-for="kategori in kategoriler"
         :key="kategori"
-        class="kategori"
-        :class="{ aktif: secilenKategori === kategori }"
+        variant="etiket"
+        :aktif="secilenKategori === kategori"
         @click="secilenKategori = kategori"
       >
         {{ kategori.toUpperCase() }}
-      </button>
+      </BaseButton>
     </div>
 
     <p v-if="gorunenUrunler.length === 0" class="bos">Aradığın ürün bulunamadı.</p>
@@ -95,12 +95,6 @@ h1 {
   margin-bottom: 16px;
 }
 
-.araclar input {
-  flex: 1;
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  font-size: 14px;
-}
 
 .araclar select {
   padding: 10px 12px;
@@ -116,24 +110,8 @@ h1 {
   margin-bottom: 24px;
 }
 
-.kategori {
-  padding: 8px 14px;
-  border: 1px solid #ccc;
-  background: #fff;
-  font-size: 12px;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
 
-.kategori:hover {
-  border-color: #000;
-}
 
-.kategori.aktif {
-  background: #000;
-  color: #fff;
-  border-color: #000;
-}
 
 .bos {
   color: #666;

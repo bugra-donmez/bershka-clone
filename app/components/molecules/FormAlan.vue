@@ -28,12 +28,14 @@ function girdi(e: Event) {
     <div class="kutu" :class="{ ikonlu: !!$slots.ikon }">
       <span v-if="modelValue" class="ust-etiket">{{ etiket }}</span>
       <span v-if="$slots.ikon" class="ikon"><slot name="ikon" /></span>
-      <input
-        :value="modelValue"
+      <BaseInput
+        variant="alan"
+        :model-value="modelValue"
         :type="tip ?? 'text'"
         :inputmode="mod"
         :autocomplete="otomatik ?? 'off'"
         :placeholder="etiket"
+        :hata="!!hata"
         @input="girdi"
       />
     </div>
@@ -45,26 +47,6 @@ function girdi(e: Event) {
 <style scoped>
 .kutu {
   position: relative;
-}
-
-input {
-  width: 100%;
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid #999;
-  background: #fff;
-  font-size: 12px;
-  letter-spacing: 0.3px;
-  color: #000;
-}
-
-input:focus {
-  outline: none;
-  border-color: #000;
-}
-
-input::placeholder {
-  color: #666;
 }
 
 .ikonlu input {
@@ -96,10 +78,6 @@ input::placeholder {
   font-size: 10px;
   text-align: right;
   color: #777;
-}
-
-.hatali input {
-  border-color: var(--renk-hata);
 }
 
 .mesaj {

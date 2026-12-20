@@ -9,16 +9,24 @@
   --renk-hata: #d00;
   --renk-mavi: #1a1ab4;
   --renk-yesil: #00875f;
-  
+  --renk-pasif: #bdbdbd;
+  --renk-pasif-koyu: #888;
+  --renk-kenar-orta: #999;
 
   /* Yazı */
   --font-ana: 'Inter', Arial, Helvetica, sans-serif;
   --yazi-kucuk: 12px;
   --yazi-normal: 14px;
   --yazi-buyuk: 18px;
+  --yazi-orta: 13px;
   --harf-araligi: 1px;
+  --harf-araligi-ince: 0.3px;
 
   /* Boşluklar */
+  --bosluk-10: 10px;
+  --bosluk-12: 12px;
+  --bosluk-14: 14px;
+  --bosluk-18: 18px;
   --bosluk-s: 8px;
   --bosluk-m: 16px;
   --bosluk-l: 24px;
@@ -26,6 +34,10 @@
 
   /* Ölçüler */
   --header-yukseklik: 40px;
+  --dugme-yukseklik: 44px;
+  --dugme-min-genislik: 96px;
+  --girdi-yukseklik: 40px;
+  --girdi-genislik-bulten: 280px;
 }
 
 *,
@@ -77,35 +89,7 @@ textarea {
   padding: 48px 0 40px;
 }
 
-.ck-geri {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0;
-  border: none;
-  background: none;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  color: #000;
-  cursor: pointer;
-}
-
-.ck-devam {
-  min-width: 96px;
-  height: 44px;
+/* Ödeme adımlarında DEVAM düğmesini sağa yaslar (görünüm BaseButton'dadır) */
+.ck-sag {
   margin-left: auto;
-  padding: 0 18px;
-  border: none;
-  background: #000;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-}
-
-.ck-devam:disabled {
-  background: #bdbdbd;
-  cursor: default;
 }

@@ -45,13 +45,13 @@ function geri() {
     </div>
 
     <div class="ck-alt">
-      <button type="button" class="ck-geri" @click="geri">
+      <BaseButton variant="metin" @click="geri">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M20 12H4M10 6l-6 6 6 6" />
         </svg>
         GÖNDERİ YÖNTEMİNE DÖN
-      </button>
-      <button type="button" class="ck-devam" :disabled="!odeme.odemeTuru" @click="odeme.adim = 'kart'">DEVAM ET</button>
+      </BaseButton>
+      <BaseButton variant="devam" class="ck-sag" :disabled="!odeme.odemeTuru" @click="odeme.adim = 'kart'">DEVAM ET</BaseButton>
     </div>
   </div>
 </template>

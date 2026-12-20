@@ -53,7 +53,7 @@ function magazaSecildi(m: { ad: string; adres: string }) {
     </button>
 
     <div class="ck-alt">
-      <button type="button" class="ck-devam" :disabled="!odeme.yontem" @click="devam">DEVAM ET</button>
+      <BaseButton variant="devam" class="ck-sag" :disabled="!odeme.yontem" @click="devam">DEVAM ET</BaseButton>
     </div>
 
     <StoreFinder :acik="magazaAcik" :baslik="finderBaslik" @kapat="magazaAcik = false" @sec="magazaSecildi" />

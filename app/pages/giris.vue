@@ -30,14 +30,14 @@ async function gonder() {
   <div class="form-sayfa">
     <h1>Giriş Yap</h1>
 
-    <input v-model="email" type="email" placeholder="E-posta" />
-    <input v-model="sifre" type="password" placeholder="Şifre" @keyup.enter="gonder" />
+    <BaseInput v-model="email" type="email" placeholder="E-posta" />
+    <BaseInput v-model="sifre" type="password" placeholder="Şifre" @keyup.enter="gonder" />
 
     <p v-if="hata" class="hata">{{ hata }}</p>
 
-    <button :disabled="yukleniyor" @click="gonder">
+    <BaseButton variant="sayfa" :disabled="yukleniyor" @click="gonder">
       {{ yukleniyor ? 'GİRİŞ YAPILIYOR...' : 'GİRİŞ YAP' }}
-    </button>
+    </BaseButton>
 
     <p class="alt">Hesabın yok mu? <NuxtLink to="/kayit">Kayıt ol</NuxtLink></p>
   </div>
@@ -57,31 +57,9 @@ h1 {
   margin: 0 0 8px;
 }
 
-input {
-  padding: 12px;
-  border: 1px solid #ccc;
-  font-size: 14px;
-}
 
-input:focus {
-  outline: none;
-  border-color: #000;
-}
 
-button {
-  padding: 14px;
-  background: #000;
-  color: #fff;
-  border: none;
-  font-size: 14px;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
 
-button:disabled {
-  background: #888;
-  cursor: not-allowed;
-}
 
 .hata {
   color: #d00;

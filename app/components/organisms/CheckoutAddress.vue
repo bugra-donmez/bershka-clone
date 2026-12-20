@@ -120,13 +120,13 @@ function satir1(a: KayitliAdres) {
       </button>
 
       <div class="ck-alt">
-        <button type="button" class="ck-geri" @click="odeme.adim = 'gonderi'">
+        <BaseButton variant="metin" @click="odeme.adim = 'gonderi'">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M20 12H4M10 6l-6 6 6 6" />
           </svg>
           GÖNDERİ YÖNTEMİNE DÖN
-        </button>
-        <button type="button" class="ck-devam" :disabled="!adresSecili" @click="odeme.adim = 'odeme'">DEVAM ET</button>
+        </BaseButton>
+        <BaseButton variant="devam" class="ck-sag" :disabled="!adresSecili" @click="odeme.adim = 'odeme'">DEVAM ET</BaseButton>
       </div>
     </template>
 
@@ -178,15 +178,15 @@ function satir1(a: KayitliAdres) {
         <p v-if="genelHata" class="genel-hata">{{ genelHata }}</p>
 
         <div class="ck-alt">
-          <button type="button" class="ck-geri" @click="odeme.adim = 'gonderi'">
+          <BaseButton variant="metin" @click="odeme.adim = 'gonderi'">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M20 12H4M10 6l-6 6 6 6" />
             </svg>
             GÖNDERİ YÖNTEMİNE DÖN
-          </button>
-          <button type="submit" class="ck-devam" :disabled="kaydediliyor">
+          </BaseButton>
+          <BaseButton type="submit" variant="devam" class="ck-sag" :disabled="kaydediliyor">
             {{ kaydediliyor ? 'KAYDEDİLİYOR...' : 'DEVAM ET' }}
-          </button>
+          </BaseButton>
         </div>
       </form>
     </template>
