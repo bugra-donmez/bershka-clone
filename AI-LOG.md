@@ -105,3 +105,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: `default`, `auth` ve `account` layout'larında tekrar eden üst çerçeve (AppHeader, AccountPanel, SearchOverlay, MenuPanel, CartAddedPanel, DeletedToast, FavoriteToast, AppMain, AppFooter) `AppShell` organizmasında toplandı; layout'lar yalnızca `<AppShell>` (ve `AuthFrame`/`AccountShell`) kullanıyor. Bağımlılık yönü tarandı (atom/molekül ihlali bulunmadı). Sayımlar `ls` ile alındı: 14 atom, 14 molekül, 30 organizma, 4 layout. README'ye "Ürün verisi" ve "Atomic Design" bölümleri eklendi, güncel olmayan notlar düzeltildi. CLAUDE.md'den geçiş kuralları ve faz listesi silindi, klasör yapısı ve durum güncellendi. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
 - Çıktının değerlendirmesi: bkz. faz raporu (typecheck sonucu). Dev sunucusu başlatılmadı, curl ve görsel karşılaştırma yapılamadı.
 - Elle düzeltme: 
+
+## Kayıt 14: Faz T1 (TypeScript temizliği)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: Envanter: 15 açık `any` (hepsi `catch (e: any)`; `as any`, `<any>`, `@ts-ignore`, `@ts-expect-error` yok), sonrasında 0. `app/utils/hata.ts` eklendi (`hataMesaji`, `hataKodu`); 11 bileşen/sayfa catch'i, `stores/kullanici.ts` (4 catch) ve 2 sunucu uç noktası `unknown` + yardımcılarla daraltıldı, mesajlar aynı. `app/types/` altına `kullanici`, `sepet`, `adres`, `profil`, `odeme`, `siparis`, `hata` dosyaları eklendi (16 yeni tip, toplam 34 export). `nuxt.config.ts`'e `typescript: { strict: true }` eklendi. Diğer store'lar yasak olduğu için kendi yerel tip tanımlarını koruyor (aynı şekilde kopya).
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız (çıkış kodu 0). `any` araması 0. Dev sunucusu açılmadı, davranış tarayıcıda denenmedi.
+- Elle düzeltme: 
