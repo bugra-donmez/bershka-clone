@@ -21,6 +21,12 @@ const liste = computed(() =>
 function tarihYaz(iso?: string) {
   return iso ? new Date(iso).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }) : ''
 }
+
+useSeoMeta({
+  title: 'İadelerim',
+  description: 'İade ettiğin siparişler.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

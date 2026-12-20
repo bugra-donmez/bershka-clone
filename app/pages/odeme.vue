@@ -29,6 +29,12 @@ function adimaGit(g: number) {
 }
 
 const yil = new Date().getFullYear()
+
+useSeoMeta({
+  title: 'Ödeme',
+  description: 'Teslimat ve ödeme adımlarını tamamla.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

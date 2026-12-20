@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { BaseTextareaVariant } from '~/types/bilgi'
+import type { BaseTextareaVariant } from '~/types/atoms'
 
 const model = defineModel<string>({ default: '' })
 

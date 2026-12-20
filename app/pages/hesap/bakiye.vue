@@ -26,6 +26,12 @@ const bekleyenToplam = computed(() => bekleyenler.value.reduce((t, b) => t + b.t
 function tarihYaz(iso: string) {
   return new Date(iso).toLocaleDateString('tr-TR', { dateStyle: 'medium' })
 }
+
+useSeoMeta({
+  title: 'Bakiyem',
+  description: 'Bakiye ve bekleyen iade tutarları.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

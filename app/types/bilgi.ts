@@ -1,5 +1,3 @@
-export type BaseTextareaVariant = 'sayfa' | 'alan'
-
 export type BilgiSayfaAnahtar =
   | 'hakkimizda'
   | 'sss'

@@ -46,6 +46,12 @@ async function iadeEt(id: string) {
     iadeEdilen.value = null
   }
 }
+
+useSeoMeta({
+  title: 'Siparişlerim',
+  description: 'Verdiğin siparişleri görüntüle ve iade et.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

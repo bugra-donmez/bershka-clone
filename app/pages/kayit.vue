@@ -31,6 +31,12 @@ async function gonder() {
     yukleniyor.value = false
   }
 }
+
+useSeoMeta({
+  title: 'Kayıt ol',
+  description: 'Yeni bir hesap oluştur.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

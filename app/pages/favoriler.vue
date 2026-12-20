@@ -35,6 +35,11 @@ watch(
     if (urun) arayuz.silindiGoster({ tur: 'favori', gorsel: urun.gorsel, urunId: urun.id })
   }
 )
+
+useSeoMeta({
+  title: 'Favorilerim',
+  description: 'Favori olarak işaretlediğin ürünler.'
+})
 </script>
 
 <template>

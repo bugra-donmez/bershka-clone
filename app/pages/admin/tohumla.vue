@@ -29,6 +29,12 @@ async function tohumla() {
     yukleniyor.value = false
   }
 }
+
+useSeoMeta({
+  title: 'Ürün tohumlama',
+  description: 'Yönetici aracı: ürünleri veritabanına yazar.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

@@ -70,6 +70,22 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 - Renk, yazı ve boşluk değerleri `app/assets/css/main.css` içindeki CSS değişkenlerinden gelir.
 - Bileşen adları tüm klasörlerde benzersizdir.
 
+## Sayfa render stratejisi
+
+Strateji `nuxt.config.ts` içindeki `routeRules` ile tanımlıdır. Kuralı olmayan sayfalar Nuxt varsayılanı (SSR) ile çalışır.
+
+| Yol | Strateji | Neden |
+|---|---|---|
+| `/hakkimizda`, `/gizlilik`, `/iade-kosullari`, `/kullanim-kosullari` | SSG (`prerender`) | Metin sabit; derlemede bir kez üretilir, her istekte sunucu çalışmaz. |
+| `/` | SSR | Ürün şeridi güncel veriyle ve arama motorunun görebileceği biçimde gelir. |
+| `/kadin`, `/erkek` | SSR | Vitrin içeriği, ilk yüklemede hızlı çizilmeli ve indekslenmeli. |
+| `/kadin/**`, `/erkek/**` | SSR | Kategori listeleri güncel stokla ve indekslenebilir olmalı. |
+| `/urun/**` | SSR | Ürüne özgü başlık ve açıklama paylaşım ile arama için sunucuda yazılır. |
+| `/sepet` | CSR (`ssr: false`) | İçerik kullanıcıya özel ve tarayıcıdaki oturuma bağlı; sunucuda çizmenin faydası yok. |
+| `/hesap/**` | CSR (`ssr: false`) | Giriş gerektiren, kullanıcıya özel sayfalar. |
+
+Her sayfada `useSeoMeta` ile başlık ve açıklama vardır; başlık şablonu `%s | Bershka Klonu`. Giriş, kayıt, hesap, ödeme, sipariş alındı ve admin sayfaları `noindex` işaretlidir.
+
 ## Kurulum
 
 Gereksinim: Node.js 20 veya üzeri.

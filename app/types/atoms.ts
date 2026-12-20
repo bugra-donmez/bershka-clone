@@ -30,3 +30,5 @@ export type BaseOverlayKonum = 'sag' | 'orta'
 export type BaseOverlayKoyuluk = '10' | '15' | '20'
 
 export type BaseHeadingVariant = 'odeme'
+
+export type BaseTextareaVariant = 'sayfa' | 'alan'

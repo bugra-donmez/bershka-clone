@@ -111,6 +111,12 @@ async function faturaKaydet() {
     faturaMesaj.value = 'Kaydedilemedi: ' + hataMesaji(e)
   }
 }
+
+useSeoMeta({
+  title: 'Bilgilerim',
+  description: 'Kişisel ve hesap bilgilerini düzenle.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

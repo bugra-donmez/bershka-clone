@@ -40,6 +40,11 @@ async function isleme() {
 function kodUygula() {
   kodHata.value = kod.value.trim() ? 'Bu kampanya kodu geçerli değil.' : 'Bir kampanya kodu gir.'
 }
+
+useSeoMeta({
+  title: 'Sepetim',
+  description: 'Sepetindeki ürünleri gözden geçir ve ödemeye geç.'
+})
 </script>
 
 <template>

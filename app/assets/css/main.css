@@ -70,6 +70,9 @@
   --bilgi-yan-genislik: 220px;
   --bilgi-icerik-genislik: 800px;
 
+  /* Hareket */
+  --sure-gecis: 0.2s;
+
   /* Katman sırası */
   --z-panel: 200;
   --z-modal: 250;
@@ -120,4 +123,23 @@ textarea {
 /* Ödeme adımlarında DEVAM düğmesini sağa yaslar (görünüm BaseButton'dadır) */
 .ck-sag {
   margin-left: auto;
+}
+
+
+/* Sayfa geçişi (nuxt.config.ts: pageTransition) */
+.sayfa-enter-active,
+.sayfa-leave-active {
+  transition: opacity var(--sure-gecis) ease;
+}
+
+.sayfa-enter-from,
+.sayfa-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sayfa-enter-active,
+  .sayfa-leave-active {
+    transition: none;
+  }
 }

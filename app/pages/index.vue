@@ -18,6 +18,11 @@ function aboneOl() {
   const gecerli = email.value.includes('@') && email.value.includes('.')
   aboneDurum.value = gecerli ? 'tamam' : 'hata'
 }
+
+useSeoMeta({
+  title: 'Ana sayfa',
+  description: 'Kadın ve erkek giyiminde yeni gelenler, öne çıkan ürünler ve kampanyalar.'
+})
 </script>
 
 <template>

@@ -2,7 +2,7 @@
 const sayfa = BILGI_SAYFALARI['kullanim-kosullari']
 
 useSeoMeta({
-  title: `${sayfa.baslik} | Bershka Klon`,
+  title: sayfa.baslik,
   description: sayfa.aciklama
 })
 </script>

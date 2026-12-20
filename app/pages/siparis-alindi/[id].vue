@@ -51,6 +51,12 @@ async function iadeEt() {
     iadeEdiliyor.value = false
   }
 }
+
+useSeoMeta({
+  title: 'Siparişin alındı',
+  description: 'Sipariş özeti ve teslimat bilgileri.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

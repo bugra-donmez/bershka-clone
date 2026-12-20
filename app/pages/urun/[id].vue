@@ -194,6 +194,11 @@ watch(
     window.scrollTo({ top: 0 })
   }
 )
+
+useSeoMeta({
+  title: () => urun.value?.ad ?? 'Ürün',
+  description: () => urun.value ? `${urun.value.ad} ürününü incele, beden seç ve sepete ekle.` : 'Ürün detayı.'
+})
 </script>
 
 <template>

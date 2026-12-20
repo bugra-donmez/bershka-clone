@@ -47,6 +47,11 @@ const gorunenUrunler = computed(() => {
 
   return liste
 })
+
+useSeoMeta({
+  title: 'Tüm ürünler',
+  description: 'Tüm ürünleri keşfet, kategoriye göre filtrele ve ara.'
+})
 </script>
 
 <template>

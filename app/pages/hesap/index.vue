@@ -21,6 +21,12 @@ const kartlar = [
   { yazi: 'DOĞUM GÜNÜNÜZDE 250 TL', renk: '#34456b' },
   { yazi: 'HER YIL İÇİN ÖZEL AVANTAJLAR', renk: '#c7b7a3' }
 ]
+
+useSeoMeta({
+  title: 'Hesabım',
+  description: 'Hesap özeti ve kısayollar.',
+  robots: 'noindex'
+})
 </script>
 
 <template>

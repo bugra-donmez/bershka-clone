@@ -26,6 +26,12 @@ async function gonder() {
     yukleniyor.value = false
   }
 }
+
+useSeoMeta({
+  title: 'Giriş yap',
+  description: 'Hesabına giriş yap.',
+  robots: 'noindex'
+})
 </script>
 
 <template>
