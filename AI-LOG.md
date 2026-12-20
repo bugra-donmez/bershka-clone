@@ -73,3 +73,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: Envanter çıkarıldı (SVG, fiyat, img, bağlantı, label, hata mesajı, perde, başlık). En az 3 yerde tekrar eden 7 yeni atom eklendi: `BaseIcon` (29 kullanım), `BasePrice` (8), `BaseImage` (19), `BaseLink` (23), `BaseError` (15), `BaseOverlay` (5), `BaseHeading` (6). `BaseButton`'a `ikon` variant'ı (7 yerde) ve `BaseInput`'a `bulten-kutu`, `magaza`, `kod` variant'ları eklendi (CinsiyetAnaSayfa, StoreFinder, sepet'teki ham input'lar). `main.css`'e yeni değişkenler eklendi, kullanılmayan `--renk-yazi-gri` silindi, global `.ck-baslik` kuralı `BaseHeading`'e taşındı. `BaseLabel` ve `BaseDivider` yeterli tekrar olmadığı için çıkarılmadı. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. Atom sayısı 14 (hedef 15'in bir altında).
 - Elle düzeltme: 
+
+## Kayıt 10: Atomic Design Faz 4 (moleküller)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: Organizma ve sayfalardaki tekrarlar envanterlendi; 10 yeni molekül çıkarıldı: `OrderLineItem`, `OrderCard`, `SummaryRow`, `ProductPrice`, `FavoriteButton`, `SizeSelector`, `CartLink`, `AccountLink`, `SearchTrigger`, `CheckoutStepActions`. `CaptchaKutu` molecules'e taşındı. Molekül sayısı 14 (hedef 12). Store erişimi organizmalarda kaldı, moleküller yalnızca props/emit/slot kullanır. `main.css`'e `--renk-soluk` ve `--renk-pasif-acik` eklendi. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. `FormAlan` çift `@input` sadeleştirilmedi (davranış aynı kalmayabilir).
+- Elle düzeltme: 

@@ -90,7 +90,7 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 - [x] **Faz 2:** `BaseButton` ve `BaseInput` (en az 5 yerde kullan).
 - [x] **Faz 3a:** `BaseButton` varsayılanı `stilsiz`, `BaseCheckbox`, `BaseBadge`, `BaseSelect`, `BaseDot` ve `BaseQr` adları (toplam 8 atom).
 - [x] **Faz 3b:** `BaseIcon`, `BasePrice`, `BaseImage`, `BaseLink`, `BaseError`, `BaseOverlay`, `BaseHeading`; `BaseButton` `ikon` ve `BaseInput` `bulten-kutu`/`magaza`/`kod` variant'ları (toplam 14 atom; 15. atom için envanterde yeterli tekrar yok, bkz. faz raporu).
-- [ ] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar); toplam 12 molekül.
+- [x] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar); toplam 14 molekül (`OrderLineItem`, `OrderCard`, `SummaryRow`, `ProductPrice`, `FavoriteButton`, `SizeSelector`, `CartLink`, `AccountLink`, `SearchTrigger`, `CheckoutStepActions` yeni; `CaptchaKutu` taşındı).
 - [ ] **Faz 5:** Layout'lar: `auth` ve `account` layout'larını ekle, layout'lardaki store kullanımını organizmalara taşı, kategori sayfalarında veri çekmeyi sayfaya al.
 - [ ] **Faz 6:** Organizma sayısı (en az 8) ve bağımlılık yönü son kontrolü; README'de Atomic Design bölümü.
 
