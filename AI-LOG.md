@@ -65,3 +65,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: `BaseButton` varsayılan variant'ı `stilsiz` yapıldı (tüm kullanımlar zaten açık variant veriyordu). Envanter çıkarıldı; `BaseCheckbox` (onay, sart, hesap, filtre), `BaseBadge` (yeni, kart, cerceveli, altin, tukendi) ve `BaseSelect` (form, arac, telefon) eklendi ve 3+ yerde kullanıldı. `BaseRadio` envanterde radio olmadığı için çıkarılmadı. `IkonNokta` → `BaseDot`, `QrSahte` → `BaseQr`. `main.css`'e yeni değişkenler eklendi. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. Not: oturum sırasında bir kez `git mv` çalıştırıldı (yalnızca `IkonNokta` → `BaseDot` adı index'e alındı).
 - Elle düzeltme: 
+
+## Kayıt 9: Atomic Design Faz 3b (BaseIcon, BasePrice, BaseImage, BaseLink, BaseError, BaseOverlay, BaseHeading)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: Envanter çıkarıldı (SVG, fiyat, img, bağlantı, label, hata mesajı, perde, başlık). En az 3 yerde tekrar eden 7 yeni atom eklendi: `BaseIcon` (29 kullanım), `BasePrice` (8), `BaseImage` (19), `BaseLink` (23), `BaseError` (15), `BaseOverlay` (5), `BaseHeading` (6). `BaseButton`'a `ikon` variant'ı (7 yerde) ve `BaseInput`'a `bulten-kutu`, `magaza`, `kod` variant'ları eklendi (CinsiyetAnaSayfa, StoreFinder, sepet'teki ham input'lar). `main.css`'e yeni değişkenler eklendi, kullanılmayan `--renk-yazi-gri` silindi, global `.ck-baslik` kuralı `BaseHeading`'e taşındı. `BaseLabel` ve `BaseDivider` yeterli tekrar olmadığı için çıkarılmadı. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. Atom sayısı 14 (hedef 15'in bir altında).
+- Elle düzeltme: 
