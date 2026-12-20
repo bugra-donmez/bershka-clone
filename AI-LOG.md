@@ -113,3 +113,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: Envanter: 15 açık `any` (hepsi `catch (e: any)`; `as any`, `<any>`, `@ts-ignore`, `@ts-expect-error` yok), sonrasında 0. `app/utils/hata.ts` eklendi (`hataMesaji`, `hataKodu`); 11 bileşen/sayfa catch'i, `stores/kullanici.ts` (4 catch) ve 2 sunucu uç noktası `unknown` + yardımcılarla daraltıldı, mesajlar aynı. `app/types/` altına `kullanici`, `sepet`, `adres`, `profil`, `odeme`, `siparis`, `hata` dosyaları eklendi (16 yeni tip, toplam 34 export). `nuxt.config.ts`'e `typescript: { strict: true }` eklendi. Diğer store'lar yasak olduğu için kendi yerel tip tanımlarını koruyor (aynı şekilde kopya).
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız (çıkış kodu 0). `any` araması 0. Dev sunucusu açılmadı, davranış tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Kayıt 15: Faz T2 (store içindeki yerel tip kopyalarının kaldırılması)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: `sepet` (1 tip), `adres` (1), `profil` (2), `odeme` (4), `siparis` (6) store'larındaki yerel `interface`/`type` tanımları silindi (toplam 14); tipler `~/types/...` yolundan içe aktarıldı. Merkezi tanımlar yerel olanlarla aynıydı, fark çıkmadı. Hata sınıfları `siparis` store'unda kaldı, `kullanici.ts` re-export'u korundu. Tipi eski store yolundan alan 7 dosyanın import satırı değişti: `CheckoutAddress`, `CheckoutCardForm`, `CheckoutPayment`, `pages/odeme`, `pages/sepet`, `pages/siparis-alindi/[id]`, `stores/arayuz` (yalnızca import satırı). State, action, getter, persist ve Firestore kodu değişmedi.
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız. `any` araması 0. Dev sunucusu açılmadı.
+- Elle düzeltme: 
