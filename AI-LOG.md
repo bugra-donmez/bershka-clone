@@ -49,3 +49,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: `app/components` altında `atoms`, `molecules`, `organisms` klasörleri açıldı; 29 bileşen sınıflandırma kurallarına göre (store/composable/useFetch kullanımı ve başka bileşen çağırma durumuna bakılarak) taşındı, `CaptchaKutu` taşınmadı. `nuxt.config.ts` içine `components: [{ path: '~/components', pathPrefix: false }]` eklendi. Bileşen içeriği, `server/`, `app/stores/`, `app/plugins/`, `firestore.rules` ve `.env` değişmedi.
 - Çıktının değerlendirmesi: `npx nuxi prepare` ve `npx nuxi typecheck` hatasız; `/`, `/kadin`, `/erkek`, `/sepet`, `/giris`, `/urun/1` 200 döndü. Göreli içe aktarma yoktu, bileşen adları ve kullanımlar değişmedi.
 - Elle düzeltme: 
+
+## Kayıt 7: Atomic Design Faz 2 (BaseButton ve BaseInput)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: `atoms/BaseButton.vue` (variant: devam, metin, sayfa, cerceveli, etiket) ve `atoms/BaseInput.vue` (variant: sayfa, arac, bulten, alan; `defineModel`, `hata` prop) eklendi; 5 ödeme organizması, `giris`, `kayit`, `index`, `urunler` ve `FormAlan` bunlara geçirildi. Yeni CSS değişkenleri `main.css`'e eklendi, `.ck-geri`/`.ck-devam` kaldırılıp `.ck-sag` bırakıldı. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız; `/`, `/kadin`, `/erkek`, `/sepet`, `/giris`, `/kayit`, `/urunler`, `/urun/1`, `/odeme` 200. Görünüm tarayıcıda gözle karşılaştırılmadı.
+- Elle düzeltme: 
