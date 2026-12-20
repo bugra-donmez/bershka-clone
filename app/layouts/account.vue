@@ -1,19 +1,7 @@
 <template>
-  <div>
-    <AppHeader />
-    <AccountPanel />
-    <SearchOverlay />
-    <MenuPanel />
-    <CartAddedPanel />
-    <DeletedToast />
-    <FavoriteToast />
-
-    <AppMain>
-      <AccountShell>
-        <slot />
-      </AccountShell>
-    </AppMain>
-
-    <AppFooter />
-  </div>
+  <AppShell>
+    <AccountShell>
+      <slot />
+    </AccountShell>
+  </AppShell>
 </template>
