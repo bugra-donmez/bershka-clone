@@ -81,3 +81,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: Organizma ve sayfalardaki tekrarlar envanterlendi; 10 yeni molekül çıkarıldı: `OrderLineItem`, `OrderCard`, `SummaryRow`, `ProductPrice`, `FavoriteButton`, `SizeSelector`, `CartLink`, `AccountLink`, `SearchTrigger`, `CheckoutStepActions`. `CaptchaKutu` molecules'e taşındı. Molekül sayısı 14 (hedef 12). Store erişimi organizmalarda kaldı, moleküller yalnızca props/emit/slot kullanır. `main.css`'e `--renk-soluk` ve `--renk-pasif-acik` eklendi. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. `FormAlan` çift `@input` sadeleştirilmedi (davranış aynı kalmayabilir).
 - Elle düzeltme: 
+
+## Kayıt 11: Atomic Design Faz 5a (layout'tan mantığın çıkarılması, veri çekmenin sayfaya alınması)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: `layouts/default.vue` yalnızca organizmaları ve `<slot />` yerleştirir hâle getirildi; favori toast'ı ve süre zamanlayıcısı `FavoriteToast`, `route` tabanlı tam genişlik mantığı `AppMain` organizmasına taşındı. `layouts/odeme.vue` veri/store içermediği için değişmedi. `KategoriSayfasi` içindeki `useFetch` kaldırıldı; `useUrunler` composable'ı ile `kadin/[kategori]` ve `erkek/[kategori]` sayfaları veriyi çekip `urunler` prop'u olarak geçiyor. `CinsiyetAnaSayfa` zaten `useFetch` içermiyordu. `server/`, `stores/`, `plugins/`, `firestore.rules`, `.env` değişmedi.
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi ve F5/SSR/hydration kontrolü yapılamadı. Görünüm tarayıcıda karşılaştırılmadı.
+- Elle düzeltme: 

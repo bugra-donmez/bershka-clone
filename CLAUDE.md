@@ -31,7 +31,7 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır ve Atomic Design geçişi 
 - `app/components`: panel bileşenleri (`AccountPanel`, `SearchOverlay`, `MenuPanel`, `CartAddedPanel`, `SidePanel`), ürün bileşenleri (`ProductCard`, `ProductSlider`, `StockBalloon`, `StockModal`), sepet bileşenleri (`CartTabs`, `DeletedToast`, `RecommendStrip`), ödeme adımları (`CheckoutDelivery`, `CheckoutAddress`, `CheckoutPayment`, `CheckoutCardForm`, `CheckoutReview`, `CheckoutSummary`), hesap bileşenleri (`BaseQr`, `FormAlan`, `FormSecim`).
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
 - `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`).
-- `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`.
+- `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`, `urunler` (`useUrunler`).
 - `app/assets/css/main.css`: global tasarım değişkenleri (renk, yazı, boşluk, header yüksekliği).
 - `server/api/urunler`: ürün uç noktaları.
 - `server/utils`: `firestore.ts` (sunucuda Firestore okuması; `kardesler`, `renkSayisi`, `tukenBedenler` okuma sırasında üretilir).
@@ -91,7 +91,8 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 - [x] **Faz 3a:** `BaseButton` varsayılanı `stilsiz`, `BaseCheckbox`, `BaseBadge`, `BaseSelect`, `BaseDot` ve `BaseQr` adları (toplam 8 atom).
 - [x] **Faz 3b:** `BaseIcon`, `BasePrice`, `BaseImage`, `BaseLink`, `BaseError`, `BaseOverlay`, `BaseHeading`; `BaseButton` `ikon` ve `BaseInput` `bulten-kutu`/`magaza`/`kod` variant'ları (toplam 14 atom; 15. atom için envanterde yeterli tekrar yok, bkz. faz raporu).
 - [x] **Faz 4:** Moleküller (`FormAlan`, `FormSecim` ve tekrar eden parçalar); toplam 14 molekül (`OrderLineItem`, `OrderCard`, `SummaryRow`, `ProductPrice`, `FavoriteButton`, `SizeSelector`, `CartLink`, `AccountLink`, `SearchTrigger`, `CheckoutStepActions` yeni; `CaptchaKutu` taşındı).
-- [ ] **Faz 5:** Layout'lar: `auth` ve `account` layout'larını ekle, layout'lardaki store kullanımını organizmalara taşı, kategori sayfalarında veri çekmeyi sayfaya al.
+- [x] **Faz 5a:** `default` layout'undaki store/route mantığı `FavoriteToast` ve `AppMain` organizmalarına taşındı; kategori sayfalarında `useFetch` sayfaya alındı (`useUrunler` composable'ı).
+- [ ] **Faz 5b:** `auth` ve `account` layout'larını ekle.
 - [ ] **Faz 6:** Organizma sayısı (en az 8) ve bağımlılık yönü son kontrolü; README'de Atomic Design bölümü.
 
 ## Veri modeli
