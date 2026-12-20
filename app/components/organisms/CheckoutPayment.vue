@@ -40,7 +40,7 @@ function geri() {
           <rect x="1" y="2" width="22" height="14" />
           <path d="M12 2v14M1 9h22" />
         </svg>
-        <span v-else class="rozet">{{ y.tur === 'incard' ? 'ITX' : 'troy' }}</span>
+        <BaseBadge v-else variant="cerceveli">{{ y.tur === 'incard' ? 'ITX' : 'troy' }}</BaseBadge>
       </button>
     </div>
 
@@ -86,10 +86,4 @@ function geri() {
   border-color: #000;
 }
 
-.rozet {
-  padding: 1px 4px;
-  border: 1px solid #000;
-  font-size: 8px;
-  font-weight: 700;
-}
 </style>

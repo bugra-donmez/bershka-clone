@@ -27,10 +27,10 @@ const kartlar = [
       <div class="kart">
         <div class="kart-ust">
           <div>
-            <b class="logo">MMBRS <IkonNokta renk="#fff" :boyut="18" /></b>
+            <b class="logo">MMBRS <BaseDot renk="#fff" :boyut="18" /></b>
             <p class="slogan">KARŞILIĞINI VEREN BİR HESAP</p>
           </div>
-          <QrSahte :tohum="kullanici.kullanici?.uid ?? ''" />
+          <BaseQr :tohum="kullanici.kullanici?.uid ?? ''" />
         </div>
 
         <div class="kart-alt">

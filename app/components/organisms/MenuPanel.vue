@@ -93,7 +93,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
           <div class="alt">
             <a v-for="a in alt" :key="a" href="#" @click.prevent>
-              <IkonNokta v-if="a === 'MMBRS'" :boyut="16" />
+              <BaseDot v-if="a === 'MMBRS'" :boyut="16" />
               {{ a }}
             </a>
           </div>

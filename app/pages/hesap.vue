@@ -38,14 +38,14 @@ async function cikis() {
   <div v-else class="kabuk">
     <aside class="sol">
       <h1>
-        <IkonNokta :boyut="26" />
+        <BaseDot :boyut="26" />
         MERHABA, {{ ad }}!
       </h1>
 
       <nav>
         <NuxtLink v-for="m in menu" :key="m.to" :to="m.to" :class="{ aktif: route.path === m.to }">
           {{ m.ad }}
-          <span v-if="m.rozet" class="rozet">{{ m.rozet }}</span>
+          <BaseBadge v-if="m.rozet" variant="altin">{{ m.rozet }}</BaseBadge>
         </NuxtLink>
 
         <button type="button" class="cikis" @click="cikis">OTURUMU KAPAT</button>
@@ -110,17 +110,6 @@ nav a.aktif,
 
 nav a:hover {
   color: #000;
-}
-
-.rozet {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 1px 4px;
-  border: 1px solid #a8741a;
-  font-size: 8px;
-  font-weight: 700;
-  color: #a8741a;
-  vertical-align: middle;
 }
 
 .cikis {

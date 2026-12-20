@@ -201,15 +201,12 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
 
             <button type="button" class="unuttum" @click="arayuz.gorunum = 'unuttum'">PAROLANI MI UNUTTUN?</button>
 
-            <label class="onay">
-              <input v-model="surdur" type="checkbox" />
-              <span>Oturumu sürdür</span>
-            </label>
+            <BaseCheckbox v-model="surdur" variant="hesap" class="onay">Oturumu sürdür</BaseCheckbox>
 
             <p v-if="hata" class="hata">{{ hata }}</p>
 
             <button type="submit" class="mavi" :disabled="yukleniyor">
-              <IkonNokta renk="#fff" :boyut="18" />
+              <BaseDot renk="#fff" :boyut="18" />
               {{ yukleniyor ? 'GİRİŞ YAPILIYOR...' : 'OTURUM AÇ' }}
             </button>
           </form>
@@ -223,7 +220,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
         <!-- 2) HESAP OLUŞTUR -->
         <div v-else-if="arayuz.gorunum === 'kayit'" class="icerik">
           <div class="kutu">
-            <IkonNokta :boyut="22" />
+            <BaseDot :boyut="22" />
             <span>BERSHKA MMBRS hesabını oluştur ve 150,00 TL ödül kazan</span>
           </div>
 
@@ -246,43 +243,33 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
             </div>
 
             <div class="telefon bosluk">
-              <div class="kod">
-                <select v-model="telKod" aria-label="Ülke kodu">
-                  <option v-for="k in telKodlari" :key="k" :value="k">{{ k }}</option>
-                </select>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                  <path d="M5 9l7 7 7-7" />
-                </svg>
-              </div>
+              <BaseSelect v-model="telKod" variant="telefon" aria-label="Ülke kodu">
+                <option v-for="k in telKodlari" :key="k" :value="k">{{ k }}</option>
+              </BaseSelect>
               <input v-model="telefon" type="tel" inputmode="numeric" placeholder="TELEFON" autocomplete="tel-national" />
             </div>
 
             <p class="not">Numaranı doğrulamak ve hesabınla ilişkilendirmek için sana bir SMS göndereceğiz</p>
 
-            <label class="onay">
-              <input v-model="surdur" type="checkbox" />
-              <span>Oturumu sürdür</span>
-            </label>
+            <BaseCheckbox v-model="surdur" variant="hesap" class="onay">Oturumu sürdür</BaseCheckbox>
 
             <div class="kutu">
-              <IkonNokta :boyut="22" />
+              <BaseDot :boyut="22" />
               <span>Ayrıca, bültene abone olduğun için 50,00 TL kazan</span>
             </div>
 
-            <label class="onay ust-bosluk">
-              <input v-model="bulten" type="checkbox" />
-              <span>BERSHKA'daki yenilikler, haberler ve kampanyalar hakkında iletiler almayı kabul ediyorum</span>
-            </label>
+            <BaseCheckbox v-model="bulten" variant="hesap" class="onay ust-bosluk">
+              BERSHKA'daki yenilikler, haberler ve kampanyalar hakkında iletiler almayı kabul ediyorum
+            </BaseCheckbox>
 
-            <label class="onay">
-              <input v-model="gizlilik" type="checkbox" />
-              <span><a href="#" @click.prevent>Gizlilik Politikasını</a> okudum ve kabul ediyorum</span>
-            </label>
+            <BaseCheckbox v-model="gizlilik" variant="hesap" class="onay">
+              <a href="#" @click.prevent>Gizlilik Politikasını</a> okudum ve kabul ediyorum
+            </BaseCheckbox>
 
             <p v-if="hata" class="hata">{{ hata }}</p>
 
             <button type="submit" class="mavi" :disabled="yukleniyor">
-              <IkonNokta renk="#fff" :boyut="18" />
+              <BaseDot renk="#fff" :boyut="18" />
               {{ yukleniyor ? 'OLUŞTURULUYOR...' : 'HESAP OLUŞTUR' }}
             </button>
           </form>
@@ -300,7 +287,7 @@ onUnmounted(() => window.removeEventListener('keydown', escKapat))
             <p v-if="bilgi" class="basari ust-bosluk">{{ bilgi }}</p>
 
             <button type="submit" class="mavi ust-bosluk-l" :disabled="yukleniyor">
-              <IkonNokta renk="#fff" :boyut="18" />
+              <BaseDot renk="#fff" :boyut="18" />
               {{ yukleniyor ? 'GÖNDERİLİYOR...' : 'SIFIRLA' }}
             </button>
           </form>
@@ -434,8 +421,7 @@ form input[type='tel'] {
   letter-spacing: 0.3px;
 }
 
-form input:focus,
-form select:focus {
+form input:focus {
   outline: none;
   border-color: var(--renk-ana);
 }
@@ -472,29 +458,6 @@ form input::placeholder {
   display: flex;
   gap: 8px;
   margin-top: 20px;
-}
-
-.kod {
-  position: relative;
-  flex: 0 0 110px;
-}
-
-.kod select {
-  width: 100%;
-  height: 48px;
-  padding: 0 32px 0 16px;
-  border: 1px solid var(--renk-kenar-koyu);
-  background: #fff;
-  font-size: 13px;
-  appearance: none;
-  cursor: pointer;
-}
-
-.kod svg {
-  position: absolute;
-  top: 16px;
-  right: 12px;
-  pointer-events: none;
 }
 
 .telefon input {
@@ -535,25 +498,7 @@ form input::placeholder {
 }
 
 .onay {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   margin-bottom: 20px;
-  font-size: 13px;
-  line-height: 1.5;
-  cursor: pointer;
-}
-
-.onay input {
-  flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  margin: 1px 0 0;
-  accent-color: #000;
-}
-
-.onay a {
-  color: var(--renk-ana);
 }
 
 .ust-bosluk {

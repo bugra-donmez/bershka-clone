@@ -56,11 +56,11 @@ const gorunenUrunler = computed(() => {
     <div class="araclar">
       <BaseInput v-model="arama" variant="arac" placeholder="Ürün ara..." />
 
-      <select v-model="siralama">
+      <BaseSelect v-model="siralama" variant="arac">
         <option value="varsayilan">Sıralama</option>
         <option value="artan">Fiyat: Düşükten yükseğe</option>
         <option value="azalan">Fiyat: Yüksekten düşüğe</option>
-      </select>
+      </BaseSelect>
     </div>
 
     <div class="kategoriler">
@@ -95,13 +95,6 @@ h1 {
   margin-bottom: 16px;
 }
 
-
-.araclar select {
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  background: #fff;
-  font-size: 14px;
-}
 
 .kategoriler {
   display: flex;

@@ -26,7 +26,7 @@ function bedenSec(beden: string) {
         <img :src="urun.gorsel" :alt="urun.ad" />
       </NuxtLink>
 
-      <span v-if="urun.yeni" class="yeni">NEW</span>
+      <BaseBadge v-if="urun.yeni" variant="kart" class="yeni">NEW</BaseBadge>
 
       <Transition name="beden">
         <ul v-if="bedenAcik && !tukendi" class="bedenler">
@@ -82,7 +82,7 @@ function bedenSec(beden: string) {
       <p class="fiyat-satir">
         <span class="fiyat" :class="{ indirim: urun.eskiFiyat, tukendi: tukendi && !urun.eskiFiyat }">{{ fiyatYaz(urun.fiyat) }}</span>
         <span v-if="urun.eskiFiyat" class="eski">{{ fiyatYaz(urun.eskiFiyat) }}</span>
-        <span v-if="tukendi" class="tukendi-yazi">TÜKENDİ</span>
+        <BaseBadge v-if="tukendi" variant="tukendi">TÜKENDİ</BaseBadge>
       </p>
 
       <p class="renk">{{ urun.renkSayisi }} RENK</p>
@@ -117,12 +117,6 @@ img {
   position: absolute;
   top: 0;
   left: 0;
-  padding: 4px 6px;
-  background: #fff;
-  color: #000;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
 }
 
 .bedenler {
@@ -242,12 +236,6 @@ img {
 .fiyat.tukendi {
   color: var(--renk-hata);
   text-decoration: line-through;
-}
-
-.tukendi-yazi {
-  font-size: var(--yazi-kucuk);
-  font-weight: 700;
-  color: var(--renk-hata);
 }
 
 .ikon.tukendi {

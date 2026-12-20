@@ -61,12 +61,12 @@ const gorunenAd = computed(() => {
 
     <div class="sag">
       <NuxtLink v-if="kullanici.kullanici" to="/hesap" class="oge">
-        <IkonNokta :boyut="20" />
+        <BaseDot :boyut="20" />
         {{ gorunenAd }}
       </NuxtLink>
 
       <button v-else type="button" class="oge" @click="arayuz.hesapAc()">
-        <IkonNokta :boyut="20" />
+        <BaseDot :boyut="20" />
         OTURUM AÇ
       </button>
 

@@ -228,8 +228,8 @@ watch(
 
       <div class="bilgi">
         <div class="ust-satir">
-          <span v-if="urun.yeni" class="yeni">NEW</span>
-          <span v-else-if="urun.etiket" class="etiket">{{ urun.etiket }}</span>
+          <BaseBadge v-if="urun.yeni">NEW</BaseBadge>
+          <BaseBadge v-else-if="urun.etiket">{{ urun.etiket }}</BaseBadge>
           <span v-else />
 
           <button
@@ -671,14 +671,6 @@ watch(
   align-items: center;
   justify-content: space-between;
   min-height: 22px;
-}
-
-.yeni,
-.etiket {
-  padding: 2px 5px;
-  background: #fff;
-  font-size: 10px;
-  font-weight: 700;
 }
 
 .yer-imi {

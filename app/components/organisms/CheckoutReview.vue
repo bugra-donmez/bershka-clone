@@ -113,7 +113,7 @@ async function siparisOlustur() {
     <h1 class="ck-baslik">SİPARİŞİNE GÖZ AT</h1>
 
     <div class="mmbrs">
-      <IkonNokta :boyut="16" />
+      <BaseDot :boyut="16" />
       MMBRS Bakiyende {{ fiyatYaz(birikecek) }} birikecek
     </div>
 
@@ -186,21 +186,15 @@ async function siparisOlustur() {
       </svg>
     </a>
 
-    <label class="onay">
-      <input v-model="fatura" type="checkbox" />
-      <span>Fatura talep et</span>
-    </label>
+    <BaseCheckbox v-model="fatura" class="onay">Fatura talep et</BaseCheckbox>
 
-    <label class="onay">
-      <input v-model="kabul" type="checkbox" />
-      <span>
-        Kabul ediyorum:
-        <a href="#" @click.prevent>Şartlar ve Koşullar</a> -
-        <a href="#" @click.prevent>Mesafeli Satış Sözleşmesi</a> -
-        <a href="#" @click.prevent>İptal Politikası</a> -
-        <a href="#" @click.prevent>Gizlilik Politikası</a>
-      </span>
-    </label>
+    <BaseCheckbox v-model="kabul" class="onay">
+      Kabul ediyorum:
+      <a href="#" @click.prevent>Şartlar ve Koşullar</a> -
+      <a href="#" @click.prevent>Mesafeli Satış Sözleşmesi</a> -
+      <a href="#" @click.prevent>İptal Politikası</a> -
+      <a href="#" @click.prevent>Gizlilik Politikası</a>
+    </BaseCheckbox>
 
     <p v-if="hata" class="hata">{{ hata }}</p>
 
@@ -337,25 +331,7 @@ async function siparisOlustur() {
 }
 
 .onay {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   margin-top: 18px;
-  font-size: 10px;
-  line-height: 1.5;
-  cursor: pointer;
-}
-
-.onay input {
-  flex: 0 0 auto;
-  width: 14px;
-  height: 14px;
-  margin: 1px 0 0;
-  accent-color: #000;
-}
-
-.onay a {
-  color: #000;
 }
 
 .hata {

@@ -8,7 +8,7 @@ withDefaults(
     disabled?: boolean
     aktif?: boolean
   }>(),
-  { variant: 'devam', type: 'button', disabled: false, aktif: false },
+  { variant: 'stilsiz', type: 'button', disabled: false, aktif: false },
 )
 </script>
 

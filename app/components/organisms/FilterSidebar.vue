@@ -163,18 +163,14 @@ function tl(n: number) {
       </div>
     </div>
 
-    <label class="onay buyuk">
+    <BaseCheckbox v-model="filtre.indirimli" variant="filtre" class="onay-ust">
       <span class="baslik">İNDİRİMLİ</span>
-      <input v-model="filtre.indirimli" class="kutu" type="checkbox" />
-    </label>
+    </BaseCheckbox>
 
-    <label class="onay buyuk">
-      <span>
-        <span class="baslik">YENİ ÜRÜNLER</span>
-        <span class="alt">En yeni ürünleri gör</span>
-      </span>
-      <input v-model="filtre.yeni" class="kutu" type="checkbox" />
-    </label>
+    <BaseCheckbox v-model="filtre.yeni" variant="filtre" class="onay-ust">
+      <span class="baslik">YENİ ÜRÜNLER</span>
+      <span class="alt">En yeni ürünleri gör</span>
+    </BaseCheckbox>
 
     <button type="button" class="temizle" :disabled="!aktif" @click="emit('temizle')">TEMİZLE</button>
   </aside>
@@ -254,19 +250,8 @@ function tl(n: number) {
   padding-bottom: 8px;
 }
 
-.onay {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0;
-  font-size: 13px;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-}
-
-.onay.buyuk {
+.onay-ust {
   margin-top: 16px;
-  padding: 10px 0;
 }
 
 .alt {
@@ -274,23 +259,6 @@ function tl(n: number) {
   margin-top: 6px;
   font-size: 12px;
   color: #000;
-}
-
-.kutu {
-  appearance: none;
-  -webkit-appearance: none;
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  border: 1px solid #000;
-  background: #fff;
-  cursor: pointer;
-}
-
-.kutu:checked {
-  background: #000;
-  box-shadow: inset 0 0 0 3px #fff;
 }
 
 .aralik {

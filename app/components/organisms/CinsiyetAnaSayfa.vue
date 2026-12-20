@@ -81,7 +81,7 @@ function aboneOl() {
       <div class="mmbrs-icerik">
         <div class="logo">
           MMBRS
-          <IkonNokta renk="#fff" :boyut="56" />
+          <BaseDot renk="#fff" :boyut="56" />
         </div>
         <p>BENZERSİZ DENEYİMLERE ÖZEL ERİŞİMİN.</p>
         <button type="button" @click="mmbrs">MMBRS'A KATILIN</button>

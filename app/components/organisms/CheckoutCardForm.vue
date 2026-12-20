@@ -111,10 +111,9 @@ function devam() {
           <CaptchaKutu ref="captchaRef" />
         </div>
 
-        <label v-if="tur === 'giftcard'" class="sart">
-          <input v-model="sart" type="checkbox" />
-          <span>Kabul et <a href="#" @click.prevent>Şartları ve Koşullar</a></span>
-        </label>
+        <BaseCheckbox v-if="tur === 'giftcard'" v-model="sart" variant="sart">
+          Kabul et <a href="#" @click.prevent>Şartları ve Koşullar</a>
+        </BaseCheckbox>
         <p v-if="hatalar.sart" class="hata">{{ hatalar.sart }}</p>
       </template>
 
@@ -163,24 +162,6 @@ function devam() {
   grid-template-columns: 224px 1fr;
   gap: 12px;
   align-items: start;
-}
-
-.sart {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.sart input {
-  width: 16px;
-  height: 16px;
-  accent-color: #000;
-}
-
-.sart a {
-  color: #000;
 }
 
 .hata {

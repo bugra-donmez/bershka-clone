@@ -12,6 +12,8 @@
   --renk-pasif: #bdbdbd;
   --renk-pasif-koyu: #888;
   --renk-kenar-orta: #999;
+  --renk-altin: #a8741a;
+  --renk-yazi-gri: #444;
 
   /* Yazı */
   --font-ana: 'Inter', Arial, Helvetica, sans-serif;
@@ -19,14 +21,24 @@
   --yazi-normal: 14px;
   --yazi-buyuk: 18px;
   --yazi-orta: 13px;
+  --yazi-8: 8px;
+  --yazi-10: 10px;
+  --yazi-11: 11px;
   --harf-araligi: 1px;
   --harf-araligi-ince: 0.3px;
 
   /* Boşluklar */
+  --bosluk-1: 1px;
+  --bosluk-2: 2px;
+  --bosluk-4: 4px;
+  --bosluk-5: 5px;
+  --bosluk-6: 6px;
   --bosluk-10: 10px;
   --bosluk-12: 12px;
   --bosluk-14: 14px;
   --bosluk-18: 18px;
+  --bosluk-32: 32px;
+  --bosluk-34: 34px;
   --bosluk-s: 8px;
   --bosluk-m: 16px;
   --bosluk-l: 24px;
@@ -37,6 +49,11 @@
   --dugme-yukseklik: 44px;
   --dugme-min-genislik: 96px;
   --girdi-yukseklik: 40px;
+  --girdi-yukseklik-buyuk: 48px;
+  --kutu-14: 14px;
+  --kutu-16: 16px;
+  --kutu-18: 18px;
+  --kutu-20: 20px;
   --girdi-genislik-bulten: 280px;
 }
 
