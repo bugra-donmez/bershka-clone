@@ -121,3 +121,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstem özeti: `sepet` (1 tip), `adres` (1), `profil` (2), `odeme` (4), `siparis` (6) store'larındaki yerel `interface`/`type` tanımları silindi (toplam 14); tipler `~/types/...` yolundan içe aktarıldı. Merkezi tanımlar yerel olanlarla aynıydı, fark çıkmadı. Hata sınıfları `siparis` store'unda kaldı, `kullanici.ts` re-export'u korundu. Tipi eski store yolundan alan 7 dosyanın import satırı değişti: `CheckoutAddress`, `CheckoutCardForm`, `CheckoutPayment`, `pages/odeme`, `pages/sepet`, `pages/siparis-alindi/[id]`, `stores/arayuz` (yalnızca import satırı). State, action, getter, persist ve Firestore kodu değişmedi.
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. `any` araması 0. Dev sunucusu açılmadı.
 - Elle düzeltme: 
+
+## Kayıt 16: Faz S1 (bilgilendirme sayfaları)
+
+- Tarih: 2026-12-20
+- Araç: Claude Code
+- İstem özeti: 6 statik bilgilendirme sayfası (`hakkimizda`, `sss`, `iletisim`, `gizlilik`, `iade-kosullari`, `kullanim-kosullari`) eklendi; her biri `useSeoMeta` ile kendi başlık ve açıklamasını tanımlar, veri çekmez. Yeni bileşenler: `BaseTextarea` (15. atom), `FormMetin`, `AkordeonMaddesi`, `BilgiGezinti` (molekül), `BilgiSayfasi`, `IletisimFormu` (organizma). Metin verisi `utils/bilgi-sayfalari.ts`, tipler `types/bilgi.ts`. İletişim formu istemci tarafı doğrulama yapar (boş alan, e-posta biçimi, mesaj en az 10 karakter), hiçbir yere yazmaz. `AppFooter` içinde 4 giriş gerçek `NuxtLink` oldu. `main.css`'e 3 değişken eklendi. CLAUDE.md ve README güncellendi. `stores/`, `composables/`, `server/`, `plugins/`, `firestore.rules`, `.env`, `nuxt.config.ts`, `package.json` değişmedi.
+- Çıktının değerlendirmesi: `nuxi typecheck` hatasız, `any` araması 0. Dev sunucusu açılmadı, sayfalar tarayıcıda görülmedi.
+- Elle düzeltme: 
