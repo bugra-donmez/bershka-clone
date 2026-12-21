@@ -4,8 +4,19 @@ import { olcuYaz } from '~/utils/olcu'
 
 const route = useRoute()
 
-const { data: urun } = await useFetch<Urun>(() => `/api/urunler/${route.params.id}`)
-const { data: tumUrunler } = await useFetch<Urun[]>('/api/urunler')
+const { data: urun, pending, error, refresh } = await useFetch<Urun>(() => `/api/urunler/${route.params.id}`)
+const { data: tumUrunler } = await useUrunler()
+
+// Ürün yoksa (sunucu 404 döndü ya da boş yanıt) error.vue'ya düş. Ağ/sunucu hatasında sayfada "Tekrar dene" çıkar.
+function bulunamadiKontrol() {
+  if (pending.value || urun.value) return
+  if (!error.value || error.value.statusCode === 404) {
+    showError({ statusCode: 404, statusMessage: 'Ürün bulunamadı' })
+  }
+}
+
+bulunamadiKontrol()
+watch(error, bulunamadiKontrol)
 
 const favori = useFavoriStore()
 const istemciHazir = useIstemciHazir()
@@ -540,7 +551,18 @@ useSayfaSeo({
     <StockModal :acik="magazaAcik" :bedenler="urun.bedenler" @kapat="magazaAcik = false" />
   </div>
 
-  <p v-else class="bulunamadi">Ürün bulunamadı.</p>
+  <div v-else-if="pending" class="yukleniyor">
+    <BaseSpinner />
+  </div>
+
+  <DurumKutusu
+    v-else
+    hata
+    baslik="ÜRÜN YÜKLENEMEDİ"
+    aciklama="Bir sorun oluştu. Lütfen tekrar dene."
+    dugme="TEKRAR DENE"
+    @eylem="refresh()"
+  />
 </template>
 
 <style scoped>
@@ -835,9 +857,10 @@ hr {
   grid-template-columns: repeat(4, 1fr);
 }
 
-.bulunamadi {
+.yukleniyor {
+  display: flex;
+  justify-content: center;
   padding: 64px 24px;
-  text-align: center;
 }
 
 .tam {

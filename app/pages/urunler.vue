@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { Urun } from '~/types/urun'
-
-const { data: urunler } = await useFetch<Urun[]>('/api/urunler')
+const { data: urunler, pending, error, refresh } = await useUrunler()
 
 const route = useRoute()
 const secilenKategori = ref((route.query.kategori as string) || 'hepsi')
@@ -80,7 +78,20 @@ useSayfaSeo({
       </BaseButton>
     </div>
 
-    <p v-if="gorunenUrunler.length === 0" class="bos">Aradığın ürün bulunamadı.</p>
+    <div v-if="pending" class="yukleniyor">
+      <BaseSpinner />
+    </div>
+
+    <DurumKutusu
+      v-else-if="error"
+      hata
+      baslik="ÜRÜNLER YÜKLENEMEDİ"
+      aciklama="Bir sorun oluştu. Lütfen tekrar dene."
+      dugme="TEKRAR DENE"
+      @eylem="refresh()"
+    />
+
+    <p v-else-if="gorunenUrunler.length === 0" class="bos">Aradığın ürün bulunamadı.</p>
 
     <div v-else class="grid">
       <ProductCard v-for="urun in gorunenUrunler" :key="urun.id" :urun="urun" />
@@ -113,6 +124,12 @@ h1 {
 
 .bos {
   color: #666;
+}
+
+.yukleniyor {
+  display: flex;
+  justify-content: center;
+  padding: 64px 0;
 }
 
 .grid {

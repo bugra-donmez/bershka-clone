@@ -32,9 +32,9 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası
 - `app/components/atoms`, `molecules`, `organisms`: katman klasörleri (`Base` önekli atomlar; bkz. Atomic Design).
 - `app/middleware`: `giris-gerekli` (hesap/*, odeme, siparis-alindi/[id]; girişsizi /giris'e yollar), `misafir` (giris, kayit; girişliyi /hesap'a yollar), `sepet-dolu` (odeme; boş sepetle /sepet'e yollar). Yalnızca tarayıcıda çalışır, store'dan yalnızca okur, oturum/sepet hazır olana kadar en çok 5 sn bekler.
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
-- `app/composables`: `giris-gerekli` (artık kullanılmıyor, yerini middleware aldı), `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo` (başlık, açıklama, Open Graph; sayfalarda `useSeoMeta` doğrudan kullanılmaz), `useIstemciHazir` (hidrasyon), `useEscKapat`, `useSonsuzKaydirma`.
+- `app/composables`: `sepete-ekle`, `odeme-toplam`, `useUrunler` (`data`, `pending`, `error`, `refresh` döner), `useSayfaSeo` (başlık, açıklama, Open Graph; sayfalarda `useSeoMeta` doğrudan kullanılmaz), `useIstemciHazir` (hidrasyon), `useEscKapat`, `useSonsuzKaydirma`.
 - `app/types`: merkezi tipler (`atoms`, `filtre`, `urun`).
-- `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`, `stok`, `tohum-veri`).
+- `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`, `stok`, `tohum-veri`, `hazir-bekle`: middleware'lerin ortak bekleme yardımcısı).
 - `app/assets/css/main.css`: global tasarım değişkenleri.
 - `server/api/urunler`, `server/utils`: ürün uç noktaları ve sunucuda Firestore okuması.
 
@@ -79,7 +79,7 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 
 ### Geçiş durumu
 
-Atomic Design geçişi tamamlandı: 15 atom, 17 molekül, 32 organizma, 4 layout. Ayrıntılı bileşen listesi README.md içindedir.
+Atomic Design geçişi tamamlandı: 16 atom, 18 molekül, 32 organizma, 4 layout. Veri çeken sayfalarda yükleme (`BaseSpinner`), hata ve boş durum (`DurumKutusu`) vardır. Ayrıntılı bileşen listesi README.md içindedir.
 
 ## Veri modeli
 
@@ -153,9 +153,9 @@ Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tama
 Sırayla:
 
 0. [x] **Nuxt 4 → Nuxt 3 geçişi (Faz N1):** `nuxt ^3.21.11`, `future.compatibilityVersion: 4`.
-1. [x] **Atomic Design:** tamamlandı (şu an 15 atom, 17 molekül, 32 organizma, 4 layout). Faz S1'de `BaseTextarea` 15. atom oldu; `BaseSpinner` madde 3'te 16. atom olarak eklenecek.
+1. [x] **Atomic Design:** tamamlandı (şu an 16 atom, 18 molekül, 32 organizma, 4 layout). Faz S1'de `BaseTextarea` 15., Faz N2d'de `BaseSpinner` 16. atom oldu.
 2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
-3. **Nuxt gereksinimleri:** [x] `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, `error.vue`, sayfa geçişi (Faz N2a tamam), 8 composable, Open Graph, hidrasyon düzeltmesi (Faz N2b tamam). Kalanlar: yükleme/hata/boş durum, `BaseSpinner` atomu, en az 3 route middleware.
+3. **Nuxt gereksinimleri:** [x] `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, `error.vue`, sayfa geçişi (Faz N2a tamam), 7 composable, Open Graph, hidrasyon düzeltmesi (Faz N2b tamam), 3 route middleware (Faz N2c tamam), yükleme/hata/boş durum ve `BaseSpinner` (Faz N2d tamam).
 4. **Veri katmanı:** PDF'e göre Express + yerel JSON yapılacak.
 5. **Eksik sayfalar:** arama sonuçları, marka, kampanya, yorumlar, adreslerim, hızlı önizleme, adres penceresi.
 6. **Responsive:** mobil, tablet, masaüstü.

@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { Urun } from '~/types/urun'
-
-const { data: urunler } = await useFetch<Urun[]>('/api/urunler')
+const { data: urunler, pending, error, refresh } = await useUrunler()
 
 const kategoriler = [
   { ad: 'CEKET', slug: 'ceket' },
@@ -46,7 +44,21 @@ useSayfaSeo({
       <span class="etiket">ÖZEL FİYATLAR</span>
     </NuxtLink>
 
-    <section v-if="urunler?.length" class="koyu">
+    <section v-if="pending" class="koyu yukleniyor">
+      <BaseSpinner />
+    </section>
+
+    <section v-else-if="error" class="koyu">
+      <DurumKutusu
+        hata
+        baslik="YENİ GELENLER YÜKLENEMEDİ"
+        aciklama="Bir sorun oluştu. Lütfen tekrar dene."
+        dugme="TEKRAR DENE"
+        @eylem="refresh()"
+      />
+    </section>
+
+    <section v-else-if="urunler?.length" class="koyu">
       <ProductSlider baslik="YENİ GELENLER" :urunler="(urunler ?? []).slice(0, 10)" />
       <NuxtLink to="/urunler" class="koyu-buton">TÜM ÜRÜNLERİ GÖRÜNTÜLE</NuxtLink>
     </section>
@@ -125,6 +137,12 @@ useSayfaSeo({
   padding: 32px;
   background: #000;
   color: #fff;
+}
+
+.koyu.yukleniyor {
+  display: flex;
+  justify-content: center;
+  padding: 64px 32px;
 }
 
 .koyu :deep(h2) {

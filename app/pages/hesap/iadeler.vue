@@ -4,10 +4,22 @@ definePageMeta({ layout: 'account', middleware: 'giris-gerekli' })
 const kullanici = useKullaniciStore()
 const siparisStore = useSiparisStore()
 
+const yuklemeHata = ref(false)
+
+async function siparisleriYukle() {
+  yuklemeHata.value = false
+  try {
+    await siparisStore.siparisleriGetir()
+  } catch (e: unknown) {
+    console.error('İadeler yüklenemedi:', e)
+    yuklemeHata.value = true
+  }
+}
+
 watch(
   () => kullanici.kullanici,
   (k) => {
-    if (k) siparisStore.siparisleriGetir()
+    if (k) siparisleriYukle()
   },
   { immediate: true }
 )
@@ -33,7 +45,18 @@ useSayfaSeo({
   <div>
     <h2>ONLİNE İADELER</h2>
 
-    <p v-if="siparisStore.yukleniyor" class="soluk">Yükleniyor...</p>
+    <div v-if="siparisStore.yukleniyor" class="soluk">
+      <BaseSpinner />
+    </div>
+
+    <DurumKutusu
+      v-else-if="yuklemeHata"
+      hata
+      baslik="İADELERİN YÜKLENEMEDİ"
+      aciklama="Bir sorun oluştu. Lütfen tekrar dene."
+      dugme="TEKRAR DENE"
+      @eylem="siparisleriYukle()"
+    />
 
     <div v-else-if="liste.length === 0" class="bos">
       <h3>ONLİNE İADE TALEBİN YOK</h3>
@@ -75,9 +98,10 @@ h2 {
 }
 
 .soluk {
+  display: flex;
+  justify-content: center;
   margin-top: 40px;
-  font-size: 12px;
-  color: #777;
+  color: var(--renk-soluk);
 }
 
 .bos {

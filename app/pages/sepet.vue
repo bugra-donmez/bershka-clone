@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Urun } from '~/types/urun'
 import type { SepetKalemi } from '~/types/sepet'
 import { UCRETSIZ_KARGO_SINIRI } from '~/utils/teslimat'
 
@@ -7,7 +6,7 @@ const sepet = useSepetStore()
 const arayuz = useArayuzStore()
 const kullanici = useKullaniciStore()
 
-const { data: urunler } = await useFetch<Urun[]>('/api/urunler')
+const { data: urunler } = await useUrunler()
 
 const kodAcik = ref(false)
 const kod = ref('')
@@ -51,7 +50,9 @@ useSayfaSeo({
   <div>
     <CartTabs />
 
-    <p v-if="!sepet.hazir" class="yukleniyor">Yükleniyor...</p>
+    <div v-if="!sepet.hazir" class="yukleniyor">
+      <BaseSpinner />
+    </div>
 
     <!-- Boş sepet -->
     <template v-else-if="sepet.liste.length === 0">
@@ -128,9 +129,10 @@ useSayfaSeo({
 
 <style scoped>
 .yukleniyor {
+  display: flex;
+  justify-content: center;
   padding: 64px 20px;
-  font-size: 13px;
-  color: #777;
+  color: var(--renk-soluk);
 }
 
 .bos {

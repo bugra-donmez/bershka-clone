@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import type { Urun } from '~/types/urun'
-
 const favori = useFavoriStore()
 const arayuz = useArayuzStore()
 const kullanici = useKullaniciStore()
 
-const { data: urunler } = await useFetch<Urun[]>('/api/urunler')
+const { data: urunler, pending, error, refresh } = await useUrunler()
 
 const favoriUrunler = computed(() => (urunler.value ?? []).filter(u => favori.favoriMi(u.id)))
 
@@ -46,7 +44,18 @@ useSayfaSeo({
   <div>
     <CartTabs />
 
-    <p v-if="!favori.hazir" class="yukleniyor">Yükleniyor...</p>
+    <div v-if="!favori.hazir || pending" class="yukleniyor">
+      <BaseSpinner />
+    </div>
+
+    <DurumKutusu
+      v-else-if="error"
+      hata
+      baslik="FAVORİLERİN YÜKLENEMEDİ"
+      aciklama="Bir sorun oluştu. Lütfen tekrar dene."
+      dugme="TEKRAR DENE"
+      @eylem="refresh()"
+    />
 
     <template v-else>
       <section v-if="favoriUrunler.length" class="liste">
@@ -68,9 +77,10 @@ useSayfaSeo({
 
 <style scoped>
 .yukleniyor {
+  display: flex;
+  justify-content: center;
   padding: 64px 20px;
-  font-size: 13px;
-  color: #777;
+  color: var(--renk-soluk);
 }
 
 .liste {

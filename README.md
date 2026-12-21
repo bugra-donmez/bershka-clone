@@ -57,8 +57,8 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 
 | Katman | Bileşenler |
 |---|---|
-| Atom (15) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseSelect, BaseTextarea |
-| Molekül (17) | AccountLink, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, FavoriteButton, FormAlan, FormMetin, FormSecim, OrderCard, OrderLineItem, ProductPrice, SearchTrigger, SizeSelector, StockBalloon, SummaryRow |
+| Atom (16) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseSelect, BaseSpinner, BaseTextarea |
+| Molekül (18) | AccountLink, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, OrderCard, OrderLineItem, ProductPrice, SearchTrigger, SizeSelector, StockBalloon, SummaryRow |
 | Organizma (32) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
@@ -88,7 +88,7 @@ Her sayfa `useSayfaSeo` composable'ı ile başlık, açıklama ve Open Graph eti
 
 Route middleware'ler (`app/middleware`, 3 adet): `giris-gerekli` (hesap sayfaları, `/odeme`, `/siparis-alindi/[id]`; girişsiz kullanıcı `/giris`'e gider), `misafir` (`/giris`, `/kayit`; girişli kullanıcı `/hesap`'a gider), `sepet-dolu` (`/odeme`; sepet boşsa `/sepet`'e gider). Yalnızca tarayıcıda çalışırlar.
 
-Composable'lar (`app/composables`, 8 adet): `giris-gerekli` (kullanılmıyor, yerini middleware aldı), `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo`, `useIstemciHazir` (kalıcı store değerlerini mount sonrası verip hidrasyon uyuşmazlığını önler), `useEscKapat` (Esc ile panel kapatma), `useSonsuzKaydirma` (kategori listesinde sonsuz kaydırma).
+Composable'lar (`app/composables`, 7 adet): `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo`, `useIstemciHazir` (kalıcı store değerlerini mount sonrası verip hidrasyon uyuşmazlığını önler), `useEscKapat` (Esc ile panel kapatma), `useSonsuzKaydirma` (kategori listesinde sonsuz kaydırma).
 
 ## Kurulum
 

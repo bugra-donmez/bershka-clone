@@ -7,10 +7,22 @@ const siparisStore = useSiparisStore()
 const sekme = ref<'online' | 'magaza'>('online')
 const bulMesaj = ref(false)
 
+const yuklemeHata = ref(false)
+
+async function siparisleriYukle() {
+  yuklemeHata.value = false
+  try {
+    await siparisStore.siparisleriGetir()
+  } catch (e: unknown) {
+    console.error('Siparişler yüklenemedi:', e)
+    yuklemeHata.value = true
+  }
+}
+
 watch(
   () => kullanici.kullanici,
   (k) => {
-    if (k) siparisStore.siparisleriGetir()
+    if (k) siparisleriYukle()
   },
   { immediate: true }
 )
@@ -35,7 +47,7 @@ async function iadeEt(id: string) {
   iadeHata.value = null
   try {
     await siparisStore.iadeEt(id)
-    await Promise.all([siparisStore.siparisleriGetir(), refreshNuxtData()])
+    await Promise.all([siparisleriYukle(), refreshNuxtData()])
   } catch (e) {
     console.error('İade yapılamadı:', e)
     iadeHata.value = {
@@ -63,7 +75,18 @@ useSayfaSeo({
       <button type="button" :class="{ aktif: sekme === 'magaza' }" @click="sekme = 'magaza'">MAĞAZAYA GÖNDERİ</button>
     </div>
 
-    <p v-if="siparisStore.yukleniyor" class="soluk">Yükleniyor...</p>
+    <div v-if="siparisStore.yukleniyor" class="soluk">
+      <BaseSpinner />
+    </div>
+
+    <DurumKutusu
+      v-else-if="yuklemeHata"
+      hata
+      baslik="SİPARİŞLERİN YÜKLENEMEDİ"
+      aciklama="Bir sorun oluştu. Lütfen tekrar dene."
+      dugme="TEKRAR DENE"
+      @eylem="siparisleriYukle()"
+    />
 
     <div v-else-if="liste.length === 0" class="bos">
       <h3>{{ sekme === 'online' ? 'HENÜZ ONLİNE SİPARİŞİN YOK' : 'HENÜZ MAĞAZAYA GÖNDERİ SİPARİŞİN YOK' }}</h3>
@@ -146,9 +169,10 @@ h2 {
 }
 
 .soluk {
+  display: flex;
+  justify-content: center;
   margin-top: 40px;
-  font-size: 12px;
-  color: #777;
+  color: var(--renk-soluk);
 }
 
 .bos {

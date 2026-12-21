@@ -61,9 +61,24 @@ useSayfaSeo({
 
 <template>
   <div class="sayfa">
-    <p v-if="!yuklendi" class="soluk">Yükleniyor...</p>
-    <p v-else-if="hata" class="soluk">Sipariş yüklenemedi.</p>
-    <p v-else-if="!siparis" class="soluk">Sipariş bulunamadı.</p>
+    <div v-if="!yuklendi" class="soluk">
+      <BaseSpinner />
+    </div>
+
+    <DurumKutusu
+      v-else-if="hata"
+      hata
+      baslik="SİPARİŞ YÜKLENEMEDİ"
+      aciklama="Bir sorun oluştu. Lütfen tekrar dene."
+      dugme="TEKRAR DENE"
+      @eylem="siparisiYukle()"
+    />
+
+    <DurumKutusu
+      v-else-if="!siparis"
+      baslik="SİPARİŞ BULUNAMADI"
+      aciklama="Bu numarayla sana ait bir sipariş yok."
+    />
 
     <div v-else>
       <h1>{{ siparis.durum === 'İade edildi' ? 'SİPARİŞİN İADE EDİLDİ' : 'SİPARİŞİN ALINDI' }}</h1>
@@ -123,8 +138,9 @@ useSayfaSeo({
 }
 
 .soluk {
-  font-size: 12px;
-  color: #777;
+  display: flex;
+  justify-content: center;
+  color: var(--renk-soluk);
 }
 
 h1 {

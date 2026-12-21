@@ -70,6 +70,11 @@
   --bilgi-yan-genislik: 220px;
   --bilgi-icerik-genislik: 800px;
 
+  /* Yükleme göstergesi */
+  --spinner-boyut: 24px;
+  --spinner-kalinlik: 2px;
+  --sure-spinner: 0.8s;
+
   /* Hareket */
   --sure-gecis: 0.2s;
 

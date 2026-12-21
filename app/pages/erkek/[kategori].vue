@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
-const { data: urunler } = await useUrunler()
+const { data: urunler, pending, error, refresh } = await useUrunler()
 
 useSayfaSeo({
   baslik: () => menuBaslikBul('erkek', route.params.kategori as string),
@@ -9,5 +9,12 @@ useSayfaSeo({
 </script>
 
 <template>
-  <KategoriSayfasi cinsiyet="erkek" :slug="route.params.kategori as string" :urunler="urunler ?? []" />
+  <KategoriSayfasi
+    cinsiyet="erkek"
+    :slug="route.params.kategori as string"
+    :urunler="urunler ?? []"
+    :yukleniyor="pending"
+    :hata="!!error"
+    @tekrar="refresh()"
+  />
 </template>

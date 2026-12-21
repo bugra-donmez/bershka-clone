@@ -4,7 +4,12 @@ import type { Filtre } from '~/types/filtre'
 import { ALT_SEKMELER, sekmeUyar } from '~/utils/alt-sekmeler'
 import { cinsiyeteUygun, menuBaslikBul } from '~/utils/menu'
 
-const props = defineProps<{ cinsiyet: 'kadin' | 'erkek'; slug: string; urunler: Urun[] }>()
+const props = withDefaults(
+  defineProps<{ cinsiyet: 'kadin' | 'erkek'; slug: string; urunler: Urun[]; yukleniyor?: boolean; hata?: boolean }>(),
+  { yukleniyor: false, hata: false }
+)
+
+const emit = defineEmits<{ tekrar: [] }>()
 
 const panelAcik = ref(false)
 const kolon = ref(4)
@@ -220,7 +225,20 @@ onUnmounted(() => window.removeEventListener('resize', seritGuncelle))
       />
 
       <div class="icerik">
-        <p v-if="liste.length === 0" class="bos">
+        <div v-if="yukleniyor" class="yukleniyor">
+          <BaseSpinner />
+        </div>
+
+        <DurumKutusu
+          v-else-if="hata"
+          hata
+          baslik="ÜRÜNLER YÜKLENEMEDİ"
+          aciklama="Bir sorun oluştu. Lütfen tekrar dene."
+          dugme="TEKRAR DENE"
+          @eylem="emit('tekrar')"
+        />
+
+        <p v-else-if="liste.length === 0" class="bos">
           {{
             kategoriUrunleri.length === 0
               ? 'Bu kategoride henüz ürün yok.'
@@ -386,6 +404,12 @@ h1 {
   padding: 64px 32px;
   text-align: center;
   color: var(--renk-yazi-soluk);
+}
+
+.yukleniyor {
+  display: flex;
+  justify-content: center;
+  padding: 64px 32px;
 }
 
 .sentinel {
