@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { Siparis } from '~/types/siparis'
 
-definePageMeta({ layout: 'odeme' })
+definePageMeta({ layout: 'odeme', middleware: 'giris-gerekli' })
 
-const kullaniciStore = useGirisGerekli()
+const kullaniciStore = useKullaniciStore()
 const siparisStore = useSiparisStore()
 const route = useRoute()
 

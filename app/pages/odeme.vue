@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { Adim } from '~/types/odeme'
 
-definePageMeta({ layout: 'odeme' })
+definePageMeta({ layout: 'odeme', middleware: ['giris-gerekli', 'sepet-dolu'] })
 
-const kullaniciStore = useGirisGerekli()
+const kullaniciStore = useKullaniciStore()
 const sepet = useSepetStore()
 const odeme = useOdemeStore()
 const adresStore = useAdresStore()

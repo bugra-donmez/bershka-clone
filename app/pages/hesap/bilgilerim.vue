@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'account' })
+definePageMeta({ layout: 'account', middleware: 'giris-gerekli' })
 
 import { rakamlar } from '~/utils/kart'
 import { SEHIRLER } from '~/utils/sehirler'

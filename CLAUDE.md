@@ -30,8 +30,9 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası
 - `app/error.vue`: 404 ve genel hata sayfası (default layout içinde, "Ana sayfaya dön" ile `clearError`).
 - `app/layouts` (şablonlar): `default.vue`, `odeme.vue`, `auth.vue`, `account.vue`. `default`, `auth` ve `account` `AppShell` organizmasını kullanır; `odeme` sade kendi çerçevesidir. Layout'ta store, script ve veri yoktur.
 - `app/components/atoms`, `molecules`, `organisms`: katman klasörleri (`Base` önekli atomlar; bkz. Atomic Design).
+- `app/middleware`: `giris-gerekli` (hesap/*, odeme, siparis-alindi/[id]; girişsizi /giris'e yollar), `misafir` (giris, kayit; girişliyi /hesap'a yollar), `sepet-dolu` (odeme; boş sepetle /sepet'e yollar). Yalnızca tarayıcıda çalışır, store'dan yalnızca okur, oturum/sepet hazır olana kadar en çok 5 sn bekler.
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
-- `app/composables`: `giris-gerekli`, `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo` (başlık, açıklama, Open Graph; sayfalarda `useSeoMeta` doğrudan kullanılmaz), `useIstemciHazir` (hidrasyon), `useEscKapat`, `useSonsuzKaydirma`.
+- `app/composables`: `giris-gerekli` (artık kullanılmıyor, yerini middleware aldı), `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo` (başlık, açıklama, Open Graph; sayfalarda `useSeoMeta` doğrudan kullanılmaz), `useIstemciHazir` (hidrasyon), `useEscKapat`, `useSonsuzKaydirma`.
 - `app/types`: merkezi tipler (`atoms`, `filtre`, `urun`).
 - `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`, `stok`, `tohum-veri`).
 - `app/assets/css/main.css`: global tasarım değişkenleri.

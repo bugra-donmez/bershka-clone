@@ -141,3 +141,9 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: 4 yeni composable (`useSayfaSeo`, `useIstemciHazir`, `useEscKapat`, `useSonsuzKaydirma`; toplam 8) ve `types/seo.ts`. 26 dosyadaki `useSeoMeta` çağrısı Edit ile tek tek `useSayfaSeo`'ya çevrildi (metinler aynı, `ogImage` yok). 7 organizmadaki Esc dinleyicisi `useEscKapat`'a, `KategoriSayfasi`ndeki sonsuz kaydırma `useSonsuzKaydirma`'ya taşındı. Hidrasyon: `AppHeader` (giriş durumu, sepet adedi), `ProductCard` (favori), `CartTabs` (sepet ve favori adedi), `urun/[id]` (favori düğmesi) mount olana kadar varsayılan değeri çizer.
 - Doğrulama: typecheck temiz, `any` 0, `useSeoMeta` yalnızca composable içinde, `nuxi build` başarılı, 4 sayfa prerender edildi, prerender çıktısında og:title, og:description, og:type, og:site_name görüldü. Tarayıcı konsolu (hidrasyon uyarısı) dev sunucusu açılmadığı için denenmedi.
 - Elle düzeltme: 
+
+## Giriş 19: Faz N2c, route middleware (GEREKSINIMLER.md S8)
+- İstek: en az 3 route middleware; sayfa korumasının `useGirisGerekli()` içinden middleware'e taşınması.
+- Yapılan: `app/middleware/` altında `giris-gerekli`, `misafir`, `sepet-dolu` (tipli, `any`siz, sunucuda atlanır, store'dan yalnızca okur, `kullanici.hazir` / `sepet.hazir` için 5 sn zaman aşımlı bekleme). `definePageMeta` ile 5 hesap sayfası, `odeme` ve `siparis-alindi/[id]` korumaya, `giris` ve `kayit` misafire, `odeme` ayrıca `sepet-dolu`ya bağlandı. `AccountShell`, `odeme` ve `siparis-alindi/[id]` içindeki `useGirisGerekli()` çağrısı `useKullaniciStore()` ile değişti (yönlendirme kalktı, "Yükleniyor..." ekranı ve profil izleyicisi korundu). `giris-gerekli.ts` composable'ı dosya olarak duruyor, kullanılmıyor. CLAUDE.md ve README güncellendi.
+- Doğrulama: typecheck temiz, `any` 0, `nuxi build` başarılı, 4 sayfa prerender edildi. Tarayıcıda denenmedi (dev sunucusu açılmadı).
+- Elle düzeltme: 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const kullanici = useGirisGerekli()
+const kullanici = useKullaniciStore()
 const profil = useProfilStore()
 
 watch(
