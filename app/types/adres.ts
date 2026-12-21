@@ -12,6 +12,9 @@ export interface KayitliAdres {
   mahalle: string
 }
 
+// Adres formundaki alan adı → hata mesajı
+export type AdresHatalari = Partial<Record<keyof KayitliAdres, string>>
+
 // Siparişe yazılan teslimat adresi
 export interface Adres {
   adSoyad: string

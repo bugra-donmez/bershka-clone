@@ -59,8 +59,8 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 | Katman | Bileşenler |
 |---|---|
 | Atom (17) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseRating, BaseSelect, BaseSpinner, BaseTextarea |
-| Molekül (23) | AccountLink, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
-| Organizma (35) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
+| Molekül (24) | AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
+| Organizma (38) | AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
 ### Bağımlılık kuralları
@@ -86,7 +86,7 @@ Strateji `nuxt.config.ts` içindeki `routeRules` ile tanımlıdır. Kuralı olma
 | `/markalar`, `/marka/[slug]` | SSR (varsayılan) | Marka sayfası markaya özgü başlık ve ürün listesiyle indekslenebilir olmalı; `?sayfa=` ve `?siralama=` URL'de durur. |
 | `/kampanyalar` | SSR (varsayılan) | Herkese açık vitrin içeriği, sunucuda çizilir. Kampanya verisi ürün listesi içermediği için `/kampanya/[slug]` yoktur. |
 | `/sepet` | CSR (`ssr: false`) | İçerik kullanıcıya özel ve tarayıcıdaki oturuma bağlı; sunucuda çizmenin faydası yok. |
-| `/hesap/**` | CSR (`ssr: false`) | Giriş gerektiren, kullanıcıya özel sayfalar (`/hesap/yorumlarim` dahil). |
+| `/hesap/**` | CSR (`ssr: false`) | Giriş gerektiren, kullanıcıya özel sayfalar (`/hesap/yorumlarim` ve `/hesap/adreslerim` dahil). |
 
 Her sayfa `useSayfaSeo` composable'ı ile başlık, açıklama ve Open Graph etiketlerini (`og:title`, `og:description`, `og:type`, `og:site_name`) ayarlar; başlık şablonu `%s | Bershka Klonu`. Giriş, kayıt, hesap, ödeme, sipariş alındı ve admin sayfaları `noindex` işaretlidir.
 
