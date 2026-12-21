@@ -13,7 +13,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 - Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı), Vue 3 (`<script setup>`), TypeScript
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
-- Sunucu tarafı: ürünler Express API'den (`server-api`) okunur; eski Nuxt `server/api` (Nitro) ürün uçları kullanılmıyor, silinecek
+- Sunucu tarafı: ürünler Express API'den (`server-api`) okunur
 - Stil: düz CSS, bileşen başına `<style scoped>` (UI kütüphanesi yok)
 - Font: Inter, görseller: placehold.co
 
@@ -59,8 +59,8 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 | Katman | Bileşenler |
 |---|---|
 | Atom (16) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseSelect, BaseSpinner, BaseTextarea |
-| Molekül (18) | AccountLink, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, OrderCard, OrderLineItem, ProductPrice, SearchTrigger, SizeSelector, StockBalloon, SummaryRow |
-| Organizma (32) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder |
+| Molekül (21) | AccountLink, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow |
+| Organizma (33) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
 ### Bağımlılık kuralları
@@ -82,6 +82,9 @@ Strateji `nuxt.config.ts` içindeki `routeRules` ile tanımlıdır. Kuralı olma
 | `/kadin`, `/erkek` | SSR | Vitrin içeriği, ilk yüklemede hızlı çizilmeli ve indekslenmeli. |
 | `/kadin/**`, `/erkek/**` | SSR | Kategori listeleri güncel stokla ve indekslenebilir olmalı. |
 | `/urun/**` | SSR | Ürüne özgü başlık ve açıklama paylaşım ile arama için sunucuda yazılır. |
+| `/arama` | SSR (varsayılan) | Sonuçlar `?q=` ve `?sayfa=` ile sunucuda çekilir; sayfa `noindex` işaretlidir. |
+| `/markalar`, `/marka/[slug]` | SSR (varsayılan) | Marka sayfası markaya özgü başlık ve ürün listesiyle indekslenebilir olmalı; `?sayfa=` ve `?siralama=` URL'de durur. |
+| `/kampanyalar` | SSR (varsayılan) | Herkese açık vitrin içeriği, sunucuda çizilir. Kampanya verisi ürün listesi içermediği için `/kampanya/[slug]` yoktur. |
 | `/sepet` | CSR (`ssr: false`) | İçerik kullanıcıya özel ve tarayıcıdaki oturuma bağlı; sunucuda çizmenin faydası yok. |
 | `/hesap/**` | CSR (`ssr: false`) | Giriş gerektiren, kullanıcıya özel sayfalar. |
 
@@ -131,7 +134,7 @@ npx nuxi typecheck
 
 ## API
 
-`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site ürünleri artık bu API'den `katalog` Pinia store'u ile okur. Güncel stok (sipariş ve iade) Firestore `stoklar` koleksiyonunda tutulur (eski Nitro `server/api/urunler` uçları kullanılmıyor, silinecek). API ürün yanıtlarındaki `stok` alanı başlangıç stoğudur.
+`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site ürünleri artık bu API'den `katalog` Pinia store'u ile okur. Güncel stok (sipariş ve iade) Firestore `stoklar` koleksiyonunda tutulur. API ürün yanıtlarındaki `stok` alanı başlangıç stoğudur.
 
 ```bash
 npm run api        # API: http://localhost:3001/api

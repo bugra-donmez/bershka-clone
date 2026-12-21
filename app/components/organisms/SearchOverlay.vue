@@ -46,7 +46,7 @@ watch(() => route.fullPath, () => arayuz.aramaKapat())
 async function git(q: string) {
   const t = q.trim()
   arayuz.aramaKapat()
-  await navigateTo(t ? { path: '/urunler', query: { ara: t } } : '/urunler')
+  await navigateTo(t ? { path: '/arama', query: { q: t } } : '/arama')
 }
 
 function temizle() {

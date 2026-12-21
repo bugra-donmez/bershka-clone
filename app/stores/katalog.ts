@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { collection, getDocs } from 'firebase/firestore'
 import type { ApiHata, SayfaliYanit } from '~/types/api'
-import type { ApiUrun, StokHaritasi, StokKaydi } from '~/types/katalog'
+import type { ApiUrun, Kampanya, Marka, StokHaritasi, StokKaydi, UrunSiralama } from '~/types/katalog'
 
 // API hata gövdesini ({ hata: { kod, mesaj } }) anlamlı Türkçe mesaja çevirir.
 function apiHatasiMesaji(e: unknown, varsayilan: string): string {
@@ -15,6 +15,18 @@ function apiHatasiMesaji(e: unknown, varsayilan: string): string {
     if (durum >= 500) return 'Katalog sunucusunda bir hata oluştu, tekrar dene.'
   }
   return varsayilan
+}
+
+// Tipli GET isteği. Hata olursa API'nin Türkçe mesajıyla (yoksa varsayılanla) `statusCode` taşıyan hata fırlatır.
+async function apiGet<T>(yol: string, query: Record<string, string | number> | undefined, varsayilan: string): Promise<T> {
+  try {
+    return await $fetch<T>(yol, { baseURL: useRuntimeConfig().public.apiBase, query })
+  } catch (e: unknown) {
+    const durum = typeof e === 'object' && e !== null && 'statusCode' in e && typeof e.statusCode === 'number'
+      ? e.statusCode
+      : undefined
+    throw createError({ statusCode: durum ?? 503, statusMessage: apiHatasiMesaji(e, varsayilan) })
+  }
 }
 
 // Express katalog API'sinden gelen ürünler. Kalıcı değildir; SSR yükü ile istemciye taşınır.
@@ -114,6 +126,29 @@ export const useKatalogStore = defineStore('katalog', {
     // Sipariş ya da iade sonrası bir ürünün stoğunu yerelde günceller
     stokGuncelle(urunId: number, stok: StokHaritasi) {
       this.stoklar = { ...this.stoklar, [urunId]: stok }
+    },
+
+    // Arama sonuçları (`/api/arama?q=&sayfa=`). Durum tutmaz, yanıtı döner.
+    aramaYap(q: string, sayfa = 1, sayfaBoyutu = 20): Promise<SayfaliYanit<ApiUrun>> {
+      return apiGet('/api/arama', { q, sayfa, sayfaBoyutu }, 'Arama yapılamadı.')
+    },
+
+    markalariGetir(): Promise<Marka[]> {
+      return apiGet('/api/markalar', undefined, 'Markalar yüklenemedi.')
+    },
+
+    // Bulunamazsa `statusCode: 404` taşıyan hata fırlatır
+    markaGetir(slug: string): Promise<Marka> {
+      return apiGet(`/api/markalar/${encodeURIComponent(slug)}`, undefined, 'Marka yüklenemedi.')
+    },
+
+    // Markanın ürünleri (`/api/urunler?marka=&siralama=&sayfa=`)
+    markaUrunleri(slug: string, sayfa = 1, siralama: UrunSiralama = 'yeni', sayfaBoyutu = 12): Promise<SayfaliYanit<ApiUrun>> {
+      return apiGet('/api/urunler', { marka: slug, siralama, sayfa, sayfaBoyutu }, 'Ürünler yüklenemedi.')
+    },
+
+    kampanyalariGetir(): Promise<Kampanya[]> {
+      return apiGet('/api/kampanyalar', undefined, 'Kampanyalar yüklenemedi.')
     },
 
     // Bir sonraki `tumunuGetir()` çağrısının API'ye gitmesi için önbelleği düşürür

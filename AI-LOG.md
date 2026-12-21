@@ -177,3 +177,9 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: `tohumla.vue`'dan eski `urunler` tohumlama düğmesi, `tohumla()` işlevi, ürün listesi ve `setDoc` içe aktarması kaldırıldı ("stoğu başa al" ve yönetici kontrolü aynı). `firestore.rules`'dan `urunler` bloğu kaldırıldı. CLAUDE.md ve README güncellendi. Silinecekler (kullanıcı siler): `server/api/urunler.get.ts`, `server/api/urunler/[id].get.ts`, `server/utils/firestore.ts` ve boşalan `server/` klasörü. `app/utils/tohum-veri.ts` `server-api/scripts/veri-uret.ts` tarafından kullanıldığı için silinmez.
 - Doğrulama: `nuxi typecheck`, `any` araması ve `nuxi build` sonuçları faz raporunda. Dev sunucusu açılmadı, kurallar yayınlanmadı.
 - Elle düzeltme: 
+
+## Giriş 25: Faz S2, arama sonuçları, marka ve kampanya sayfaları (GEREKSINIMLER.md P3, P5, P6, S1, S9, S10, T7, R2, R3, R5, AD1-AD6)
+- İstek: `/arama?q=`, `/markalar`, `/marka/[slug]`, `/kampanyalar` sayfaları; `katalog` store'una durumsuz çağrı eylemleri; sayfalı ürün ızgarası ve sayfalama; kampanya detayı yalnızca veri elveriyorsa; `server/` temizliği sonrası belge sadeleştirme.
+- Yapılan: Store'a `aramaYap`, `markalariGetir`, `markaGetir`, `markaUrunleri`, `kampanyalariGetir` eklendi (ortak `apiGet`, hata API'nin Türkçe mesajıyla `statusCode` taşıyan hata olarak döner). Yeni bileşenler: `SayfalamaKontrol`, `MarkaKarti`, `KampanyaKarti` (molekül), `UrunIzgarasi` (organizma). Sayfalar `useAsyncData` ile SSR'de çeker; `?q=`, `?sayfa=`, `?siralama=` URL'de durur; yükleme, hata (TEKRAR DENE) ve boş durum var; bulunamayan marka `showError` 404. `SearchOverlay` formu `/arama?q=` adresine gider. `/kampanya/[slug]` yapılmadı: kampanya kaydında ürün bağı yok, API'de detay ucu yok. CLAUDE.md ve README güncellendi (21 molekül, 33 organizma).
+- Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı (4 rota prerender). Dev sunucusu ve API açılmadı, sayfalar tarayıcıda denenmedi.
+- Elle düzeltme: 

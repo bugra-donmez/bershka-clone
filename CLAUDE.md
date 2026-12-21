@@ -9,7 +9,7 @@ Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akış
 - Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı; `package.json`: `nuxt ^3.21.11`), TypeScript, Vue 3 (`<script setup>`). Hocanın belgesi Nuxt 3 ister; kaynak dosyalar `app/` altındadır. Kök `tsconfig.json` Nuxt 3 biçimindedir (`extends ./.nuxt/tsconfig.json`).
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
-- Sunucu tarafı: site ürün verisini `server-api/` altındaki Express 5 + TypeScript API'den okur (yerel JSON, `npm run api`, port `API_PORT`, varsayılan 3001; adres `runtimeConfig.public.apiBase` / `NUXT_PUBLIC_API_BASE`). Nuxt `server/api` (Nitro) ürün uçları site tarafından kullanılmaz ve kaldırılmaya hazırdır (Faz E3; dosyaları kullanıcı siler). Güncel stok (sipariş/iade) Firestore `stoklar` koleksiyonunda.
+- Sunucu tarafı: site ürün verisini `server-api/` altındaki Express 5 + TypeScript API'den okur (yerel JSON, `npm run api`, port `API_PORT`, varsayılan 3001; adres `runtimeConfig.public.apiBase` / `NUXT_PUBLIC_API_BASE`). Nuxt `server/` (Nitro) klasörü yoktur, silindi (Faz E3). Güncel stok (sipariş/iade) Firestore `stoklar` koleksiyonunda.
 - Stil: düz CSS, bileşen başına `<style scoped>`. UI kütüphanesi kullanılmaz.
 - Font: Inter (Bershka'nın Whyte fontu lisanslıdır)
 - Görseller: placehold.co yer tutucuları ya da telifsiz görseller. Telifli görsel (Bershka'nınkiler dahil) kullanılmaz.
@@ -27,18 +27,17 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası
 
 ## Klasör yapısı
 
-- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`, `admin/tohumla`, bilgilendirme sayfaları (`hakkimizda`, `sss`, `iletisim`, `gizlilik`, `iade-kosullari`, `kullanim-kosullari`).
+- `app/pages`: sayfalar. `kadin/` ve `erkek/` (ana sayfa + `[kategori]`), `urun/[id]`, `hesap/` (index, siparislerim, iadeler, bakiye, bilgilerim), `odeme`, `siparis-alindi/[id]`, `sepet`, `favoriler`, `giris`, `kayit`, `urunler`, `arama` (`?q=`, `?sayfa=`), `markalar`, `marka/[slug]` (`?sayfa=`, `?siralama=`), `kampanyalar`, `admin/tohumla`, bilgilendirme sayfaları (`hakkimizda`, `sss`, `iletisim`, `gizlilik`, `iade-kosullari`, `kullanim-kosullari`).
 - `app/error.vue`: 404 ve genel hata sayfası (default layout içinde, "Ana sayfaya dön" ile `clearError`).
 - `app/layouts` (şablonlar): `default.vue`, `odeme.vue`, `auth.vue`, `account.vue`. `default`, `auth` ve `account` `AppShell` organizmasını kullanır; `odeme` sade kendi çerçevesidir. Layout'ta store, script ve veri yoktur.
 - `app/components/atoms`, `molecules`, `organisms`: katman klasörleri (`Base` önekli atomlar; bkz. Atomic Design).
 - `app/middleware`: `giris-gerekli` (hesap/*, odeme, siparis-alindi/[id]; girişsizi /giris'e yollar), `misafir` (giris, kayit; girişliyi /hesap'a yollar), `sepet-dolu` (odeme; boş sepetle /sepet'e yollar). Yalnızca tarayıcıda çalışır, store'dan yalnızca okur, oturum/sepet hazır olana kadar en çok 5 sn bekler.
-- `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`, `katalog` (kalıcı değil; Express API'den ürünler: `tumunuGetir`, `birGetir`, `idyeGoreBul`).
+- `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`, `katalog` (kalıcı değil; Express API'den ürünler: `tumunuGetir`, `birGetir`, `idyeGoreBul`; sayfalar için durumsuz `aramaYap`, `markalariGetir`, `markaGetir`, `markaUrunleri`, `kampanyalariGetir`).
 - `app/composables`: `sepete-ekle`, `odeme-toplam`, `useUrunler` (`await useUrunler()`; `katalog` store'u üzerinden `data`, `pending`, `error`, `refresh` döner), `useSayfaSeo` (başlık, açıklama, Open Graph; sayfalarda `useSeoMeta` doğrudan kullanılmaz), `useIstemciHazir` (hidrasyon), `useEscKapat`, `useSonsuzKaydirma`.
 - `app/types`: merkezi tipler (`atoms`, `filtre`, `urun`, `katalog`, `api`).
 - `server-api`: Express API. `src/` (`app.ts` içinde `createApp()`, `index.ts` yalnızca dinler, `veri.ts`, `sorgu.ts`, `hata.ts`), `data/*.json` (üretilmiş veri, commit edilir), `scripts/veri-uret.ts` (deterministik üretim), `scripts/kontrol.ts` (kendi başlatıp kapanan uç nokta denetimi), ayrı `tsconfig.json`.
 - `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`, `stok`, `tohum-veri`, `hazir-bekle`: middleware'lerin ortak bekleme yardımcısı).
 - `app/assets/css/main.css`: global tasarım değişkenleri.
-- `server/api/urunler`, `server/utils`: eski Nitro ürün uçları ve sunucuda Firestore okuması; kullanılmıyor, E3'te kullanıcı tarafından silinecek.
 
 ## Atomic Design
 
@@ -81,7 +80,7 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 
 ### Geçiş durumu
 
-Atomic Design geçişi tamamlandı: 16 atom, 18 molekül, 32 organizma, 4 layout. Veri çeken sayfalarda yükleme (`BaseSpinner`), hata ve boş durum (`DurumKutusu`) vardır. Ayrıntılı bileşen listesi README.md içindedir.
+Atomic Design geçişi tamamlandı: 16 atom, 21 molekül, 33 organizma, 4 layout. Veri çeken sayfalarda yükleme (`BaseSpinner`), hata ve boş durum (`DurumKutusu`) vardır. Ayrıntılı bileşen listesi README.md içindedir.
 
 ## Veri modeli
 
@@ -160,11 +159,11 @@ Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tama
 Sırayla:
 
 0. [x] **Nuxt 4 → Nuxt 3 geçişi (Faz N1):** `nuxt ^3.21.11`, `future.compatibilityVersion: 4`.
-1. [x] **Atomic Design:** tamamlandı (şu an 16 atom, 18 molekül, 32 organizma, 4 layout). Faz S1'de `BaseTextarea` 15., Faz N2d'de `BaseSpinner` 16. atom oldu.
+1. [x] **Atomic Design:** tamamlandı (şu an 16 atom, 21 molekül, 33 organizma, 4 layout). Faz S1'de `BaseTextarea` 15., Faz N2d'de `BaseSpinner` 16. atom oldu.
 2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
 3. **Nuxt gereksinimleri:** [x] `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, `error.vue`, sayfa geçişi (Faz N2a tamam), 7 composable, Open Graph, hidrasyon düzeltmesi (Faz N2b tamam), 3 route middleware (Faz N2c tamam), yükleme/hata/boş durum ve `BaseSpinner` (Faz N2d tamam).
-4. **Veri katmanı:** [x] Faz E1: Express API ve yerel JSON hazır (12 GET uç noktası, 100 ürün/10 kategori/8 marka). [x] Faz E2a: site ürün okumasını Express API'ye ve `katalog` store'una bağladı. [x] Faz E2b: stok Firestore `stoklar` koleksiyonunda (100 ürüne yayıldı). [x] Faz E3: eski `urunler` kuralı ve tohumlama kodu kaldırıldı; Nitro uç dosyalarını (`server/`) kullanıcı siler.
-5. **Eksik sayfalar:** arama sonuçları, marka, kampanya, yorumlar, adreslerim, hızlı önizleme, adres penceresi.
+4. **Veri katmanı:** [x] Faz E1: Express API ve yerel JSON hazır (12 GET uç noktası, 100 ürün/10 kategori/8 marka). [x] Faz E2a: site ürün okumasını Express API'ye ve `katalog` store'una bağladı. [x] Faz E2b: stok Firestore `stoklar` koleksiyonunda (100 ürüne yayıldı). [x] Faz E3: eski `urunler` kuralı ve tohumlama kodu kaldırıldı; eski Nitro `server/` klasörü silindi.
+5. **Eksik sayfalar:** [x] Faz S2: arama sonuçları (`/arama`), `/markalar`, `/marka/[slug]`, `/kampanyalar` (kampanya verisi ürün listesi içermediği için `/kampanya/[slug]` yok). Kalan: yorumlar, adreslerim, hızlı önizleme, adres penceresi.
 6. **Responsive:** mobil, tablet, masaüstü.
 7. **Bershka'ya görsel yaklaştırma:** font, yazı boyutları, boşluklar ve renkler (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Görseller yer tutucu ya da telifsizdir; telifli görsel kullanılmaz.
 8. **Teslim:** README, AI-LOG, en az 50 commit, temiz `npm install` denemesi, demo videosu, kısa rapor, depo erişimi.

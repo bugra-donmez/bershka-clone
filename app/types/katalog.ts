@@ -16,6 +16,9 @@ export interface StokKaydi {
 // kardesler kayda yazılmaz, okuma sırasında stoktan ve model alanından türetilir.
 export type ApiUrunKaydi = Omit<ApiUrun, 'tukenBedenler' | 'renkSayisi' | 'kardesler'>
 
+// `/api/urunler?siralama=` değerleri
+export type UrunSiralama = 'yeni' | 'fiyat-artan' | 'fiyat-azalan' | 'ad'
+
 export interface Kategori {
   slug: string
   ad: string
