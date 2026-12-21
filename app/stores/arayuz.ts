@@ -20,7 +20,10 @@ export const useArayuzStore = defineStore('arayuz', {
     menuPaneli: null as MenuAnahtari | null,
     sepetPaneli: false,
     eklenen: null as { urun: Urun; beden: string } | null,
-    silindi: null as SilinenOge | null
+    silindi: null as SilinenOge | null,
+    // Hızlı önizlemede açık ürünün id'si (kapalıysa null) ve mini sepetin durumu
+    onizlemeUrunId: null as number | null,
+    miniSepet: false
   }),
 
   actions: {
@@ -55,6 +58,18 @@ export const useArayuzStore = defineStore('arayuz', {
     },
     silindiKapat() {
       this.silindi = null
+    },
+    onizlemeAc(urunId: number) {
+      this.onizlemeUrunId = urunId
+    },
+    onizlemeKapat() {
+      this.onizlemeUrunId = null
+    },
+    miniSepetAc() {
+      this.miniSepet = true
+    },
+    miniSepetKapat() {
+      this.miniSepet = false
     }
   }
 })

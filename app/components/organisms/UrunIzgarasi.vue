@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import type { Urun } from '~/types/urun'
 
-// Sayfalı ürün ızgarası: ProductCard'lar ve altında sayfa numaraları. Veri çekmez, yalnızca props ve emit.
+// Sayfalı ürün ızgarası: ProductCard'lar ve altında sayfa numaraları. Veri çekmez; kartın
+// hızlı önizleme olayını arayüz store'una bağlar.
 defineProps<{ urunler: Urun[]; sayfa: number; toplamSayfa: number }>()
+
+const arayuz = useArayuzStore()
 
 const emit = defineEmits<{ sayfaDegisti: [sayfa: number] }>()
 </script>
@@ -10,7 +13,7 @@ const emit = defineEmits<{ sayfaDegisti: [sayfa: number] }>()
 <template>
   <section class="izgara-alan">
     <div class="izgara">
-      <ProductCard v-for="u in urunler" :key="u.id" :urun="u" />
+      <ProductCard v-for="u in urunler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
     </div>
     <SayfalamaKontrol :sayfa="sayfa" :toplam-sayfa="toplamSayfa" class="sayfalama" @degistir="emit('sayfaDegisti', $event)" />
   </section>

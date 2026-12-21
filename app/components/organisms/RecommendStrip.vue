@@ -2,6 +2,8 @@
 import type { Urun } from '~/types/urun'
 
 defineProps<{ baslik: string; urunler: Urun[] }>()
+
+const arayuz = useArayuzStore()
 </script>
 
 <template>
@@ -9,7 +11,7 @@ defineProps<{ baslik: string; urunler: Urun[] }>()
     <h2>{{ baslik }}</h2>
 
     <div class="grid">
-      <ProductCard v-for="u in urunler" :key="u.id" :urun="u" />
+      <ProductCard v-for="u in urunler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
     </div>
   </section>
 </template>

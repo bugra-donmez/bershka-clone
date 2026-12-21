@@ -62,7 +62,7 @@ const gorunenAd = computed(() => {
     <div class="sag">
       <AccountLink class="oge" :girisli="girisli" :ad="gorunenAd" @giris="arayuz.hesapAc()" />
 
-      <CartLink class="oge" :adet="sepetAdedi" />
+      <CartLink class="oge" :adet="sepetAdedi" :acik="arayuz.miniSepet" @ac="arayuz.miniSepetAc()" />
     </div>
   </header>
 </template>

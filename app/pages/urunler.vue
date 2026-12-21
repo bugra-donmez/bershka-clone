@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { data: urunler, pending, error, refresh } = await useUrunler()
 
+const arayuz = useArayuzStore()
 const route = useRoute()
 const secilenKategori = ref((route.query.kategori as string) || 'hepsi')
 
@@ -94,7 +95,7 @@ useSayfaSeo({
     <p v-else-if="gorunenUrunler.length === 0" class="bos">Aradığın ürün bulunamadı.</p>
 
     <div v-else class="grid">
-      <ProductCard v-for="urun in gorunenUrunler" :key="urun.id" :urun="urun" />
+      <ProductCard v-for="urun in gorunenUrunler" :key="urun.id" :urun="urun" @onizle="arayuz.onizlemeAc" />
     </div>
   </div>
 </template>

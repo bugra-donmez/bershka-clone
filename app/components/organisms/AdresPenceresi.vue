@@ -16,64 +16,16 @@ const emit = defineEmits<{ kapat: []; kaydet: [KayitliAdres] }>()
 
 const kutu = ref<HTMLElement | null>(null)
 const baslikId = useId()
-let tetikleyici: HTMLElement | null = null
-let oncekiKaydirma = ''
-
-const ODAKLANABILIR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 function kapat() {
   // Kayıt sürerken pencere kapanmaz
   if (!props.kaydediliyor) emit('kapat')
 }
 
-function kaydirmayiKilitle(kilit: boolean) {
-  if (kilit) {
-    oncekiKaydirma = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-  } else {
-    document.body.style.overflow = oncekiKaydirma
-  }
-}
-
-watch(
-  () => props.acik,
-  async (a) => {
-    if (a) {
-      tetikleyici = document.activeElement instanceof HTMLElement ? document.activeElement : null
-      kaydirmayiKilitle(true)
-      await nextTick()
-      kutu.value?.querySelector<HTMLElement>('input, select')?.focus()
-    } else {
-      kaydirmayiKilitle(false)
-      tetikleyici?.focus()
-      tetikleyici = null
-    }
-  }
-)
-
-// Tab odağı pencerenin dışına kaçırmaz
-function tusBasildi(e: KeyboardEvent) {
-  if (e.key !== 'Tab' || !kutu.value) return
-  const ogeler = Array.from(kutu.value.querySelectorAll<HTMLElement>(ODAKLANABILIR))
-  const ilk = ogeler[0]
-  const son = ogeler[ogeler.length - 1]
-  if (!ilk || !son) return
-
-  const aktif = document.activeElement
-  if (e.shiftKey && (aktif === ilk || !kutu.value.contains(aktif))) {
-    e.preventDefault()
-    son.focus()
-  } else if (!e.shiftKey && (aktif === son || !kutu.value.contains(aktif))) {
-    e.preventDefault()
-    ilk.focus()
-  }
-}
+// Odak tuzağı, kaydırma kilidi ve odağı geri verme ortak composable'da; ilk odak ilk alan
+const { tusBasildi } = useDialogOdak(kutu, () => props.acik, 'input, select')
 
 useEscKapat(kapat, () => props.acik)
-
-onUnmounted(() => {
-  if (props.acik) kaydirmayiKilitle(false)
-})
 </script>
 
 <template>

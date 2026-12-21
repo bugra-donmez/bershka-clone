@@ -3,6 +3,7 @@ import type { ApiUrun } from '~/types/katalog'
 import { olcuYaz } from '~/utils/olcu'
 
 const route = useRoute()
+const arayuz = useArayuzStore()
 
 const katalog = useKatalogStore()
 const { data: apiUrun, pending, error, refresh } = await useAsyncData<ApiUrun>(
@@ -403,7 +404,7 @@ useSayfaSeo({
       <h2>BEĞENEBİLECEĞİN DİĞER ÜRÜNLER</h2>
 
       <div class="grid">
-        <ProductCard v-for="u in oneriler" :key="u.id" :urun="u" />
+        <ProductCard v-for="u in oneriler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
       </div>
     </section>
 

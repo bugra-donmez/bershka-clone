@@ -3,6 +3,8 @@ import type { Urun } from '~/types/urun'
 
 defineProps<{ baslik: string; urunler: Urun[] }>()
 
+const arayuz = useArayuzStore()
+
 const serit = ref<HTMLElement | null>(null)
 
 function kaydir(yon: number) {
@@ -26,7 +28,7 @@ function kaydir(yon: number) {
 
     <div ref="serit" class="serit">
       <div v-for="urun in urunler" :key="urun.id" class="slide">
-        <ProductCard :urun="urun" />
+        <ProductCard :urun="urun" @onizle="arayuz.onizlemeAc" />
       </div>
     </div>
   </section>

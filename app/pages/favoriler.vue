@@ -59,7 +59,7 @@ useSayfaSeo({
 
     <template v-else>
       <section v-if="favoriUrunler.length" class="liste">
-        <ProductCard v-for="u in favoriUrunler" :key="u.id" :urun="u" />
+        <ProductCard v-for="u in favoriUrunler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
       </section>
 
       <section v-else class="bos">

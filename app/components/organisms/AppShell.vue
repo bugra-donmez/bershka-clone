@@ -5,6 +5,8 @@
     <SearchOverlay />
     <MenuPanel />
     <CartAddedPanel />
+    <UrunOnizlemePenceresi />
+    <MiniSepet />
     <DeletedToast />
     <FavoriteToast />
 

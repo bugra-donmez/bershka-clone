@@ -60,7 +60,7 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 |---|---|
 | Atom (17) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseRating, BaseSelect, BaseSpinner, BaseTextarea |
 | Molekül (24) | AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
-| Organizma (38) | AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
+| Organizma (40) | MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
 ### Bağımlılık kuralları
@@ -92,7 +92,7 @@ Her sayfa `useSayfaSeo` composable'ı ile başlık, açıklama ve Open Graph eti
 
 Route middleware'ler (`app/middleware`, 3 adet): `giris-gerekli` (hesap sayfaları, `/odeme`, `/siparis-alindi/[id]`; girişsiz kullanıcı `/giris`'e gider), `misafir` (`/giris`, `/kayit`; girişli kullanıcı `/hesap`'a gider), `sepet-dolu` (`/odeme`; sepet boşsa `/sepet`'e gider). Yalnızca tarayıcıda çalışırlar.
 
-Composable'lar (`app/composables`, 7 adet): `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo`, `useIstemciHazir` (kalıcı store değerlerini mount sonrası verip hidrasyon uyuşmazlığını önler), `useEscKapat` (Esc ile panel kapatma), `useSonsuzKaydirma` (kategori listesinde sonsuz kaydırma).
+Composable'lar (`app/composables`, 8 adet): `useDialogOdak` (pencere odak tuzağı, kaydırma kilidi, odağı geri verme; `AdresPenceresi`, `UrunOnizlemePenceresi`, `MiniSepet` kullanır), `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo`, `useIstemciHazir` (kalıcı store değerlerini mount sonrası verip hidrasyon uyuşmazlığını önler), `useEscKapat` (Esc ile panel kapatma), `useSonsuzKaydirma` (kategori listesinde sonsuz kaydırma).
 
 ## Kurulum
 

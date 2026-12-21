@@ -3,6 +3,9 @@ import type { Urun } from '~/types/urun'
 
 const props = defineProps<{ urun: Urun }>()
 
+// Hızlı önizleme isteği: kart yalnızca olayı yollar, pencereyi liste/şablon açar
+const emit = defineEmits<{ onizle: [urunId: number] }>()
+
 const favori = useFavoriStore()
 const panelliEkle = useSepeteEkle()
 
@@ -39,6 +42,19 @@ function bedenSec(beden: string) {
       </Transition>
 
       <div class="ikonlar">
+        <button
+          type="button"
+          class="ikon"
+          aria-label="Hızlı önizleme"
+          title="HIZLI ÖNİZLEME"
+          @click="emit('onizle', urun.id)"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+
         <button
           type="button"
           class="ikon"

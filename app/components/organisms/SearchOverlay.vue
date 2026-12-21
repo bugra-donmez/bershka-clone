@@ -60,6 +60,18 @@ function girisAc() {
 }
 
 useEscKapat(() => arayuz.aramaKapat())
+
+// Sepet düğmesi: arama katmanı kapanır, mini sepet açılır
+function sepetAc() {
+  arayuz.aramaKapat()
+  arayuz.miniSepetAc()
+}
+
+// Arama katmanı kapanır, önizleme açılır (üst üste iki katman olmasın)
+function onizle(urunId: number) {
+  arayuz.aramaKapat()
+  arayuz.onizlemeAc(urunId)
+}
 </script>
 
 <template>
@@ -76,7 +88,7 @@ useEscKapat(() => arayuz.aramaKapat())
 
           <AccountLink class="oge" :girisli="!!kullanici.kullanici" :ad="gorunenAd" @giris="girisAc" />
 
-          <CartLink class="oge" :adet="sepet.toplamAdet" />
+          <CartLink class="oge" :adet="sepet.toplamAdet" @ac="sepetAc" />
         </div>
       </div>
 
@@ -115,7 +127,7 @@ useEscKapat(() => arayuz.aramaKapat())
         <section v-else class="onerilen">
           <h2>İLGİNİ ÇEKEBİLİR</h2>
           <div class="grid">
-            <ProductCard v-for="u in onerilenUrunler" :key="u.id" :urun="u" />
+            <ProductCard v-for="u in onerilenUrunler" :key="u.id" :urun="u" @onizle="onizle" />
           </div>
         </section>
       </div>

@@ -10,6 +10,7 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{ tekrar: [] }>()
+const arayuz = useArayuzStore()
 
 const panelAcik = ref(false)
 const kolon = ref(4)
@@ -247,7 +248,7 @@ onUnmounted(() => window.removeEventListener('resize', seritGuncelle))
         </p>
 
         <div v-else class="grid" :style="{ '--kolon': kolon }">
-          <ProductCard v-for="u in gorunen" :key="u.id" :urun="u" />
+          <ProductCard v-for="u in gorunen" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
         </div>
 
         <div v-if="gorunenSayi < liste.length" ref="sentinel" class="sentinel" />
