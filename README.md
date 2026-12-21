@@ -31,7 +31,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 
 ## Ürün verisi
 
-Ürün kataloğu Express API'den gelir. Güncel stok Firestore'daki `stoklar` koleksiyonunda durur (doküman adı ürün id'si, içerik `{ stok: { beden: adet } }`). Doküman yoksa API'deki başlangıç stoğu geçerlidir; sipariş ve iade transaction'ları dokümanı gerektiğinde oluşturur. Firestore koleksiyonları: `sepetler`, `favoriler`, `adresler`, `profiller`, `siparisler`, `stoklar`. Her renk ayrı bir kayıttır; boylar, ölçü tablosu, bileşim gibi bilgiler API kaydında saklanır.
+Ürün kataloğu Express API'den gelir. Güncel stok Firestore'daki `stoklar` koleksiyonunda durur (doküman adı ürün id'si, içerik `{ stok: { beden: adet } }`). Doküman yoksa API'deki başlangıç stoğu geçerlidir; sipariş ve iade transaction'ları dokümanı gerektiğinde oluşturur. Firestore koleksiyonları: `sepetler`, `favoriler`, `adresler`, `profiller`, `siparisler`, `stoklar`, `yorumlar` (doküman adı `{uid}_{urunId}`, ürün başına tek yorum; okuma herkese açık, yazma ve silme yalnızca sahibi). Her renk ayrı bir kayıttır; boylar, ölçü tablosu, bileşim gibi bilgiler API kaydında saklanır.
 
 İlk ürünleri yazmak (ve iade testi için stoğu başa almak) için:
 
@@ -58,9 +58,9 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 
 | Katman | Bileşenler |
 |---|---|
-| Atom (16) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseSelect, BaseSpinner, BaseTextarea |
-| Molekül (21) | AccountLink, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow |
-| Organizma (33) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi |
+| Atom (17) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseRating, BaseSelect, BaseSpinner, BaseTextarea |
+| Molekül (23) | AccountLink, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
+| Organizma (35) | AccountPanel, AccountShell, AccountSidebar, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
 ### Bağımlılık kuralları
@@ -81,12 +81,12 @@ Strateji `nuxt.config.ts` içindeki `routeRules` ile tanımlıdır. Kuralı olma
 | `/` | SSR | Ürün şeridi güncel veriyle ve arama motorunun görebileceği biçimde gelir. |
 | `/kadin`, `/erkek` | SSR | Vitrin içeriği, ilk yüklemede hızlı çizilmeli ve indekslenmeli. |
 | `/kadin/**`, `/erkek/**` | SSR | Kategori listeleri güncel stokla ve indekslenebilir olmalı. |
-| `/urun/**` | SSR | Ürüne özgü başlık ve açıklama paylaşım ile arama için sunucuda yazılır. |
+| `/urun/**` | SSR | Ürüne özgü başlık ve açıklama paylaşım ile arama için sunucuda yazılır. API yorumları sunucuda gelir (`?yorumSayfa=` URL'de durur); kullanıcıların Firestore yorumları yalnızca tarayıcıda yüklenir. |
 | `/arama` | SSR (varsayılan) | Sonuçlar `?q=` ve `?sayfa=` ile sunucuda çekilir; sayfa `noindex` işaretlidir. |
 | `/markalar`, `/marka/[slug]` | SSR (varsayılan) | Marka sayfası markaya özgü başlık ve ürün listesiyle indekslenebilir olmalı; `?sayfa=` ve `?siralama=` URL'de durur. |
 | `/kampanyalar` | SSR (varsayılan) | Herkese açık vitrin içeriği, sunucuda çizilir. Kampanya verisi ürün listesi içermediği için `/kampanya/[slug]` yoktur. |
 | `/sepet` | CSR (`ssr: false`) | İçerik kullanıcıya özel ve tarayıcıdaki oturuma bağlı; sunucuda çizmenin faydası yok. |
-| `/hesap/**` | CSR (`ssr: false`) | Giriş gerektiren, kullanıcıya özel sayfalar. |
+| `/hesap/**` | CSR (`ssr: false`) | Giriş gerektiren, kullanıcıya özel sayfalar (`/hesap/yorumlarim` dahil). |
 
 Her sayfa `useSayfaSeo` composable'ı ile başlık, açıklama ve Open Graph etiketlerini (`og:title`, `og:description`, `og:type`, `og:site_name`) ayarlar; başlık şablonu `%s | Bershka Klonu`. Giriş, kayıt, hesap, ödeme, sipariş alındı ve admin sayfaları `noindex` işaretlidir.
 

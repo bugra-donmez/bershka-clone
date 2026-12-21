@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { collection, getDocs } from 'firebase/firestore'
 import type { ApiHata, SayfaliYanit } from '~/types/api'
-import type { ApiUrun, Kampanya, Marka, StokHaritasi, StokKaydi, UrunSiralama } from '~/types/katalog'
+import type { ApiUrun, Kampanya, Marka, StokHaritasi, StokKaydi, UrunSiralama, Yorum } from '~/types/katalog'
 
 // API hata gövdesini ({ hata: { kod, mesaj } }) anlamlı Türkçe mesaja çevirir.
 function apiHatasiMesaji(e: unknown, varsayilan: string): string {
@@ -145,6 +145,14 @@ export const useKatalogStore = defineStore('katalog', {
     // Markanın ürünleri (`/api/urunler?marka=&siralama=&sayfa=`)
     markaUrunleri(slug: string, sayfa = 1, siralama: UrunSiralama = 'yeni', sayfaBoyutu = 12): Promise<SayfaliYanit<ApiUrun>> {
       return apiGet('/api/urunler', { marka: slug, siralama, sayfa, sayfaBoyutu }, 'Ürünler yüklenemedi.')
+    },
+
+    // Bir ürünün API (seed) yorumlarının tümü (`/api/urunler/:id/yorumlar`, en çok 100). Durum tutmaz.
+    async yorumlariGetir(urunId: number | string): Promise<Yorum[]> {
+      const yanit = await apiGet<SayfaliYanit<Yorum>>(
+        `/api/urunler/${urunId}/yorumlar`, { sayfaBoyutu: 100 }, 'Yorumlar yüklenemedi.'
+      )
+      return yanit.veri
     },
 
     kampanyalariGetir(): Promise<Kampanya[]> {

@@ -50,5 +50,33 @@ service cloud.firestore {
     match /profiller/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+
+    // Yorumlar: doküman adı `{uid}_{urunId}` (kullanıcı başına ürün başına tek yorum).
+    // Okuma herkese açık. Oluşturma/güncelleme yalnızca yorumun sahibi, yalnızca bu alanlarla.
+    // Silme yalnızca kendi yorumu.
+    match /yorumlar/{yorumId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+                            && request.resource.data.keys().hasOnly(['uid', 'urunId', 'puan', 'baslik', 'metin', 'yazar', 'tarih'])
+                            && request.resource.data.keys().hasAll(['uid', 'urunId', 'puan', 'baslik', 'metin', 'yazar', 'tarih'])
+                            && request.resource.data.uid == request.auth.uid
+                            && request.resource.data.urunId is int
+                            && request.resource.data.urunId >= 1
+                            && yorumId == request.auth.uid + '_' + string(request.resource.data.urunId)
+                            && request.resource.data.puan is int
+                            && request.resource.data.puan >= 1
+                            && request.resource.data.puan <= 5
+                            && request.resource.data.baslik is string
+                            && request.resource.data.baslik.size() >= 1
+                            && request.resource.data.baslik.size() <= 80
+                            && request.resource.data.metin is string
+                            && request.resource.data.metin.size() >= 1
+                            && request.resource.data.metin.size() <= 1000
+                            && request.resource.data.yazar is string
+                            && request.resource.data.yazar.size() <= 60
+                            && request.resource.data.tarih is string
+                            && request.resource.data.tarih.size() <= 40;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
   }
 }

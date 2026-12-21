@@ -14,6 +14,7 @@ const menu = [
   { to: '/hesap/siparislerim', ad: 'SİPARİŞLERİM', rozet: '' },
   { to: '/hesap/iadeler', ad: 'İADELER', rozet: '' },
   { to: '/hesap/bakiye', ad: 'BAKİYE VE HESAP HAREKETLERİ', rozet: '' },
+  { to: '/hesap/yorumlarim', ad: 'YORUMLARIM', rozet: '' },
   { to: '/hesap/bilgilerim', ad: 'BİLGİLERİM', rozet: 'HESABINI DOĞRULA' }
 ]
 

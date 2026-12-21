@@ -16,6 +16,24 @@ const urun = computed(() => apiUrun.value ? katalog.guncelStok(apiUrun.value) : 
 onMounted(() => { katalog.stoklariGetir() })
 const { data: tumUrunler } = await useUrunler()
 
+// ---------- Yorumlar ----------
+// API (seed) yorumları SSR ile gelir; sayfa numarası URL'de durur (?yorumSayfa=2). Kullanıcıların Firestore
+// yorumlarını UrunYorumlari bileşeni yalnızca tarayıcıda yükler.
+const yorumSayfa = computed(() => {
+  const n = Number(route.query.yorumSayfa)
+  return Number.isInteger(n) && n >= 1 ? n : 1
+})
+const { data: seedYorumlar, pending: yorumPending, error: yorumHata, refresh: yorumYenile } = await useAsyncData(
+  () => `yorumlar-${route.params.id}`,
+  () => katalog.yorumlariGetir(String(route.params.id)),
+  { watch: [() => route.params.id] }
+)
+
+function yorumSayfaDegistir(yeni: number) {
+  navigateTo({ path: route.path, query: { ...route.query, yorumSayfa: yeni > 1 ? yeni : undefined } })
+  if (import.meta.client) nextTick(() => document.getElementById('yorumlar')?.scrollIntoView({ behavior: 'smooth' }))
+}
+
 // Ürün yoksa (sunucu 404 döndü ya da boş yanıt) error.vue'ya düş. Ağ/sunucu hatasında sayfada "Tekrar dene" çıkar.
 function bulunamadiKontrol() {
   if (pending.value || urun.value) return
@@ -388,6 +406,17 @@ useSayfaSeo({
         <ProductCard v-for="u in oneriler" :key="u.id" :urun="u" />
       </div>
     </section>
+
+    <!-- Yorumlar -->
+    <UrunYorumlari
+      :urun-id="urun.id"
+      :seed="seedYorumlar ?? null"
+      :pending="yorumPending"
+      :hata="yorumHata ? (yorumHata.statusMessage || 'Yorumlar yüklenemedi.') : ''"
+      :sayfa="yorumSayfa"
+      @sayfa-degisti="yorumSayfaDegistir"
+      @tekrar="yorumYenile()"
+    />
 
     <!-- Tam ekran galeri -->
     <div v-if="tamEkran" class="tam" @click.self="tamEkran = false">

@@ -40,12 +40,14 @@ const yardim = [
   'KULLANICI KAYDIMI SİL'
 ]
 
-const biz = ['BERSHKA HAKKINDA', 'BİZİMLE ÇALIŞ', 'MAĞAZALARIMIZ']
+const biz = ['BERSHKA HAKKINDA', 'BİZİMLE ÇALIŞ', 'MAĞAZALARIMIZ', 'MARKALAR', 'KAMPANYALAR']
 
 // Gerçek sayfası olan girişler; diğerleri henüz bağlı değil
 const sayfaYollari: Record<string, string> = {
   'İADELER': '/iade-kosullari',
   'BERSHKA HAKKINDA': '/hakkimizda',
+  'MARKALAR': '/markalar',
+  'KAMPANYALAR': '/kampanyalar',
   'SATIN ALMA ŞARTLARI VE KOŞULLARI': '/kullanim-kosullari',
   'GİZLİLİK POLİTİKASI': '/gizlilik'
 }
