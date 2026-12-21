@@ -1,13 +1,12 @@
 import type { Urun } from './urun'
 
-// API'nin döndürdüğü ürün: Urun ile aynı şekil + marka slug'ı.
-export type ApiUrun = Urun & { marka: string }
+// API'nin döndürdüğü ürün: Urun ile aynı şekil + marka slug'ı + BAŞLANGIÇ stok haritası (beden → adet).
+// Stok haritası yalnızca gösterim içindir; sipariş ve iade stoğu Firestore'da ayrıca tutulur.
+export type ApiUrun = Urun & { marka: string, stok: Record<string, number> }
 
 // API'nin JSON dosyasında tuttuğu ürün kaydı. tukenBedenler, renkSayisi ve
 // kardesler kayda yazılmaz, okuma sırasında stoktan ve model alanından türetilir.
-export type ApiUrunKaydi = Omit<ApiUrun, 'tukenBedenler' | 'renkSayisi' | 'kardesler'> & {
-  stok: Record<string, number>
-}
+export type ApiUrunKaydi = Omit<ApiUrun, 'tukenBedenler' | 'renkSayisi' | 'kardesler'>
 
 export interface Kategori {
   slug: string

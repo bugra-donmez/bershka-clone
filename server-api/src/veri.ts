@@ -18,12 +18,12 @@ export interface Katalog {
 }
 
 // Kayıttan okuma sırasında türetilen alanlar: tukenBedenler, renkSayisi, kardesler.
-// Ham stok istemciye gitmez (Nitro uç noktasıyla aynı davranış).
+// Başlangıç stok haritası (beden → adet) yanıtta `stok` olarak döner; tukenBedenler bu haritadan türetilir.
 function urunUret(k: ApiUrunKaydi, ayniModel: ApiUrunKaydi[]): ApiUrun {
-  const { stok, ...kayit } = k
+  const stok = k.stok
   const kardesler = [...ayniModel].sort((a, b) => a.id - b.id)
   return {
-    ...kayit,
+    ...k,
     tukenBedenler: k.bedenler.filter(b => (stok[b] ?? 0) <= 0),
     renkSayisi: kardesler.length,
     kardesler: kardesler.map(x => ({ id: x.id, renk: x.renk, gorsel: x.gorsel }))

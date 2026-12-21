@@ -13,7 +13,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 - Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı), Vue 3 (`<script setup>`), TypeScript
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
-- Sunucu tarafı: Nuxt `server/api` (Nitro); ürünler Firestore'dan okunur
+- Sunucu tarafı: ürünler Express API'den (`server-api`) okunur; Nuxt `server/api` (Nitro) uçları duruyor, site kullanmıyor
 - Stil: düz CSS, bileşen başına `<style scoped>` (UI kütüphanesi yok)
 - Font: Inter, görseller: placehold.co
 
@@ -114,11 +114,13 @@ Gereksinim: Node.js 20 veya üzeri.
 
 ## Çalıştırma
 
+Site ürün verisini Express API'den (`server-api`, `http://localhost:3001`) alır; bu yüzden API çalışmadan ürünler yüklenmez. Tek komutla ikisi birlikte açılır:
+
 ```bash
-npm run dev
+npm run dev:tum
 ```
 
-Geliştirme sunucusu `http://localhost:3000` adresinde açılır.
+Yalnızca site için `npm run dev` kullanılır, ama API ayrıca (`npm run api`) açık olmalıdır. Geliştirme sunucusu `http://localhost:3000` adresinde açılır. API adresi `NUXT_PUBLIC_API_BASE` ile değiştirilir (`.env.example`).
 
 Tip denetimi:
 
@@ -128,7 +130,7 @@ npx nuxi typecheck
 
 ## API
 
-`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site şimdilik Nitro + Firestore kullanmaya devam eder, API'ye bağlı değildir.
+`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site ürünleri artık bu API'den `katalog` Pinia store'u ile okur. Sipariş ve iade stoğu hâlâ Firestore `urunler` koleksiyonunda tutulur (Nitro `server/api/urunler` uçları duruyor ama site kullanmıyor). API ürün yanıtlarındaki `stok` alanı başlangıç stoğudur.
 
 ```bash
 npm run api        # API: http://localhost:3001/api

@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import type { Urun } from '~/types/urun'
-
 const arayuz = useArayuzStore()
 const kullanici = useKullaniciStore()
 const sepet = useSepetStore()
 const route = useRoute()
 
-const { data: urunler } = useFetch<Urun[]>('/api/urunler')
+const katalog = useKatalogStore()
+const urunler = computed(() => katalog.urunler)
+// Sayfa ürünleri zaten yüklediyse istek atmaz; hata olursa öneri şeridi boş kalır
+onMounted(() => { katalog.tumunuGetir().catch(() => {}) })
 
 const metin = ref('')
 const girdi = ref<HTMLInputElement | null>(null)

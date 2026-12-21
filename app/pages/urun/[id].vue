@@ -4,7 +4,12 @@ import { olcuYaz } from '~/utils/olcu'
 
 const route = useRoute()
 
-const { data: urun, pending, error, refresh } = await useFetch<Urun>(() => `/api/urunler/${route.params.id}`)
+const katalog = useKatalogStore()
+const { data: urun, pending, error, refresh } = await useAsyncData<Urun>(
+  () => `urun-${route.params.id}`,
+  () => katalog.birGetir(String(route.params.id)),
+  { watch: [() => route.params.id] }
+)
 const { data: tumUrunler } = await useUrunler()
 
 // Ürün yoksa (sunucu 404 döndü ya da boş yanıt) error.vue'ya düş. Ağ/sunucu hatasında sayfada "Tekrar dene" çıkar.

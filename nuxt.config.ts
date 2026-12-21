@@ -40,6 +40,8 @@ app: {
   },
   runtimeConfig: {
     public: {
+      // Express katalog API'sinin tabanı (NUXT_PUBLIC_API_BASE ile değiştirilir)
+      apiBase: 'http://localhost:3001',
       firebaseApiKey: '',
       firebaseAuthDomain: '',
       firebaseProjectId: '',
