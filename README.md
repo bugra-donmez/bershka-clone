@@ -13,7 +13,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 - Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı), Vue 3 (`<script setup>`), TypeScript
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
-- Sunucu tarafı: ürünler Express API'den (`server-api`) okunur; Nuxt `server/api` (Nitro) uçları duruyor, site kullanmıyor
+- Sunucu tarafı: ürünler Express API'den (`server-api`) okunur; eski Nuxt `server/api` (Nitro) ürün uçları kullanılmıyor, silinecek
 - Stil: düz CSS, bileşen başına `<style scoped>` (UI kütüphanesi yok)
 - Font: Inter, görseller: placehold.co
 
@@ -31,7 +31,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 
 ## Ürün verisi
 
-Ürün kataloğu Express API'den gelir. Güncel stok Firestore'daki `stoklar` koleksiyonunda durur (doküman adı ürün id'si, içerik `{ stok: { beden: adet } }`). Doküman yoksa API'deki başlangıç stoğu geçerlidir; sipariş ve iade transaction'ları dokümanı gerektiğinde oluşturur. Firestore koleksiyonları: `sepetler`, `favoriler`, `adresler`, `profiller`, `siparisler`, `stoklar` (ve E3'te kalkacak eski `urunler`). Her renk ayrı bir kayıttır; boylar, ölçü tablosu, bileşim gibi bilgiler API kaydında saklanır.
+Ürün kataloğu Express API'den gelir. Güncel stok Firestore'daki `stoklar` koleksiyonunda durur (doküman adı ürün id'si, içerik `{ stok: { beden: adet } }`). Doküman yoksa API'deki başlangıç stoğu geçerlidir; sipariş ve iade transaction'ları dokümanı gerektiğinde oluşturur. Firestore koleksiyonları: `sepetler`, `favoriler`, `adresler`, `profiller`, `siparisler`, `stoklar`. Her renk ayrı bir kayıttır; boylar, ölçü tablosu, bileşim gibi bilgiler API kaydında saklanır.
 
 İlk ürünleri yazmak (ve iade testi için stoğu başa almak) için:
 
@@ -131,7 +131,7 @@ npx nuxi typecheck
 
 ## API
 
-`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site ürünleri artık bu API'den `katalog` Pinia store'u ile okur. Güncel stok (sipariş ve iade) Firestore `stoklar` koleksiyonunda tutulur (Nitro `server/api/urunler` uçları duruyor ama site kullanmıyor). API ürün yanıtlarındaki `stok` alanı başlangıç stoğudur.
+`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site ürünleri artık bu API'den `katalog` Pinia store'u ile okur. Güncel stok (sipariş ve iade) Firestore `stoklar` koleksiyonunda tutulur (eski Nitro `server/api/urunler` uçları kullanılmıyor, silinecek). API ürün yanıtlarındaki `stok` alanı başlangıç stoğudur.
 
 ```bash
 npm run api        # API: http://localhost:3001/api

@@ -9,7 +9,7 @@ Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akış
 - Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı; `package.json`: `nuxt ^3.21.11`), TypeScript, Vue 3 (`<script setup>`). Hocanın belgesi Nuxt 3 ister; kaynak dosyalar `app/` altındadır. Kök `tsconfig.json` Nuxt 3 biçimindedir (`extends ./.nuxt/tsconfig.json`).
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
-- Sunucu tarafı: site ürün verisini `server-api/` altındaki Express 5 + TypeScript API'den okur (yerel JSON, `npm run api`, port `API_PORT`, varsayılan 3001; adres `runtimeConfig.public.apiBase` / `NUXT_PUBLIC_API_BASE`). Nuxt `server/api` (Nitro) ürün uçları dosya olarak duruyor ama site kullanmıyor. Güncel stok (sipariş/iade) Firestore `stoklar` koleksiyonunda.
+- Sunucu tarafı: site ürün verisini `server-api/` altındaki Express 5 + TypeScript API'den okur (yerel JSON, `npm run api`, port `API_PORT`, varsayılan 3001; adres `runtimeConfig.public.apiBase` / `NUXT_PUBLIC_API_BASE`). Nuxt `server/api` (Nitro) ürün uçları site tarafından kullanılmaz ve kaldırılmaya hazırdır (Faz E3; dosyaları kullanıcı siler). Güncel stok (sipariş/iade) Firestore `stoklar` koleksiyonunda.
 - Stil: düz CSS, bileşen başına `<style scoped>`. UI kütüphanesi kullanılmaz.
 - Font: Inter (Bershka'nın Whyte fontu lisanslıdır)
 - Görseller: placehold.co yer tutucuları ya da telifsiz görseller. Telifli görsel (Bershka'nınkiler dahil) kullanılmaz.
@@ -38,7 +38,7 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası
 - `server-api`: Express API. `src/` (`app.ts` içinde `createApp()`, `index.ts` yalnızca dinler, `veri.ts`, `sorgu.ts`, `hata.ts`), `data/*.json` (üretilmiş veri, commit edilir), `scripts/veri-uret.ts` (deterministik üretim), `scripts/kontrol.ts` (kendi başlatıp kapanan uç nokta denetimi), ayrı `tsconfig.json`.
 - `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`, `stok`, `tohum-veri`, `hazir-bekle`: middleware'lerin ortak bekleme yardımcısı).
 - `app/assets/css/main.css`: global tasarım değişkenleri.
-- `server/api/urunler`, `server/utils`: ürün uç noktaları ve sunucuda Firestore okuması.
+- `server/api/urunler`, `server/utils`: eski Nitro ürün uçları ve sunucuda Firestore okuması; kullanılmıyor, E3'te kullanıcı tarafından silinecek.
 
 ## Atomic Design
 
@@ -89,11 +89,11 @@ Atomic Design geçişi tamamlandı: 16 atom, 18 molekül, 32 organizma, 4 layout
 - Ürüne ait her bilgi kayıtta durur: boylar, beden stoğu (`stok`), tükenen boylar, ölçü tablosu, bileşim, bakım, üretim yeri, model boyu, referans kodu.
 - Sayfalar bu bilgileri hesaplamaz, yalnızca kayıttakini çizer. Bir alan yoksa ilgili bölüm sayfada gösterilmez.
 - `stok` beden → adet haritasıdır. `tukenBedenler` kayda yazılmaz, okuma sırasında stoğu 0 olan bedenlerden türetilir.
-- Sayfalar ürünleri Express API'den okur (`/api/urunler`, `katalog` store). API yanıtındaki `stok` başlangıç stok haritasıdır, `tukenBedenler` ondan türetilir. Firestore `urunler` koleksiyonu yalnızca sipariş/iade stok transaction'ları içindir ve şimdilik 2 doküman vardır (`app/utils/tohum-veri.ts`; admin hesabıyla `/admin/tohumla` sayfasından yazılır, sayfa silinmez).
+- Sayfalar ürünleri Express API'den okur (`/api/urunler`, `katalog` store). API yanıtındaki `stok` başlangıç stok haritasıdır, `tukenBedenler` ondan türetilir. Firestore'da ürün koleksiyonu yoktur; yalnızca stok `stoklar` içindedir. `app/utils/tohum-veri.ts` `server-api/scripts/veri-uret.ts` tarafından kullanılır, silinmez. `/admin/tohumla` yalnızca "stoğu başa al" içerir, sayfa silinmez.
 
 ## Firestore
 
-Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı kullanıcının uid'si), `siparisler` (`kullaniciId` alanına göre; sahibi yalnızca `durum` ve `iadeTarihi` alanlarını, yalnızca "Hazırlanıyor" → "İade edildi" yönünde değiştirebilir, silme kapalı), `stoklar` (doküman adı `String(urunId)`, içerik `{ stok: { beden: adet } }`; okuma herkese açık, yazma giriş yapmış kullanıcı ve yalnızca `stok` alanı (map), silme yönetici; sipariş/iade transaction'ları dokümanı gerektiğinde katalogdaki başlangıç stoğundan oluşturur) ve eski `urunler` (doküman adı `String(id)`; okuma herkese açık, yazma yönetici, giriş yapmış kullanıcı yalnızca `stok` alanını değiştirebilir; E3'te kalkacak, artık stok için kullanılmaz). Güvenlik kuralları her kullanıcıyı yalnızca kendi verisine erişecek şekilde sınırlar. Yeni bir koleksiyon eklenirse kurallar da birlikte güncellenir.
+Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı kullanıcının uid'si), `siparisler` (`kullaniciId` alanına göre; sahibi yalnızca `durum` ve `iadeTarihi` alanlarını, yalnızca "Hazırlanıyor" → "İade edildi" yönünde değiştirebilir, silme kapalı), `stoklar` (doküman adı `String(urunId)`, içerik `{ stok: { beden: adet } }`; okuma herkese açık, yazma giriş yapmış kullanıcı ve yalnızca `stok` alanı (map), silme yönetici; sipariş/iade transaction'ları dokümanı gerektiğinde katalogdaki başlangıç stoğundan oluşturur). Eski `urunler` koleksiyonu ve kuralı E3'te kaldırıldı. Güvenlik kuralları her kullanıcıyı yalnızca kendi verisine erişecek şekilde sınırlar. Yeni bir koleksiyon eklenirse kurallar da birlikte güncellenir.
 
 ## Kod kuralları
 
@@ -141,7 +141,7 @@ Tamamlananlar: giriş ve kayıt paneli, parola sıfırlama, arama katmanı, men�
 
 Faz E1: `server-api/` altında bağımsız Express API var (12 GET uç noktası, filtre/sıralama/sayfalama, CORS yalnız `http://localhost:3000`, `{ hata: { kod, mesaj } }` hata biçimi; 100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza). Faz E2a: site ürünleri Express API'den okuyor (`katalog` store, 5. Pinia store; `useUrunler`, `urun/[id]`, `CartAddedPanel`, `SearchOverlay` ona bağlı). Faz E2b: güncel stok Firestore `stoklar/{urunId}` dokümanlarında; `siparisVer` ve `iadeEt` transaction'ları bu dokümanları okuyup yazar (doküman yoksa katalogdaki başlangıç stoğundan oluşturulur). `katalog` store'u `stoklar` durumu, `stoklariGetir()` (yalnızca tarayıcı, mount sonrası), `stokGuncelle()` ve `guncelStok`/`guncelUrunler` getter'larını sunar; `useUrunler` ve `urun/[id]` güncel stokla birleştirilmiş ürün verir. `/admin/tohumla`ya "stoğu başa al" (`stoklar`, `writeBatch`) eklendi. Tarayıcıda ve Firebase'e yayınlanmış kurallarla denenmedi.
 
-Firestore `urunler` koleksiyonunda şimdilik 2 doküman var (erkek Oversize Ceket id 1, kadın Crop Sweatshirt id 164). Stok beden → adet haritası olarak tutuluyor. `siparisVer` Firestore transaction'ı ile stok kontrol edip düşüyor ve siparişi aynı işlemde yazıyor. Tükenmiş ürün (tüm bedenler 0) kartta TÜKENDİ gösteriyor, ürün sayfasında GELİNCE HABER VER çıkıyor. Ürün yoksa ana sayfadaki "yeni gelenler" şeridi çizilmiyor.
+Stok Firestore `stoklar` altında beden → adet haritası olarak tutuluyor. `siparisVer` Firestore transaction'ı ile stok kontrol edip düşüyor ve siparişi aynı işlemde yazıyor. Tükenmiş ürün (tüm bedenler 0) kartta TÜKENDİ gösteriyor, ürün sayfasında GELİNCE HABER VER çıkıyor. Ürün yoksa ana sayfadaki "yeni gelenler" şeridi çizilmiyor.
 
 Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tamamını iade eder, stoğu geri yazar ve siparişi "İade edildi" yapar. Yalnızca "Hazırlanıyor" sipariş iade edilebilir (aksi hâlde `IadeYapilamaz`). Arayüz: `hesap/siparislerim`, `siparis-alindi/[id]`, `hesap/iadeler`. `firestore.rules` Firebase'e yayınlanmadıkça iade çalışmaz.
 
@@ -153,7 +153,7 @@ Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tama
 - Siparişler hep "Hazırlanıyor" kalır; durum başka bir aşamaya ilerlemez, tek geçiş iadedir.
 - GELİNCE HABER VER hiçbir yere kaydedilmez.
 - `stoklar` kuralı, giriş yapmış her kullanıcının herhangi bir ürünün stok haritasını yazmasına izin verir (değer doğrulaması yok). `firestore.rules` yayınlanmadıkça sipariş/iade çalışmaz; stok okunamazsa site başlangıç stoğunu gösterir.
-- E2b öncesi `urunler` altında düşülen stok `stoklar`a taşınmadı; eski siparişin iadesi, `stoklar` dokümanı yoksa başlangıç stoğunun üstüne adet ekler.
+- E2b öncesi eski `urunler` koleksiyonunda düşülen stok `stoklar`a taşınmadı (koleksiyon ve kuralı E3'te kaldırıldı); eski siparişin iadesi, `stoklar` dokümanı yoksa başlangıç stoğunun üstüne adet ekler.
 
 ## Yol haritası
 
@@ -163,7 +163,7 @@ Sırayla:
 1. [x] **Atomic Design:** tamamlandı (şu an 16 atom, 18 molekül, 32 organizma, 4 layout). Faz S1'de `BaseTextarea` 15., Faz N2d'de `BaseSpinner` 16. atom oldu.
 2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
 3. **Nuxt gereksinimleri:** [x] `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, `error.vue`, sayfa geçişi (Faz N2a tamam), 7 composable, Open Graph, hidrasyon düzeltmesi (Faz N2b tamam), 3 route middleware (Faz N2c tamam), yükleme/hata/boş durum ve `BaseSpinner` (Faz N2d tamam).
-4. **Veri katmanı:** [x] Faz E1: Express API ve yerel JSON hazır (12 GET uç noktası, 100 ürün/10 kategori/8 marka). [x] Faz E2a: site ürün okumasını Express API'ye ve `katalog` store'una bağladı. [x] Faz E2b: stok Firestore `stoklar` koleksiyonunda (100 ürüne yayıldı). [ ] Sonraki (E3): eski `urunler` koleksiyonu/kuralı ve Nitro uçlarının kalkması.
+4. **Veri katmanı:** [x] Faz E1: Express API ve yerel JSON hazır (12 GET uç noktası, 100 ürün/10 kategori/8 marka). [x] Faz E2a: site ürün okumasını Express API'ye ve `katalog` store'una bağladı. [x] Faz E2b: stok Firestore `stoklar` koleksiyonunda (100 ürüne yayıldı). [x] Faz E3: eski `urunler` kuralı ve tohumlama kodu kaldırıldı; Nitro uç dosyalarını (`server/`) kullanıcı siler.
 5. **Eksik sayfalar:** arama sonuçları, marka, kampanya, yorumlar, adreslerim, hızlı önizleme, adres penceresi.
 6. **Responsive:** mobil, tablet, masaüstü.
 7. **Bershka'ya görsel yaklaştırma:** font, yazı boyutları, boşluklar ve renkler (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Görseller yer tutucu ya da telifsizdir; telifli görsel kullanılmaz.

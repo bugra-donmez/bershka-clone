@@ -1,3 +1,5 @@
+> Bu belge projenin ilk denetim anıdır (Faz 0). Sonraki fazlarda eksiklerin çoğu giderildi; güncel durum için README.md ve AI-LOG.md'ye bakın.
+
 # Denetim Raporu
 
 Tarih: 2026-12-18. Dal: `atomic-design`. Kaynak: `GEREKSINIMLER.md`. Salt okunur denetim, kod değiştirilmedi. `.env` ve `.env.example` okuma izni olmadığından içerikleri incelenmedi (dosyaların varlığı `ls` ile görüldü).

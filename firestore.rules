@@ -19,18 +19,6 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Ürünler: okuma herkese açık. Oluşturma ve silme yalnızca yönetici.
-    // Güncelleme: yönetici ya da giriş yapmış kullanıcı (yalnızca stok alanı).
-    // ADMIN_UID gerçek uid ile değiştirilir.
-    match /urunler/{urunId} {
-      allow read: if true;
-      allow create, delete: if request.auth != null
-                            && request.auth.uid == 'ROidNZeqNpc0OYWeIDNHiGQSLmr2';
-      allow update: if request.auth != null
-                    && (request.auth.uid == 'ROidNZeqNpc0OYWeIDNHiGQSLmr2'
-                        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stok']));
-    }
-
     // Stoklar: doküman adı ürün id'si, içerik { stok: { beden: adet } }.
     // Okuma herkese açık. Yazma (sipariş ve iade transaction'ları dokümanı oluşturur/günceller):
     // giriş yapmış kullanıcı, yalnızca `stok` alanı (map) içeren doküman. Silme yalnızca yönetici.
