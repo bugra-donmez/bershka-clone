@@ -1,0 +1,7811 @@
+[
+  {
+    "id": 1,
+    "model": "ceket-oversize",
+    "ad": "Oversize Ceket",
+    "fiyat": 1299,
+    "kategori": "ceket",
+    "cinsiyet": "erkek",
+    "renk": "Siyah",
+    "yeni": true,
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 5,
+      "S": 2,
+      "M": 3,
+      "L": 0,
+      "XL": 4
+    },
+    "gorsel": "https://placehold.co/400x600/222222/ffffff?text=ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/222222/ffffff?text=ceket+1",
+      "https://placehold.co/600x900/222222/ffffff?text=ceket+2",
+      "https://placehold.co/600x900/222222/ffffff?text=ceket+3",
+      "https://placehold.co/600x900/222222/ffffff?text=ceket+4",
+      "https://placehold.co/600x900/222222/ffffff?text=ceket+5"
+    ],
+    "referans": "4007/301/403",
+    "tukenBoylar": [],
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "100% polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 164,
+    "model": "sweatshirt-crop",
+    "ad": "Crop Sweatshirt",
+    "fiyat": 599,
+    "kategori": "sweatshirt",
+    "cinsiyet": "kadin",
+    "renk": "Gri",
+    "alt": [
+      "baskili"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 4,
+      "M": 4,
+      "L": 4,
+      "XL": 4
+    },
+    "gorsel": "https://placehold.co/400x600/9a9a9a/ffffff?text=sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+1",
+      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+2",
+      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+3",
+      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+4",
+      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+5"
+    ],
+    "referans": "5148/464/892",
+    "tukenBoylar": [],
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "marka": "lumora"
+  },
+  {
+    "id": 2,
+    "model": "tuz-uzun-kollu-tisort",
+    "ad": "Tuz Uzun Kollu Tişört",
+    "fiyat": 449,
+    "kategori": "tisort",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=tuz-uzun-kollu-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=tuz-uzun-kollu-tisort+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=tuz-uzun-kollu-tisort+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=tuz-uzun-kollu-tisort+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=tuz-uzun-kollu-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 5,
+      "M": 6,
+      "L": 0,
+      "XL": 4
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "2673/810/413",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%95 pamuk, %5 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Ekru",
+    "marka": "sokak-dili"
+  },
+  {
+    "id": 3,
+    "model": "tuz-uzun-kollu-tisort",
+    "ad": "Tuz Uzun Kollu Tişört",
+    "fiyat": 449,
+    "kategori": "tisort",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort+1",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort+2",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort+3",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 1,
+      "M": 1,
+      "L": 2,
+      "XL": 6
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "2673/290/330",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%95 pamuk, %5 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Mavi",
+    "marka": "sokak-dili"
+  },
+  {
+    "id": 4,
+    "model": "atlas-kapusonlu-sweatshirt",
+    "ad": "Atlas Kapüşonlu Sweatshirt",
+    "fiyat": 799,
+    "kategori": "sweatshirt",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 3,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "8299/102/210",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bordo",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 5,
+    "model": "kiyi-cizgili-gomlek",
+    "ad": "Kıyı Çizgili Gömlek",
+    "fiyat": 649,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=kiyi-cizgili-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=kiyi-cizgili-gomlek+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=kiyi-cizgili-gomlek+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=kiyi-cizgili-gomlek+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=kiyi-cizgili-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 1,
+      "S": 1,
+      "M": 0,
+      "L": 6,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "8632/817/488",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%55 keten, %45 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Kahverengi",
+    "marka": "sokak-dili"
+  },
+  {
+    "id": 6,
+    "model": "kiyi-cizgili-gomlek",
+    "ad": "Kıyı Çizgili Gömlek",
+    "fiyat": 649,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=kiyi-cizgili-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-cizgili-gomlek+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-cizgili-gomlek+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-cizgili-gomlek+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-cizgili-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 1,
+      "M": 3,
+      "L": 2,
+      "XL": 5
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "8632/123/663",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%55 keten, %45 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Ekru",
+    "marka": "sokak-dili"
+  },
+  {
+    "id": 7,
+    "model": "gece-denim-ceket",
+    "ad": "Gece Denim Ceket",
+    "fiyat": 1149,
+    "kategori": "ceket",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=gece-denim-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=gece-denim-ceket+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=gece-denim-ceket+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=gece-denim-ceket+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=gece-denim-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 2,
+      "M": 2,
+      "L": 0,
+      "XL": 2
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "7742/982/395",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Ekru",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 8,
+    "model": "sahil-kisa-mont",
+    "ad": "Sahil Kısa Mont",
+    "fiyat": 1999,
+    "kategori": "mont",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=sahil-kisa-mont",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-kisa-mont+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-kisa-mont+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-kisa-mont+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-kisa-mont+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 1,
+      "S": 0,
+      "M": 0,
+      "L": 4,
+      "XL": 1
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "2176/547/302",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Kahverengi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 9,
+    "model": "orman-barrel-jean",
+    "ad": "Orman Barrel Jean",
+    "fiyat": 1199,
+    "kategori": "jean",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=orman-barrel-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=orman-barrel-jean+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=orman-barrel-jean+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=orman-barrel-jean+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=orman-barrel-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 5,
+      "36": 1,
+      "38": 5,
+      "40": 1,
+      "42": 2,
+      "44": 5
+    },
+    "tukenBoylar": [
+      "Uzun"
+    ],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "1938/617/608",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Kahverengi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 10,
+    "model": "orman-barrel-jean",
+    "ad": "Orman Barrel Jean",
+    "fiyat": 1199,
+    "kategori": "jean",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=orman-barrel-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/cdb89a/222222?text=orman-barrel-jean+1",
+      "https://placehold.co/600x900/cdb89a/222222?text=orman-barrel-jean+2",
+      "https://placehold.co/600x900/cdb89a/222222?text=orman-barrel-jean+3",
+      "https://placehold.co/600x900/cdb89a/222222?text=orman-barrel-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 3,
+      "36": 3,
+      "38": 3,
+      "40": 2,
+      "42": 2,
+      "44": 6
+    },
+    "tukenBoylar": [
+      "Uzun"
+    ],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "1938/472/228",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Bej",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 11,
+    "model": "orman-barrel-jean",
+    "ad": "Orman Barrel Jean",
+    "fiyat": 1199,
+    "kategori": "jean",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=orman-barrel-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=orman-barrel-jean+1",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=orman-barrel-jean+2",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=orman-barrel-jean+3",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=orman-barrel-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 3,
+      "36": 4,
+      "38": 4,
+      "40": 3,
+      "42": 3,
+      "44": 4
+    },
+    "tukenBoylar": [
+      "Uzun"
+    ],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "1938/382/215",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Mavi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 12,
+    "model": "atlas-parasut-pantolon",
+    "ad": "Atlas Paraşüt Pantolon",
+    "fiyat": 1149,
+    "kategori": "pantolon",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=atlas-parasut-pantolon",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-parasut-pantolon+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-parasut-pantolon+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-parasut-pantolon+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-parasut-pantolon+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 3,
+      "36": 4,
+      "38": 6,
+      "40": 1,
+      "42": 6,
+      "44": 0
+    },
+    "tukenBoylar": [
+      "Uzun"
+    ],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "6921/105/663",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%70 viskon, %30 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Bordo",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 13,
+    "model": "kiyi-jogging-sort",
+    "ad": "Kıyı Jogging Şort",
+    "fiyat": 429,
+    "eskiFiyat": 649,
+    "kategori": "sort",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=kiyi-jogging-sort",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-jogging-sort+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-jogging-sort+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-jogging-sort+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-jogging-sort+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 6,
+      "36": 6,
+      "38": 0,
+      "40": 5,
+      "42": 3,
+      "44": 5
+    },
+    "tukenBoylar": [],
+    "referans": "2698/654/930",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Bordo",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 14,
+    "model": "atlas-platform-ayakkabi",
+    "ad": "Atlas Platform Ayakkabı",
+    "fiyat": 719,
+    "eskiFiyat": 949,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/111111/ffffff?text=atlas-platform-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/111111/ffffff?text=atlas-platform-ayakkabi+1",
+      "https://placehold.co/600x900/111111/ffffff?text=atlas-platform-ayakkabi+2",
+      "https://placehold.co/600x900/111111/ffffff?text=atlas-platform-ayakkabi+3",
+      "https://placehold.co/600x900/111111/ffffff?text=atlas-platform-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 0,
+      "39": 2,
+      "40": 2,
+      "41": 6,
+      "42": 4,
+      "43": 2,
+      "44": 6
+    },
+    "tukenBoylar": [],
+    "referans": "4721/373/508",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Portekiz",
+    "renk": "Siyah",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 15,
+    "model": "orman-cuzdan-aksesuar",
+    "ad": "Orman Cüzdan Aksesuar",
+    "fiyat": 249,
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=orman-cuzdan-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=orman-cuzdan-aksesuar+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=orman-cuzdan-aksesuar+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=orman-cuzdan-aksesuar+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=orman-cuzdan-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 6
+    },
+    "tukenBoylar": [],
+    "referans": "2919/431/670",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Açık Mavi",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 16,
+    "model": "tuz-nakisli-tisort",
+    "ad": "Tuz Nakışlı Tişört",
+    "fiyat": 399,
+    "kategori": "tisort",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=tuz-nakisli-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-nakisli-tisort+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-nakisli-tisort+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-nakisli-tisort+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-nakisli-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 1,
+      "M": 2,
+      "L": 6,
+      "XL": 6
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "1493/921/646",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%95 pamuk, %5 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 17,
+    "model": "sahil-yarim-fermuarli-sweatshirt",
+    "ad": "Sahil Yarım Fermuarlı Sweatshirt",
+    "fiyat": 899,
+    "kategori": "sweatshirt",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt+1",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt+2",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt+3",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 2,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "1884/344/766",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Mavi",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 18,
+    "model": "sahil-yarim-fermuarli-sweatshirt",
+    "ad": "Sahil Yarım Fermuarlı Sweatshirt",
+    "fiyat": 899,
+    "kategori": "sweatshirt",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 6,
+      "S": 5,
+      "M": 5,
+      "L": 3,
+      "XL": 4
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "1884/701/839",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Kahverengi",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 19,
+    "model": "sahil-kareli-gomlek",
+    "ad": "Sahil Kareli Gömlek",
+    "fiyat": 439,
+    "eskiFiyat": 599,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=sahil-kareli-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-kareli-gomlek+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-kareli-gomlek+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-kareli-gomlek+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-kareli-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 2,
+      "M": 3,
+      "L": 4,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "9656/393/520",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bordo",
+    "marka": "lumora"
+  },
+  {
+    "id": 20,
+    "model": "tuz-harrington-ceket",
+    "ad": "Tuz Harrington Ceket",
+    "fiyat": 1249,
+    "kategori": "ceket",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=tuz-harrington-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-harrington-ceket+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-harrington-ceket+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-harrington-ceket+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-harrington-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 5,
+      "M": 0,
+      "L": 3,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "3305/193/573",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%65 polyester, %35 viskon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "sokak-dili"
+  },
+  {
+    "id": 21,
+    "model": "tuz-harrington-ceket",
+    "ad": "Tuz Harrington Ceket",
+    "fiyat": 1249,
+    "kategori": "ceket",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=tuz-harrington-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/6b705c/ffffff?text=tuz-harrington-ceket+1",
+      "https://placehold.co/600x900/6b705c/ffffff?text=tuz-harrington-ceket+2",
+      "https://placehold.co/600x900/6b705c/ffffff?text=tuz-harrington-ceket+3",
+      "https://placehold.co/600x900/6b705c/ffffff?text=tuz-harrington-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 6,
+      "S": 0,
+      "M": 3,
+      "L": 6,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "3305/256/832",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%65 polyester, %35 viskon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Haki",
+    "marka": "sokak-dili"
+  },
+  {
+    "id": 22,
+    "model": "sehir-kaban-mont",
+    "ad": "Şehir Kaban Mont",
+    "fiyat": 2399,
+    "kategori": "mont",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=sehir-kaban-mont",
+    "gorseller": [
+      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-kaban-mont+1",
+      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-kaban-mont+2",
+      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-kaban-mont+3",
+      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-kaban-mont+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 3,
+      "M": 2,
+      "L": 2,
+      "XL": 1
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "8155/446/811",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Haki",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 23,
+    "model": "atlas-barrel-jean",
+    "ad": "Atlas Barrel Jean",
+    "fiyat": 989,
+    "eskiFiyat": 1249,
+    "kategori": "jean",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=atlas-barrel-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-barrel-jean+1",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-barrel-jean+2",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-barrel-jean+3",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-barrel-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 1,
+      "36": 6,
+      "38": 2,
+      "40": 6,
+      "42": 2,
+      "44": 0
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "2590/338/978",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Lacivert",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 24,
+    "model": "atlas-barrel-jean",
+    "ad": "Atlas Barrel Jean",
+    "fiyat": 989,
+    "eskiFiyat": 1249,
+    "kategori": "jean",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=atlas-barrel-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=atlas-barrel-jean+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=atlas-barrel-jean+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=atlas-barrel-jean+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=atlas-barrel-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 4,
+      "36": 1,
+      "38": 3,
+      "40": 1,
+      "42": 1,
+      "44": 4
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "2590/804/350",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Ekru",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 25,
+    "model": "atlas-barrel-jean",
+    "ad": "Atlas Barrel Jean",
+    "fiyat": 989,
+    "eskiFiyat": 1249,
+    "kategori": "jean",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=atlas-barrel-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/6b705c/ffffff?text=atlas-barrel-jean+1",
+      "https://placehold.co/600x900/6b705c/ffffff?text=atlas-barrel-jean+2",
+      "https://placehold.co/600x900/6b705c/ffffff?text=atlas-barrel-jean+3",
+      "https://placehold.co/600x900/6b705c/ffffff?text=atlas-barrel-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 4,
+      "36": 0,
+      "38": 3,
+      "40": 2,
+      "42": 0,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "2590/142/201",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Haki",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 26,
+    "model": "kiyi-kargo-pantolon",
+    "ad": "Kıyı Kargo Pantolon",
+    "fiyat": 649,
+    "kategori": "pantolon",
+    "cinsiyet": "erkek",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=kiyi-kargo-pantolon",
+    "gorseller": [
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-kargo-pantolon+1",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-kargo-pantolon+2",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-kargo-pantolon+3",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-kargo-pantolon+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 4,
+      "36": 4,
+      "38": 4,
+      "40": 4,
+      "42": 2,
+      "44": 6
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "8849/265/936",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Mavi",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 27,
+    "model": "atlas-baggy-sort",
+    "ad": "Atlas Baggy Şort",
+    "fiyat": 599,
+    "kategori": "sort",
+    "cinsiyet": "erkek",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=atlas-baggy-sort",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/222222?text=atlas-baggy-sort+1",
+      "https://placehold.co/600x900/9a9a9a/222222?text=atlas-baggy-sort+2",
+      "https://placehold.co/600x900/9a9a9a/222222?text=atlas-baggy-sort+3",
+      "https://placehold.co/600x900/9a9a9a/222222?text=atlas-baggy-sort+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 1,
+      "36": 1,
+      "38": 4,
+      "40": 6,
+      "42": 3,
+      "44": 4
+    },
+    "tukenBoylar": [],
+    "referans": "4784/377/451",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Gri",
+    "marka": "sokak-dili"
+  },
+  {
+    "id": 28,
+    "model": "orman-platform-ayakkabi",
+    "ad": "Orman Platform Ayakkabı",
+    "fiyat": 1049,
+    "kategori": "ayakkabi",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=orman-platform-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=orman-platform-ayakkabi+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=orman-platform-ayakkabi+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=orman-platform-ayakkabi+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=orman-platform-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 4,
+      "39": 1,
+      "40": 3,
+      "41": 0,
+      "42": 5,
+      "43": 1,
+      "44": 6
+    },
+    "tukenBoylar": [],
+    "referans": "8630/705/896",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Bangladeş",
+    "renk": "Bordo",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 29,
+    "model": "orman-platform-ayakkabi",
+    "ad": "Orman Platform Ayakkabı",
+    "fiyat": 1049,
+    "kategori": "ayakkabi",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=orman-platform-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/6b705c/ffffff?text=orman-platform-ayakkabi+1",
+      "https://placehold.co/600x900/6b705c/ffffff?text=orman-platform-ayakkabi+2",
+      "https://placehold.co/600x900/6b705c/ffffff?text=orman-platform-ayakkabi+3",
+      "https://placehold.co/600x900/6b705c/ffffff?text=orman-platform-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 0,
+      "39": 2,
+      "40": 3,
+      "41": 3,
+      "42": 1,
+      "43": 3,
+      "44": 0
+    },
+    "tukenBoylar": [],
+    "referans": "8630/993/179",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Bangladeş",
+    "renk": "Haki",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 30,
+    "model": "bulut-atki-aksesuar",
+    "ad": "Bulut Atkı Aksesuar",
+    "fiyat": 299,
+    "eskiFiyat": 399,
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=bulut-atki-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-atki-aksesuar+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-atki-aksesuar+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-atki-aksesuar+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-atki-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 0
+    },
+    "tukenBoylar": [],
+    "referans": "8253/368/151",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Bordo",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 31,
+    "model": "bulut-atki-aksesuar",
+    "ad": "Bulut Atkı Aksesuar",
+    "fiyat": 299,
+    "eskiFiyat": 399,
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=bulut-atki-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=bulut-atki-aksesuar+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=bulut-atki-aksesuar+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=bulut-atki-aksesuar+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=bulut-atki-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 2
+    },
+    "tukenBoylar": [],
+    "referans": "8253/307/974",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Ekru",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 32,
+    "model": "bulut-atki-aksesuar",
+    "ad": "Bulut Atkı Aksesuar",
+    "fiyat": 299,
+    "eskiFiyat": 399,
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=bulut-atki-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-atki-aksesuar+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-atki-aksesuar+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-atki-aksesuar+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-atki-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 5
+    },
+    "tukenBoylar": [],
+    "referans": "8253/927/877",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Portekiz",
+    "renk": "Açık Mavi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 33,
+    "model": "ruzgar-basic-tisort",
+    "ad": "Rüzgar Basic Tişört",
+    "fiyat": 349,
+    "kategori": "tisort",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=ruzgar-basic-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-basic-tisort+1",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-basic-tisort+2",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-basic-tisort+3",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-basic-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 1,
+      "S": 6,
+      "M": 1,
+      "L": 5,
+      "XL": 5
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "6607/566/304",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Gri",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 34,
+    "model": "ruzgar-basic-tisort",
+    "ad": "Rüzgar Basic Tişört",
+    "fiyat": 349,
+    "kategori": "tisort",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=ruzgar-basic-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/f2f2f2/222222?text=ruzgar-basic-tisort+1",
+      "https://placehold.co/600x900/f2f2f2/222222?text=ruzgar-basic-tisort+2",
+      "https://placehold.co/600x900/f2f2f2/222222?text=ruzgar-basic-tisort+3",
+      "https://placehold.co/600x900/f2f2f2/222222?text=ruzgar-basic-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 5,
+      "S": 5,
+      "M": 4,
+      "L": 6,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "6607/240/867",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Beyaz",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 35,
+    "model": "kuzey-baskili-sweatshirt",
+    "ad": "Kuzey Baskılı Sweatshirt",
+    "fiyat": 399,
+    "eskiFiyat": 649,
+    "kategori": "sweatshirt",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=kuzey-baskili-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/6b705c/ffffff?text=kuzey-baskili-sweatshirt+1",
+      "https://placehold.co/600x900/6b705c/ffffff?text=kuzey-baskili-sweatshirt+2",
+      "https://placehold.co/600x900/6b705c/ffffff?text=kuzey-baskili-sweatshirt+3",
+      "https://placehold.co/600x900/6b705c/ffffff?text=kuzey-baskili-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 4,
+      "M": 1,
+      "L": 2,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "3026/847/555",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Haki",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 36,
+    "model": "kuzey-baskili-sweatshirt",
+    "ad": "Kuzey Baskılı Sweatshirt",
+    "fiyat": 399,
+    "eskiFiyat": 649,
+    "kategori": "sweatshirt",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=kuzey-baskili-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-baskili-sweatshirt+1",
+      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-baskili-sweatshirt+2",
+      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-baskili-sweatshirt+3",
+      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-baskili-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "3026/720/545",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Beyaz",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 37,
+    "model": "kuzey-baskili-sweatshirt",
+    "ad": "Kuzey Baskılı Sweatshirt",
+    "fiyat": 399,
+    "eskiFiyat": 649,
+    "kategori": "sweatshirt",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=kuzey-baskili-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-baskili-sweatshirt+1",
+      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-baskili-sweatshirt+2",
+      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-baskili-sweatshirt+3",
+      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-baskili-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 3,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "3026/862/250",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bej",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 38,
+    "model": "gece-poplin-gomlek",
+    "ad": "Gece Poplin Gömlek",
+    "fiyat": 499,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=gece-poplin-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=gece-poplin-gomlek+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=gece-poplin-gomlek+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=gece-poplin-gomlek+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=gece-poplin-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 6,
+      "M": 5,
+      "L": 2,
+      "XL": 6
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "3572/649/370",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%55 keten, %45 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Ekru",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 39,
+    "model": "gece-poplin-gomlek",
+    "ad": "Gece Poplin Gömlek",
+    "fiyat": 499,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=gece-poplin-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-poplin-gomlek+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-poplin-gomlek+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-poplin-gomlek+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-poplin-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 1,
+      "S": 6,
+      "M": 6,
+      "L": 5,
+      "XL": 1
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "3572/274/546",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%55 keten, %45 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 40,
+    "model": "vadi-bomber-ceket",
+    "ad": "Vadi Bomber Ceket",
+    "fiyat": 899,
+    "kategori": "ceket",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=vadi-bomber-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=vadi-bomber-ceket+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=vadi-bomber-ceket+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=vadi-bomber-ceket+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=vadi-bomber-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 1,
+      "M": 1,
+      "L": 5,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "3678/942/884",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Ekru",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 41,
+    "model": "vadi-bomber-ceket",
+    "ad": "Vadi Bomber Ceket",
+    "fiyat": 899,
+    "kategori": "ceket",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=vadi-bomber-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=vadi-bomber-ceket+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=vadi-bomber-ceket+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=vadi-bomber-ceket+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=vadi-bomber-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 2,
+      "M": 4,
+      "L": 4,
+      "XL": 2
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "3678/363/380",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bordo",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 42,
+    "model": "vadi-bomber-ceket",
+    "ad": "Vadi Bomber Ceket",
+    "fiyat": 899,
+    "kategori": "ceket",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=vadi-bomber-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/6b705c/ffffff?text=vadi-bomber-ceket+1",
+      "https://placehold.co/600x900/6b705c/ffffff?text=vadi-bomber-ceket+2",
+      "https://placehold.co/600x900/6b705c/ffffff?text=vadi-bomber-ceket+3",
+      "https://placehold.co/600x900/6b705c/ffffff?text=vadi-bomber-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 5,
+      "S": 4,
+      "M": 4,
+      "L": 4,
+      "XL": 4
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "3678/282/693",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Haki",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 43,
+    "model": "sehir-parka-mont",
+    "ad": "Şehir Parka Mont",
+    "fiyat": 1599,
+    "kategori": "mont",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=sehir-parka-mont",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-parka-mont+1",
+      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-parka-mont+2",
+      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-parka-mont+3",
+      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-parka-mont+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 4,
+      "M": 0,
+      "L": 0,
+      "XL": 4
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "5817/762/811",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Gri",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 44,
+    "model": "sehir-straight-jean",
+    "ad": "Şehir Straight Jean",
+    "fiyat": 859,
+    "eskiFiyat": 1099,
+    "kategori": "jean",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=sehir-straight-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sehir-straight-jean+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sehir-straight-jean+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sehir-straight-jean+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=sehir-straight-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 3,
+      "36": 4,
+      "38": 5,
+      "40": 2,
+      "42": 0,
+      "44": 3
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "5218/728/409",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Kahverengi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 45,
+    "model": "kuzey-bermuda-sort",
+    "ad": "Kuzey Bermuda Şort",
+    "fiyat": 599,
+    "kategori": "sort",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=kuzey-bermuda-sort",
+    "gorseller": [
+      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-bermuda-sort+1",
+      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-bermuda-sort+2",
+      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-bermuda-sort+3",
+      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-bermuda-sort+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 4,
+      "36": 0,
+      "38": 0,
+      "40": 1,
+      "42": 1,
+      "44": 4
+    },
+    "tukenBoylar": [],
+    "referans": "6390/894/298",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Beyaz",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 46,
+    "model": "ruzgar-spor-ayakkabi",
+    "ad": "Rüzgar Spor Ayakkabı",
+    "fiyat": 1649,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 5,
+      "39": 1,
+      "40": 6,
+      "41": 3,
+      "42": 4,
+      "43": 6,
+      "44": 0
+    },
+    "tukenBoylar": [],
+    "referans": "9904/288/949",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Bordo",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 47,
+    "model": "ruzgar-spor-ayakkabi",
+    "ad": "Rüzgar Spor Ayakkabı",
+    "fiyat": 1649,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/111111/ffffff?text=ruzgar-spor-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/111111/ffffff?text=ruzgar-spor-ayakkabi+1",
+      "https://placehold.co/600x900/111111/ffffff?text=ruzgar-spor-ayakkabi+2",
+      "https://placehold.co/600x900/111111/ffffff?text=ruzgar-spor-ayakkabi+3",
+      "https://placehold.co/600x900/111111/ffffff?text=ruzgar-spor-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 4,
+      "39": 3,
+      "40": 5,
+      "41": 4,
+      "42": 6,
+      "43": 3,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "referans": "9904/165/104",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Siyah",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 48,
+    "model": "ruzgar-spor-ayakkabi",
+    "ad": "Rüzgar Spor Ayakkabı",
+    "fiyat": 1649,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ruzgar-spor-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-spor-ayakkabi+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-spor-ayakkabi+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-spor-ayakkabi+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-spor-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 1,
+      "39": 3,
+      "40": 3,
+      "41": 5,
+      "42": 5,
+      "43": 6,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "referans": "9904/628/177",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Açık Mavi",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 49,
+    "model": "tuz-basic-tisort",
+    "ad": "Tuz Basic Tişört",
+    "fiyat": 399,
+    "kategori": "tisort",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=tuz-basic-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/222222?text=tuz-basic-tisort+1",
+      "https://placehold.co/600x900/9a9a9a/222222?text=tuz-basic-tisort+2",
+      "https://placehold.co/600x900/9a9a9a/222222?text=tuz-basic-tisort+3",
+      "https://placehold.co/600x900/9a9a9a/222222?text=tuz-basic-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "9618/762/654",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Gri",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 50,
+    "model": "kuzey-kapusonlu-sweatshirt",
+    "ad": "Kuzey Kapüşonlu Sweatshirt",
+    "fiyat": 649,
+    "kategori": "sweatshirt",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt+1",
+      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt+2",
+      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt+3",
+      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "8905/425/491",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bej",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 51,
+    "model": "kuzey-poplin-gomlek",
+    "ad": "Kuzey Poplin Gömlek",
+    "fiyat": 799,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8a0b4/222222?text=kuzey-poplin-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/e8a0b4/222222?text=kuzey-poplin-gomlek+1",
+      "https://placehold.co/600x900/e8a0b4/222222?text=kuzey-poplin-gomlek+2",
+      "https://placehold.co/600x900/e8a0b4/222222?text=kuzey-poplin-gomlek+3",
+      "https://placehold.co/600x900/e8a0b4/222222?text=kuzey-poplin-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 5,
+      "M": 5,
+      "L": 1,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "7214/365/484",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%55 keten, %45 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Pembe",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 52,
+    "model": "kiyi-denim-ceket",
+    "ad": "Kıyı Denim Ceket",
+    "fiyat": 1499,
+    "kategori": "ceket",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=kiyi-denim-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-denim-ceket+1",
+      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-denim-ceket+2",
+      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-denim-ceket+3",
+      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-denim-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 0,
+      "M": 0,
+      "L": 1,
+      "XL": 5
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "9316/571/804",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%65 polyester, %35 viskon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bej",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 53,
+    "model": "kiyi-denim-ceket",
+    "ad": "Kıyı Denim Ceket",
+    "fiyat": 1499,
+    "kategori": "ceket",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=kiyi-denim-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-denim-ceket+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-denim-ceket+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-denim-ceket+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-denim-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "9316/215/549",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%65 polyester, %35 viskon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Ekru",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 54,
+    "model": "kiyi-denim-ceket",
+    "ad": "Kıyı Denim Ceket",
+    "fiyat": 1499,
+    "kategori": "ceket",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8a0b4/222222?text=kiyi-denim-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/e8a0b4/222222?text=kiyi-denim-ceket+1",
+      "https://placehold.co/600x900/e8a0b4/222222?text=kiyi-denim-ceket+2",
+      "https://placehold.co/600x900/e8a0b4/222222?text=kiyi-denim-ceket+3",
+      "https://placehold.co/600x900/e8a0b4/222222?text=kiyi-denim-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 5,
+      "S": 0,
+      "M": 5,
+      "L": 1,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "9316/433/141",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%65 polyester, %35 viskon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Pembe",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 55,
+    "model": "gece-straight-jean",
+    "ad": "Gece Straight Jean",
+    "fiyat": 1299,
+    "kategori": "jean",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=gece-straight-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-straight-jean+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-straight-jean+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-straight-jean+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-straight-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 3,
+      "36": 4,
+      "38": 5,
+      "40": 0,
+      "42": 5,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "6202/459/725",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Kahverengi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 56,
+    "model": "gece-straight-jean",
+    "ad": "Gece Straight Jean",
+    "fiyat": 1299,
+    "kategori": "jean",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=gece-straight-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/f2f2f2/222222?text=gece-straight-jean+1",
+      "https://placehold.co/600x900/f2f2f2/222222?text=gece-straight-jean+2",
+      "https://placehold.co/600x900/f2f2f2/222222?text=gece-straight-jean+3",
+      "https://placehold.co/600x900/f2f2f2/222222?text=gece-straight-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 1,
+      "36": 4,
+      "38": 6,
+      "40": 1,
+      "42": 3,
+      "44": 3
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "6202/990/219",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Beyaz",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 57,
+    "model": "tuz-parasut-pantolon",
+    "ad": "Tuz Paraşüt Pantolon",
+    "fiyat": 769,
+    "eskiFiyat": 1049,
+    "kategori": "pantolon",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=tuz-parasut-pantolon",
+    "gorseller": [
+      "https://placehold.co/600x900/1f2a44/ffffff?text=tuz-parasut-pantolon+1",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=tuz-parasut-pantolon+2",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=tuz-parasut-pantolon+3",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=tuz-parasut-pantolon+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 1,
+      "36": 1,
+      "38": 2,
+      "40": 6,
+      "42": 0,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "4979/812/507",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Lacivert",
+    "marka": "sokak-dili"
+  },
+  {
+    "id": 58,
+    "model": "orman-bermuda-sort",
+    "ad": "Orman Bermuda Şort",
+    "fiyat": 309,
+    "eskiFiyat": 499,
+    "kategori": "sort",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=orman-bermuda-sort",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=orman-bermuda-sort+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=orman-bermuda-sort+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=orman-bermuda-sort+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=orman-bermuda-sort+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 3,
+      "36": 2,
+      "38": 2,
+      "40": 1,
+      "42": 5,
+      "44": 3
+    },
+    "tukenBoylar": [],
+    "referans": "5366/952/587",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "nova-basic"
+  },
+  {
+    "id": 59,
+    "model": "orman-bermuda-sort",
+    "ad": "Orman Bermuda Şort",
+    "fiyat": 309,
+    "eskiFiyat": 499,
+    "kategori": "sort",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=orman-bermuda-sort",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=orman-bermuda-sort+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=orman-bermuda-sort+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=orman-bermuda-sort+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=orman-bermuda-sort+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 2,
+      "36": 3,
+      "38": 0,
+      "40": 2,
+      "42": 3,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "referans": "5366/274/606",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Ekru",
+    "marka": "nova-basic"
+  },
+  {
+    "id": 60,
+    "model": "ruzgar-bot-ayakkabi",
+    "ad": "Rüzgar Bot Ayakkabı",
+    "fiyat": 1099,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=ruzgar-bot-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=ruzgar-bot-ayakkabi+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=ruzgar-bot-ayakkabi+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=ruzgar-bot-ayakkabi+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=ruzgar-bot-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 5,
+      "39": 1,
+      "40": 4,
+      "41": 3,
+      "42": 4,
+      "43": 4,
+      "44": 1
+    },
+    "tukenBoylar": [],
+    "referans": "4814/381/786",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Bangladeş",
+    "renk": "Ekru",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 61,
+    "model": "ruzgar-bot-ayakkabi",
+    "ad": "Rüzgar Bot Ayakkabı",
+    "fiyat": 1099,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ruzgar-bot-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-bot-ayakkabi+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-bot-ayakkabi+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-bot-ayakkabi+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-bot-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 3,
+      "39": 0,
+      "40": 5,
+      "41": 1,
+      "42": 4,
+      "43": 5,
+      "44": 6
+    },
+    "tukenBoylar": [],
+    "referans": "4814/768/358",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Açık Mavi",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 62,
+    "model": "ruzgar-bot-ayakkabi",
+    "ad": "Rüzgar Bot Ayakkabı",
+    "fiyat": 1099,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 5,
+      "39": 6,
+      "40": 3,
+      "41": 3,
+      "42": 6,
+      "43": 1,
+      "44": 4
+    },
+    "tukenBoylar": [],
+    "referans": "4814/492/527",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Bangladeş",
+    "renk": "Bordo",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 63,
+    "model": "gece-atki-aksesuar",
+    "ad": "Gece Atkı Aksesuar",
+    "fiyat": 349,
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=gece-atki-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-atki-aksesuar+1",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-atki-aksesuar+2",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-atki-aksesuar+3",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-atki-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 4
+    },
+    "tukenBoylar": [],
+    "referans": "9085/327/842",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 akrilik"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Lacivert",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 64,
+    "model": "gece-atki-aksesuar",
+    "ad": "Gece Atkı Aksesuar",
+    "fiyat": 349,
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=gece-atki-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-atki-aksesuar+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-atki-aksesuar+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-atki-aksesuar+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-atki-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 2
+    },
+    "tukenBoylar": [],
+    "referans": "9085/793/179",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 akrilik"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Açık Mavi",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 65,
+    "model": "atlas-grafik-tisort",
+    "ad": "Atlas Grafik Tişört",
+    "fiyat": 399,
+    "kategori": "tisort",
+    "cinsiyet": "erkek",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=atlas-grafik-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=atlas-grafik-tisort+1",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=atlas-grafik-tisort+2",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=atlas-grafik-tisort+3",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=atlas-grafik-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 0,
+      "M": 0,
+      "L": 3,
+      "XL": 4
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "8531/984/637",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%95 pamuk, %5 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Mavi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 66,
+    "model": "atlas-grafik-tisort",
+    "ad": "Atlas Grafik Tişört",
+    "fiyat": 399,
+    "kategori": "tisort",
+    "cinsiyet": "erkek",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=atlas-grafik-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-grafik-tisort+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-grafik-tisort+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-grafik-tisort+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-grafik-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "8531/378/881",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%95 pamuk, %5 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bordo",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 67,
+    "model": "atlas-grafik-tisort",
+    "ad": "Atlas Grafik Tişört",
+    "fiyat": 399,
+    "kategori": "tisort",
+    "cinsiyet": "erkek",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=atlas-grafik-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-grafik-tisort+1",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-grafik-tisort+2",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-grafik-tisort+3",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-grafik-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "8531/283/498",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%95 pamuk, %5 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Lacivert",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 68,
+    "model": "ruzgar-vintage-sweatshirt",
+    "ad": "Rüzgar Vintage Sweatshirt",
+    "fiyat": 599,
+    "kategori": "sweatshirt",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 4,
+      "M": 4,
+      "L": 1,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "4864/386/652",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Kahverengi",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 69,
+    "model": "ruzgar-vintage-sweatshirt",
+    "ad": "Rüzgar Vintage Sweatshirt",
+    "fiyat": 599,
+    "kategori": "sweatshirt",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ruzgar-vintage-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-vintage-sweatshirt+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-vintage-sweatshirt+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-vintage-sweatshirt+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-vintage-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 5,
+      "S": 6,
+      "M": 3,
+      "L": 4,
+      "XL": 2
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "4864/594/439",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 70,
+    "model": "gece-cizgili-gomlek",
+    "ad": "Gece Çizgili Gömlek",
+    "fiyat": 379,
+    "eskiFiyat": 499,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=gece-cizgili-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-cizgili-gomlek+1",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-cizgili-gomlek+2",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-cizgili-gomlek+3",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-cizgili-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 0,
+      "M": 1,
+      "L": 6,
+      "XL": 4
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "7981/102/403",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Lacivert",
+    "marka": "lumora"
+  },
+  {
+    "id": 71,
+    "model": "gece-cizgili-gomlek",
+    "ad": "Gece Çizgili Gömlek",
+    "fiyat": 379,
+    "eskiFiyat": 499,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=gece-cizgili-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/222222?text=gece-cizgili-gomlek+1",
+      "https://placehold.co/600x900/9a9a9a/222222?text=gece-cizgili-gomlek+2",
+      "https://placehold.co/600x900/9a9a9a/222222?text=gece-cizgili-gomlek+3",
+      "https://placehold.co/600x900/9a9a9a/222222?text=gece-cizgili-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 0,
+      "M": 6,
+      "L": 5,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "7981/330/758",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Gri",
+    "marka": "lumora"
+  },
+  {
+    "id": 72,
+    "model": "gece-cizgili-gomlek",
+    "ad": "Gece Çizgili Gömlek",
+    "fiyat": 379,
+    "eskiFiyat": 499,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=gece-cizgili-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/6b705c/ffffff?text=gece-cizgili-gomlek+1",
+      "https://placehold.co/600x900/6b705c/ffffff?text=gece-cizgili-gomlek+2",
+      "https://placehold.co/600x900/6b705c/ffffff?text=gece-cizgili-gomlek+3",
+      "https://placehold.co/600x900/6b705c/ffffff?text=gece-cizgili-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 0,
+      "M": 4,
+      "L": 3,
+      "XL": 5
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "7981/251/143",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Haki",
+    "marka": "lumora"
+  },
+  {
+    "id": 73,
+    "model": "ada-harrington-ceket",
+    "ad": "Ada Harrington Ceket",
+    "fiyat": 1649,
+    "kategori": "ceket",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=ada-harrington-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=ada-harrington-ceket+1",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=ada-harrington-ceket+2",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=ada-harrington-ceket+3",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=ada-harrington-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 1,
+      "M": 3,
+      "L": 5,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "4196/817/378",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Mavi",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 74,
+    "model": "ada-harrington-ceket",
+    "ad": "Ada Harrington Ceket",
+    "fiyat": 1649,
+    "kategori": "ceket",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ada-harrington-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=ada-harrington-ceket+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ada-harrington-ceket+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ada-harrington-ceket+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ada-harrington-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 3,
+      "M": 4,
+      "L": 5,
+      "XL": 2
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "4196/992/270",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 75,
+    "model": "ada-harrington-ceket",
+    "ad": "Ada Harrington Ceket",
+    "fiyat": 1649,
+    "kategori": "ceket",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/e8a0b4/222222?text=ada-harrington-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/e8a0b4/222222?text=ada-harrington-ceket+1",
+      "https://placehold.co/600x900/e8a0b4/222222?text=ada-harrington-ceket+2",
+      "https://placehold.co/600x900/e8a0b4/222222?text=ada-harrington-ceket+3",
+      "https://placehold.co/600x900/e8a0b4/222222?text=ada-harrington-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "4196/305/771",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Pembe",
+    "marka": "ardic-atolye"
+  },
+  {
+    "id": 76,
+    "model": "kiyi-sisme-mont",
+    "ad": "Kıyı Şişme Mont",
+    "fiyat": 1399,
+    "kategori": "mont",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=kiyi-sisme-mont",
+    "gorseller": [
+      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-sisme-mont+1",
+      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-sisme-mont+2",
+      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-sisme-mont+3",
+      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-sisme-mont+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 6,
+      "S": 6,
+      "M": 2,
+      "L": 6,
+      "XL": 6
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "9730/968/644",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 naylon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bej",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 77,
+    "model": "kiyi-sisme-mont",
+    "ad": "Kıyı Şişme Mont",
+    "fiyat": 1399,
+    "kategori": "mont",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/111111/ffffff?text=kiyi-sisme-mont",
+    "gorseller": [
+      "https://placehold.co/600x900/111111/ffffff?text=kiyi-sisme-mont+1",
+      "https://placehold.co/600x900/111111/ffffff?text=kiyi-sisme-mont+2",
+      "https://placehold.co/600x900/111111/ffffff?text=kiyi-sisme-mont+3",
+      "https://placehold.co/600x900/111111/ffffff?text=kiyi-sisme-mont+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 1,
+      "S": 3,
+      "M": 5,
+      "L": 0,
+      "XL": 2
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "9730/227/866",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 naylon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Siyah",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 78,
+    "model": "ada-skinny-jean",
+    "ad": "Ada Skinny Jean",
+    "fiyat": 899,
+    "kategori": "jean",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=ada-skinny-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/1f2a44/ffffff?text=ada-skinny-jean+1",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=ada-skinny-jean+2",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=ada-skinny-jean+3",
+      "https://placehold.co/600x900/1f2a44/ffffff?text=ada-skinny-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 0,
+      "36": 3,
+      "38": 1,
+      "40": 6,
+      "42": 3,
+      "44": 0
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "1813/144/610",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Lacivert",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 79,
+    "model": "ada-skinny-jean",
+    "ad": "Ada Skinny Jean",
+    "fiyat": 899,
+    "kategori": "jean",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=ada-skinny-jean",
+    "gorseller": [
+      "https://placehold.co/600x900/cdb89a/222222?text=ada-skinny-jean+1",
+      "https://placehold.co/600x900/cdb89a/222222?text=ada-skinny-jean+2",
+      "https://placehold.co/600x900/cdb89a/222222?text=ada-skinny-jean+3",
+      "https://placehold.co/600x900/cdb89a/222222?text=ada-skinny-jean+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 1,
+      "36": 5,
+      "38": 6,
+      "40": 3,
+      "42": 2,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "1813/371/964",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%98 pamuk, %2 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Bej",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 80,
+    "model": "ruzgar-kargo-pantolon",
+    "ad": "Rüzgar Kargo Pantolon",
+    "fiyat": 1149,
+    "kategori": "pantolon",
+    "cinsiyet": "erkek",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=ruzgar-kargo-pantolon",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-kargo-pantolon+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-kargo-pantolon+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-kargo-pantolon+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-kargo-pantolon+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 6,
+      "36": 0,
+      "38": 3,
+      "40": 5,
+      "42": 0,
+      "44": 4
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "4382/205/600",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%70 viskon, %30 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Bordo",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 81,
+    "model": "ruzgar-kargo-pantolon",
+    "ad": "Rüzgar Kargo Pantolon",
+    "fiyat": 1149,
+    "kategori": "pantolon",
+    "cinsiyet": "erkek",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=ruzgar-kargo-pantolon",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-kargo-pantolon+1",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-kargo-pantolon+2",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-kargo-pantolon+3",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-kargo-pantolon+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 6,
+      "36": 5,
+      "38": 6,
+      "40": 4,
+      "42": 3,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "4382/921/100",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%70 viskon, %30 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Gri",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 82,
+    "model": "ruzgar-kargo-pantolon",
+    "ad": "Rüzgar Kargo Pantolon",
+    "fiyat": 1149,
+    "kategori": "pantolon",
+    "cinsiyet": "erkek",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=ruzgar-kargo-pantolon",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-kargo-pantolon+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-kargo-pantolon+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-kargo-pantolon+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-kargo-pantolon+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 2,
+      "36": 6,
+      "38": 5,
+      "40": 4,
+      "42": 3,
+      "44": 2
+    },
+    "tukenBoylar": [],
+    "boylar": [
+      "Kısa",
+      "Normal",
+      "Uzun"
+    ],
+    "referans": "4382/199/292",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%70 viskon, %30 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Kahverengi",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 83,
+    "model": "ada-baggy-sort",
+    "ad": "Ada Baggy Şort",
+    "fiyat": 499,
+    "kategori": "sort",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=ada-baggy-sort",
+    "gorseller": [
+      "https://placehold.co/600x900/cdb89a/222222?text=ada-baggy-sort+1",
+      "https://placehold.co/600x900/cdb89a/222222?text=ada-baggy-sort+2",
+      "https://placehold.co/600x900/cdb89a/222222?text=ada-baggy-sort+3",
+      "https://placehold.co/600x900/cdb89a/222222?text=ada-baggy-sort+4"
+    ],
+    "bedenler": [
+      "34",
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "stok": {
+      "34": 0,
+      "36": 0,
+      "38": 0,
+      "40": 0,
+      "42": 0,
+      "44": 0
+    },
+    "tukenBoylar": [],
+    "referans": "9678/934/642",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "34": {
+        "Bel çevresi": 66,
+        "Basen çevresi": 90
+      },
+      "36": {
+        "Bel çevresi": 70,
+        "Basen çevresi": 94
+      },
+      "38": {
+        "Bel çevresi": 74,
+        "Basen çevresi": 98
+      },
+      "40": {
+        "Bel çevresi": 78,
+        "Basen çevresi": 102
+      },
+      "42": {
+        "Bel çevresi": 82,
+        "Basen çevresi": 106
+      },
+      "44": {
+        "Bel çevresi": 86,
+        "Basen çevresi": 110
+      }
+    },
+    "renk": "Bej",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 84,
+    "model": "sahil-mokasen-ayakkabi",
+    "ad": "Sahil Mokasen Ayakkabı",
+    "fiyat": 1389,
+    "eskiFiyat": 1899,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 2,
+      "39": 4,
+      "40": 6,
+      "41": 6,
+      "42": 4,
+      "43": 5,
+      "44": 3
+    },
+    "tukenBoylar": [],
+    "referans": "5874/485/427",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Bangladeş",
+    "renk": "Bordo",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 85,
+    "model": "sahil-mokasen-ayakkabi",
+    "ad": "Sahil Mokasen Ayakkabı",
+    "fiyat": 1389,
+    "eskiFiyat": 1899,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=sahil-mokasen-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/e8e0cf/222222?text=sahil-mokasen-ayakkabi+1",
+      "https://placehold.co/600x900/e8e0cf/222222?text=sahil-mokasen-ayakkabi+2",
+      "https://placehold.co/600x900/e8e0cf/222222?text=sahil-mokasen-ayakkabi+3",
+      "https://placehold.co/600x900/e8e0cf/222222?text=sahil-mokasen-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 2,
+      "39": 0,
+      "40": 0,
+      "41": 4,
+      "42": 0,
+      "43": 1,
+      "44": 0
+    },
+    "tukenBoylar": [],
+    "referans": "5874/416/730",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Ekru",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 86,
+    "model": "sahil-mokasen-ayakkabi",
+    "ad": "Sahil Mokasen Ayakkabı",
+    "fiyat": 1389,
+    "eskiFiyat": 1899,
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=sahil-mokasen-ayakkabi",
+    "gorseller": [
+      "https://placehold.co/600x900/cdb89a/222222?text=sahil-mokasen-ayakkabi+1",
+      "https://placehold.co/600x900/cdb89a/222222?text=sahil-mokasen-ayakkabi+2",
+      "https://placehold.co/600x900/cdb89a/222222?text=sahil-mokasen-ayakkabi+3",
+      "https://placehold.co/600x900/cdb89a/222222?text=sahil-mokasen-ayakkabi+4"
+    ],
+    "bedenler": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "stok": {
+      "38": 4,
+      "39": 2,
+      "40": 5,
+      "41": 2,
+      "42": 3,
+      "43": 1,
+      "44": 5
+    },
+    "tukenBoylar": [],
+    "referans": "5874/737/719",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 poliüretan"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Portekiz",
+    "renk": "Bej",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 87,
+    "model": "gece-sapka-aksesuar",
+    "ad": "Gece Şapka Aksesuar",
+    "fiyat": 199,
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=gece-sapka-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-sapka-aksesuar+1",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-sapka-aksesuar+2",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-sapka-aksesuar+3",
+      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-sapka-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 6
+    },
+    "tukenBoylar": [],
+    "referans": "6910/277/221",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 akrilik"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Kahverengi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 88,
+    "model": "gece-sapka-aksesuar",
+    "ad": "Gece Şapka Aksesuar",
+    "fiyat": 199,
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=gece-sapka-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-sapka-aksesuar+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-sapka-aksesuar+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-sapka-aksesuar+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=gece-sapka-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 4
+    },
+    "tukenBoylar": [],
+    "referans": "6910/127/696",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 akrilik"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Türkiye",
+    "renk": "Açık Mavi",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 89,
+    "model": "gece-sapka-aksesuar",
+    "ad": "Gece Şapka Aksesuar",
+    "fiyat": 199,
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=gece-sapka-aksesuar",
+    "gorseller": [
+      "https://placehold.co/600x900/f2f2f2/222222?text=gece-sapka-aksesuar+1",
+      "https://placehold.co/600x900/f2f2f2/222222?text=gece-sapka-aksesuar+2",
+      "https://placehold.co/600x900/f2f2f2/222222?text=gece-sapka-aksesuar+3",
+      "https://placehold.co/600x900/f2f2f2/222222?text=gece-sapka-aksesuar+4"
+    ],
+    "bedenler": [
+      "Tek Beden"
+    ],
+    "stok": {
+      "Tek Beden": 1
+    },
+    "tukenBoylar": [],
+    "referans": "6910/400/763",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 akrilik"
+      }
+    ],
+    "bakim": [],
+    "uretimYeri": "Bangladeş",
+    "renk": "Beyaz",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 90,
+    "model": "bulut-slim-tisort",
+    "ad": "Bulut Slim Tişört",
+    "fiyat": 449,
+    "kategori": "tisort",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=bulut-slim-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-slim-tisort+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-slim-tisort+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-slim-tisort+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-slim-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 2,
+      "M": 6,
+      "L": 6,
+      "XL": 5
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "4616/962/775",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%95 pamuk, %5 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bordo",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 91,
+    "model": "bulut-slim-tisort",
+    "ad": "Bulut Slim Tişört",
+    "fiyat": 449,
+    "kategori": "tisort",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=bulut-slim-tisort",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-slim-tisort+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-slim-tisort+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-slim-tisort+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-slim-tisort+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 4,
+      "S": 3,
+      "M": 6,
+      "L": 5,
+      "XL": 2
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "4616/101/820",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%95 pamuk, %5 elastan"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 92,
+    "model": "ada-fermuarli-sweatshirt",
+    "ad": "Ada Fermuarlı Sweatshirt",
+    "fiyat": 499,
+    "kategori": "sweatshirt",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/e8a0b4/222222?text=ada-fermuarli-sweatshirt",
+    "gorseller": [
+      "https://placehold.co/600x900/e8a0b4/222222?text=ada-fermuarli-sweatshirt+1",
+      "https://placehold.co/600x900/e8a0b4/222222?text=ada-fermuarli-sweatshirt+2",
+      "https://placehold.co/600x900/e8a0b4/222222?text=ada-fermuarli-sweatshirt+3",
+      "https://placehold.co/600x900/e8a0b4/222222?text=ada-fermuarli-sweatshirt+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 2,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "5011/951/278",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%80 pamuk, %20 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Pembe",
+    "marka": "yesil-vadi"
+  },
+  {
+    "id": 93,
+    "model": "kiyi-keten-etkili-gomlek",
+    "ad": "Kıyı Keten Etkili Gömlek",
+    "fiyat": 699,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek+1",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek+2",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek+3",
+      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 0,
+      "M": 0,
+      "L": 0,
+      "XL": 0
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "5628/171/182",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%55 keten, %45 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Mavi",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 94,
+    "model": "kiyi-keten-etkili-gomlek",
+    "ad": "Kıyı Keten Etkili Gömlek",
+    "fiyat": 699,
+    "kategori": "gomlek",
+    "cinsiyet": "erkek",
+    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek",
+    "gorseller": [
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek+1",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek+2",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek+3",
+      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 5,
+      "M": 1,
+      "L": 6,
+      "XL": 4
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,88 m",
+    "referans": "5628/115/821",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%55 keten, %45 pamuk"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Bordo",
+    "marka": "kuzey-hatti"
+  },
+  {
+    "id": 95,
+    "model": "sehir-bomber-ceket",
+    "ad": "Şehir Bomber Ceket",
+    "fiyat": 1349,
+    "kategori": "ceket",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=sehir-bomber-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-bomber-ceket+1",
+      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-bomber-ceket+2",
+      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-bomber-ceket+3",
+      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-bomber-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 4,
+      "M": 1,
+      "L": 3,
+      "XL": 4
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "2576/302/656",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Gri",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 96,
+    "model": "sehir-bomber-ceket",
+    "ad": "Şehir Bomber Ceket",
+    "fiyat": 1349,
+    "kategori": "ceket",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=sehir-bomber-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=sehir-bomber-ceket+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=sehir-bomber-ceket+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=sehir-bomber-ceket+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=sehir-bomber-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 2,
+      "S": 1,
+      "M": 3,
+      "L": 4,
+      "XL": 6
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "2576/282/973",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 97,
+    "model": "sehir-bomber-ceket",
+    "ad": "Şehir Bomber Ceket",
+    "fiyat": 1349,
+    "kategori": "ceket",
+    "cinsiyet": "kadin",
+    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=sehir-bomber-ceket",
+    "gorseller": [
+      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-bomber-ceket+1",
+      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-bomber-ceket+2",
+      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-bomber-ceket+3",
+      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-bomber-ceket+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 3,
+      "S": 0,
+      "M": 1,
+      "L": 2,
+      "XL": 1
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "2576/874/875",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 polyester"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Portekiz",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Haki",
+    "marka": "gece-yarisi"
+  },
+  {
+    "id": 98,
+    "model": "ada-kaban-mont",
+    "ad": "Ada Kaban Mont",
+    "fiyat": 1349,
+    "kategori": "mont",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=ada-kaban-mont",
+    "gorseller": [
+      "https://placehold.co/600x900/9a9a9a/222222?text=ada-kaban-mont+1",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ada-kaban-mont+2",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ada-kaban-mont+3",
+      "https://placehold.co/600x900/9a9a9a/222222?text=ada-kaban-mont+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 6,
+      "M": 1,
+      "L": 2,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "9188/520/266",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 naylon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Bangladeş",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Gri",
+    "marka": "tasra-denim"
+  },
+  {
+    "id": 99,
+    "model": "ada-kaban-mont",
+    "ad": "Ada Kaban Mont",
+    "fiyat": 1349,
+    "kategori": "mont",
+    "cinsiyet": "kadin",
+    "yeni": true,
+    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ada-kaban-mont",
+    "gorseller": [
+      "https://placehold.co/600x900/9dbfe0/222222?text=ada-kaban-mont+1",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ada-kaban-mont+2",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ada-kaban-mont+3",
+      "https://placehold.co/600x900/9dbfe0/222222?text=ada-kaban-mont+4"
+    ],
+    "bedenler": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stok": {
+      "XS": 0,
+      "S": 3,
+      "M": 1,
+      "L": 0,
+      "XL": 3
+    },
+    "tukenBoylar": [],
+    "modelBoyu": "1,76 m",
+    "referans": "9188/749/156",
+    "bilesim": [
+      {
+        "bolum": "DIŞ",
+        "icerik": "%100 naylon"
+      }
+    ],
+    "bakim": [
+      {
+        "ikon": "yika",
+        "metin": "40°C'de hassas programda makinede yıkama"
+      },
+      {
+        "ikon": "agartma",
+        "metin": "Ağartıcı kullanma"
+      },
+      {
+        "ikon": "utu",
+        "metin": "En fazla 150°C'de ütüleme"
+      },
+      {
+        "ikon": "kurutma",
+        "metin": "Kurutma makinesinde kurutma"
+      },
+      {
+        "ikon": "kuru",
+        "metin": "Kuru temizleme yapılabilir"
+      }
+    ],
+    "uretimYeri": "Türkiye",
+    "olculer": {
+      "XS": {
+        "Göğüs çevresi": 84,
+        "Bel çevresi": 70
+      },
+      "S": {
+        "Göğüs çevresi": 88,
+        "Bel çevresi": 74
+      },
+      "M": {
+        "Göğüs çevresi": 92,
+        "Bel çevresi": 78
+      },
+      "L": {
+        "Göğüs çevresi": 96,
+        "Bel çevresi": 82
+      },
+      "XL": {
+        "Göğüs çevresi": 100,
+        "Bel çevresi": 86
+      }
+    },
+    "renk": "Açık Mavi",
+    "marka": "tasra-denim"
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "tisort",
+    "ad": "Tişört",
+    "cinsiyetler": [
+      "kadin",
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=tisort",
+    "urunSayisi": 11
+  },
+  {
+    "slug": "sweatshirt",
+    "ad": "Sweatshirt",
+    "cinsiyetler": [
+      "kadin",
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=sweatshirt",
+    "urunSayisi": 11
+  },
+  {
+    "slug": "gomlek",
+    "ad": "Gömlek",
+    "cinsiyetler": [
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=gomlek",
+    "urunSayisi": 11
+  },
+  {
+    "slug": "ceket",
+    "ad": "Ceket",
+    "cinsiyetler": [
+      "kadin",
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=ceket",
+    "urunSayisi": 16
+  },
+  {
+    "slug": "mont",
+    "ad": "Mont",
+    "cinsiyetler": [
+      "kadin",
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=mont",
+    "urunSayisi": 7
+  },
+  {
+    "slug": "jean",
+    "ad": "Jean",
+    "cinsiyetler": [
+      "kadin",
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=jean",
+    "urunSayisi": 11
+  },
+  {
+    "slug": "pantolon",
+    "ad": "Pantolon",
+    "cinsiyetler": [
+      "kadin",
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=pantolon",
+    "urunSayisi": 6
+  },
+  {
+    "slug": "sort",
+    "ad": "Şort",
+    "cinsiyetler": [
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=sort",
+    "urunSayisi": 6
+  },
+  {
+    "slug": "ayakkabi",
+    "ad": "Ayakkabı",
+    "cinsiyetler": [
+      "kadin",
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=ayakkabi",
+    "urunSayisi": 12
+  },
+  {
+    "slug": "aksesuar",
+    "ad": "Aksesuar",
+    "cinsiyetler": [
+      "kadin",
+      "erkek"
+    ],
+    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=aksesuar",
+    "urunSayisi": 9
+  }
+]

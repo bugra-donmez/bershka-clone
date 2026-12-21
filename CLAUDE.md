@@ -1,4 +1,4 @@
-ho# Bershka Klon Projesi
+# Bershka Klon Projesi
 
 Hocanın gereksinimleri GEREKSINIMLER.md içindedir ve geçerlidir. CLAUDE.md ile çelişirse belgeye uyulur. Faz raporunda ilgili madde numaraları (S3, P24 gibi) yazılır.
 
@@ -9,7 +9,7 @@ Bershka e-ticaret sitesinin ders projesi olarak yapılan, görünümü ve akış
 - Nuxt 3 (future.compatibilityVersion: 4 ile app/ dizin yapısı; `package.json`: `nuxt ^3.21.11`), TypeScript, Vue 3 (`<script setup>`). Hocanın belgesi Nuxt 3 ister; kaynak dosyalar `app/` altındadır. Kök `tsconfig.json` Nuxt 3 biçimindedir (`extends ./.nuxt/tsconfig.json`).
 - Durum yönetimi: Pinia + pinia-plugin-persistedstate
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
-- Sunucu tarafı: şu an Nuxt `server/api` (Nitro) ve Firestore. Hedef: PDF'e göre Express + yerel JSON (`server-api/`).
+- Sunucu tarafı: site şu an Nuxt `server/api` (Nitro) ve Firestore ile çalışır. Ayrıca `server-api/` altında ayrı çalışan Express 5 + TypeScript API vardır (yerel JSON, `npm run api`, port `API_PORT`, varsayılan 3001); site henüz ona bağlı değil (Faz E1).
 - Stil: düz CSS, bileşen başına `<style scoped>`. UI kütüphanesi kullanılmaz.
 - Font: Inter (Bershka'nın Whyte fontu lisanslıdır)
 - Görseller: placehold.co yer tutucuları ya da telifsiz görseller. Telifli görsel (Bershka'nınkiler dahil) kullanılmaz.
@@ -23,6 +23,7 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası
 - `npm run dev`: geliştirme sunucusu (`localhost:3000`)
 - `npx nuxi prepare`: Nuxt tiplerini ve bileşen listesini yeniler. Yeni dosya veya klasör eklendikten sonra çalıştırılır.
 - `npx nuxi typecheck`: tip denetimi
+- `npm run api`: Express API (`localhost:3001`). `npm run dev:tum`: Nuxt ve API birlikte. `npm run api:veri`: JSON verisini yeniden üretir. `npm run api:kontrol`: uç nokta denetimi. `npm run typecheck:api`: API tip denetimi.
 
 ## Klasör yapısı
 
@@ -33,7 +34,8 @@ Duyarlılık (mobil, tablet, masaüstü) kapsamdadır; yol haritasında sırası
 - `app/middleware`: `giris-gerekli` (hesap/*, odeme, siparis-alindi/[id]; girişsizi /giris'e yollar), `misafir` (giris, kayit; girişliyi /hesap'a yollar), `sepet-dolu` (odeme; boş sepetle /sepet'e yollar). Yalnızca tarayıcıda çalışır, store'dan yalnızca okur, oturum/sepet hazır olana kadar en çok 5 sn bekler.
 - `app/stores`: `kullanici`, `sepet`, `favori`, `siparis`, `odeme`, `adres`, `profil`, `arayuz`.
 - `app/composables`: `sepete-ekle`, `odeme-toplam`, `useUrunler` (`data`, `pending`, `error`, `refresh` döner), `useSayfaSeo` (başlık, açıklama, Open Graph; sayfalarda `useSeoMeta` doğrudan kullanılmaz), `useIstemciHazir` (hidrasyon), `useEscKapat`, `useSonsuzKaydirma`.
-- `app/types`: merkezi tipler (`atoms`, `filtre`, `urun`).
+- `app/types`: merkezi tipler (`atoms`, `filtre`, `urun`, `katalog`, `api`).
+- `server-api`: Express API. `src/` (`app.ts` içinde `createApp()`, `index.ts` yalnızca dinler, `veri.ts`, `sorgu.ts`, `hata.ts`), `data/*.json` (üretilmiş veri, commit edilir), `scripts/veri-uret.ts` (deterministik üretim), `scripts/kontrol.ts` (kendi başlatıp kapanan uç nokta denetimi), ayrı `tsconfig.json`.
 - `app/utils`: yardımcılar (`fiyat`, `arama`, `menu`, `alt-sekmeler`, `olcu`, `renk`, `kart`, `teslimat`, `sehirler`, `oneri`, `stok`, `tohum-veri`, `hazir-bekle`: middleware'lerin ortak bekleme yardımcısı).
 - `app/assets/css/main.css`: global tasarım değişkenleri.
 - `server/api/urunler`, `server/utils`: ürün uç noktaları ve sunucuda Firestore okuması.
@@ -136,6 +138,8 @@ Koleksiyonlar: `sepetler`, `favoriler`, `adresler`, `profiller` (doküman adı k
 
 Tamamlananlar: giriş ve kayıt paneli, parola sıfırlama, arama katmanı, menü paneli, sepete eklendi paneli, ürün kartı, kategori sayfası (alt sekmeler, filtre, sonsuz kaydırma, görünüm düğmesi), ürün detay sayfası (galeri, beden kılavuzu, boylar, stok balonu, mağaza penceresi, bilgi panelleri), Firestore'a bağlı sepet, favori ve sipariş, ödeme akışı, sipariş alındı sayfası, hesap sayfaları, footer, ana sayfa, toplu iade.
 
+Faz E1: `server-api/` altında bağımsız Express API var (12 GET uç noktası, filtre/sıralama/sayfalama, CORS yalnız `http://localhost:3000`, `{ hata: { kod, mesaj } }` hata biçimi; 100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza). Site hâlâ Nitro + Firestore kullanıyor, API'ye bağlanmadı.
+
 Ürünler Firestore'daki `urunler` koleksiyonundan okunuyor (şimdilik 2 doküman: erkek Oversize Ceket id 1, kadın Crop Sweatshirt id 164). Stok beden → adet haritası olarak tutuluyor. `siparisVer` Firestore transaction'ı ile stok kontrol edip düşüyor ve siparişi aynı işlemde yazıyor. Tükenmiş ürün (tüm bedenler 0) kartta TÜKENDİ gösteriyor, ürün sayfasında GELİNCE HABER VER çıkıyor. Ürün yoksa ana sayfadaki "yeni gelenler" şeridi çizilmiyor.
 
 Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tamamını iade eder, stoğu geri yazar ve siparişi "İade edildi" yapar. Yalnızca "Hazırlanıyor" sipariş iade edilebilir (aksi hâlde `IadeYapilamaz`). Arayüz: `hesap/siparislerim`, `siparis-alindi/[id]`, `hesap/iadeler`. `firestore.rules` Firebase'e yayınlanmadıkça iade çalışmaz.
@@ -156,7 +160,7 @@ Sırayla:
 1. [x] **Atomic Design:** tamamlandı (şu an 16 atom, 18 molekül, 32 organizma, 4 layout). Faz S1'de `BaseTextarea` 15., Faz N2d'de `BaseSpinner` 16. atom oldu.
 2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
 3. **Nuxt gereksinimleri:** [x] `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, `error.vue`, sayfa geçişi (Faz N2a tamam), 7 composable, Open Graph, hidrasyon düzeltmesi (Faz N2b tamam), 3 route middleware (Faz N2c tamam), yükleme/hata/boş durum ve `BaseSpinner` (Faz N2d tamam).
-4. **Veri katmanı:** PDF'e göre Express + yerel JSON yapılacak.
+4. **Veri katmanı:** [x] Faz E1: Express API ve yerel JSON hazır (12 GET uç noktası, 100 ürün/10 kategori/8 marka). [ ] Sonraki: sitenin `useUrunler` ve sayfalarını Express API'ye bağlamak (Firestore ürün okuması, Nitro uçları kalkacak mı karar gerekir).
 5. **Eksik sayfalar:** arama sonuçları, marka, kampanya, yorumlar, adreslerim, hızlı önizleme, adres penceresi.
 6. **Responsive:** mobil, tablet, masaüstü.
 7. **Bershka'ya görsel yaklaştırma:** font, yazı boyutları, boşluklar ve renkler (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Görseller yer tutucu ya da telifsizdir; telifli görsel kullanılmaz.

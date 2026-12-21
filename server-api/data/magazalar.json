@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "ad": "Örnek Çarşı Mağazası",
+    "sehir": "İstanbul",
+    "ilce": "Kadıköy",
+    "adres": "Deneme Mah. Örnek Cad. No:1",
+    "telefon": "0 (212) 555 01 01",
+    "saatler": "10:00 - 22:00"
+  },
+  {
+    "id": 2,
+    "ad": "Deneme AVM Mağazası",
+    "sehir": "İstanbul",
+    "ilce": "Beşiktaş",
+    "adres": "Test Mah. Yapay Sok. No:2",
+    "telefon": "0 (212) 555 01 02",
+    "saatler": "10:00 - 22:00"
+  },
+  {
+    "id": 3,
+    "ad": "Kurgu Meydan Mağazası",
+    "sehir": "Ankara",
+    "ilce": "Çankaya",
+    "adres": "Hayali Mah. Kurgu Cad. No:3",
+    "telefon": "0 (312) 555 01 03",
+    "saatler": "10:00 - 21:30"
+  },
+  {
+    "id": 4,
+    "ad": "Örnek Park Mağazası",
+    "sehir": "İzmir",
+    "ilce": "Konak",
+    "adres": "Sahte Mah. Park Sok. No:4",
+    "telefon": "0 (232) 555 01 04",
+    "saatler": "10:00 - 22:00"
+  },
+  {
+    "id": 5,
+    "ad": "Deneme Çarşı Mağazası",
+    "sehir": "Bursa",
+    "ilce": "Nilüfer",
+    "adres": "Taslak Mah. Deneme Cad. No:5",
+    "telefon": "0 (224) 555 01 05",
+    "saatler": "10:00 - 21:00"
+  },
+  {
+    "id": 6,
+    "ad": "Kurgu AVM Mağazası",
+    "sehir": "Antalya",
+    "ilce": "Muratpaşa",
+    "adres": "Yapay Mah. Kurgu Sok. No:6",
+    "telefon": "0 (242) 555 01 06",
+    "saatler": "10:00 - 22:00"
+  },
+  {
+    "id": 7,
+    "ad": "Örnek Meydan Mağazası",
+    "sehir": "Adana",
+    "ilce": "Seyhan",
+    "adres": "Hayali Mah. Örnek Cad. No:7",
+    "telefon": "0 (322) 555 01 07",
+    "saatler": "10:00 - 21:30"
+  },
+  {
+    "id": 8,
+    "ad": "Deneme Park Mağazası",
+    "sehir": "Konya",
+    "ilce": "Selçuklu",
+    "adres": "Test Mah. Sahte Cad. No:8",
+    "telefon": "0 (332) 555 01 08",
+    "saatler": "10:00 - 21:00"
+  }
+]

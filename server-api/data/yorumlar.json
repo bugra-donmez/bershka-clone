@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "urunId": 1,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Deniz A.",
+    "tarih": "2026-12-03"
+  },
+  {
+    "id": 2,
+    "urunId": 164,
+    "puan": 5,
+    "baslik": "Günlük favorim",
+    "metin": "Her gün giyebileceğim bir parça. Yıkamada şekil bozmadı.",
+    "yazar": "Ada R.",
+    "tarih": "2026-03-23"
+  },
+  {
+    "id": 3,
+    "urunId": 28,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Ege T.",
+    "tarih": "2026-01-25"
+  },
+  {
+    "id": 4,
+    "urunId": 55,
+    "puan": 2,
+    "baslik": "Beklentimi karşılamadı",
+    "metin": "Rengi fotoğraftakinden biraz farklı geldi, kalıp da dar.",
+    "yazar": "Zeynep B.",
+    "tarih": "2026-09-02"
+  },
+  {
+    "id": 5,
+    "urunId": 47,
+    "puan": 2,
+    "baslik": "Beklentimi karşılamadı",
+    "metin": "Rengi fotoğraftakinden biraz farklı geldi, kalıp da dar.",
+    "yazar": "Elif S.",
+    "tarih": "2026-08-20"
+  },
+  {
+    "id": 6,
+    "urunId": 52,
+    "puan": 5,
+    "baslik": "Tam bedenim",
+    "metin": "Bedeni tam oldu, rengi görseldeki gibi geldi.",
+    "yazar": "Zeynep B.",
+    "tarih": "2026-08-06"
+  },
+  {
+    "id": 7,
+    "urunId": 98,
+    "puan": 4,
+    "baslik": "Fiyatına göre iyi",
+    "metin": "Fiyatına göre gayet iyi. Dikişleri sağlam görünüyor.",
+    "yazar": "Ada R.",
+    "tarih": "2026-10-17"
+  },
+  {
+    "id": 8,
+    "urunId": 74,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Ege T.",
+    "tarih": "2026-12-28"
+  },
+  {
+    "id": 9,
+    "urunId": 89,
+    "puan": 5,
+    "baslik": "Günlük favorim",
+    "metin": "Her gün giyebileceğim bir parça. Yıkamada şekil bozmadı.",
+    "yazar": "Ada R.",
+    "tarih": "2026-04-25"
+  },
+  {
+    "id": 10,
+    "urunId": 42,
+    "puan": 2,
+    "baslik": "Beklentimi karşılamadı",
+    "metin": "Rengi fotoğraftakinden biraz farklı geldi, kalıp da dar.",
+    "yazar": "Selin D.",
+    "tarih": "2026-05-07"
+  },
+  {
+    "id": 11,
+    "urunId": 58,
+    "puan": 5,
+    "baslik": "Günlük favorim",
+    "metin": "Her gün giyebileceğim bir parça. Yıkamada şekil bozmadı.",
+    "yazar": "Mert K.",
+    "tarih": "2026-01-02"
+  },
+  {
+    "id": 12,
+    "urunId": 23,
+    "puan": 1,
+    "baslik": "Olmamış",
+    "metin": "Bedeni küçük geldi, iade ettim.",
+    "yazar": "Elif S.",
+    "tarih": "2026-04-06"
+  },
+  {
+    "id": 13,
+    "urunId": 65,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Deniz A.",
+    "tarih": "2026-09-05"
+  },
+  {
+    "id": 14,
+    "urunId": 40,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Ege T.",
+    "tarih": "2026-07-25"
+  },
+  {
+    "id": 15,
+    "urunId": 19,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Deniz A.",
+    "tarih": "2026-10-23"
+  },
+  {
+    "id": 16,
+    "urunId": 27,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Can Y.",
+    "tarih": "2026-08-20"
+  },
+  {
+    "id": 17,
+    "urunId": 86,
+    "puan": 5,
+    "baslik": "Çok memnun kaldım",
+    "metin": "Kumaşı kaliteli, kalıbı tam beklediğim gibi. Tekrar alırım.",
+    "yazar": "Elif S.",
+    "tarih": "2026-01-06"
+  },
+  {
+    "id": 18,
+    "urunId": 93,
+    "puan": 2,
+    "baslik": "Beklentimi karşılamadı",
+    "metin": "Rengi fotoğraftakinden biraz farklı geldi, kalıp da dar.",
+    "yazar": "Selin D.",
+    "tarih": "2026-08-07"
+  },
+  {
+    "id": 19,
+    "urunId": 84,
+    "puan": 5,
+    "baslik": "Günlük favorim",
+    "metin": "Her gün giyebileceğim bir parça. Yıkamada şekil bozmadı.",
+    "yazar": "Kaan M.",
+    "tarih": "2026-05-13"
+  },
+  {
+    "id": 20,
+    "urunId": 50,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Elif S.",
+    "tarih": "2026-03-22"
+  },
+  {
+    "id": 21,
+    "urunId": 38,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Kaan M.",
+    "tarih": "2026-05-10"
+  },
+  {
+    "id": 22,
+    "urunId": 99,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Can Y.",
+    "tarih": "2026-02-27"
+  },
+  {
+    "id": 23,
+    "urunId": 56,
+    "puan": 5,
+    "baslik": "Günlük favorim",
+    "metin": "Her gün giyebileceğim bir parça. Yıkamada şekil bozmadı.",
+    "yazar": "Selin D.",
+    "tarih": "2026-04-28"
+  },
+  {
+    "id": 24,
+    "urunId": 37,
+    "puan": 5,
+    "baslik": "Günlük favorim",
+    "metin": "Her gün giyebileceğim bir parça. Yıkamada şekil bozmadı.",
+    "yazar": "Elif S.",
+    "tarih": "2026-04-15"
+  },
+  {
+    "id": 25,
+    "urunId": 1,
+    "puan": 1,
+    "baslik": "Olmamış",
+    "metin": "Bedeni küçük geldi, iade ettim.",
+    "yazar": "Selin D.",
+    "tarih": "2026-04-14"
+  },
+  {
+    "id": 26,
+    "urunId": 164,
+    "puan": 5,
+    "baslik": "Çok memnun kaldım",
+    "metin": "Kumaşı kaliteli, kalıbı tam beklediğim gibi. Tekrar alırım.",
+    "yazar": "Barış C.",
+    "tarih": "2026-01-21"
+  },
+  {
+    "id": 27,
+    "urunId": 28,
+    "puan": 5,
+    "baslik": "Tam bedenim",
+    "metin": "Bedeni tam oldu, rengi görseldeki gibi geldi.",
+    "yazar": "Elif S.",
+    "tarih": "2026-09-12"
+  },
+  {
+    "id": 28,
+    "urunId": 55,
+    "puan": 5,
+    "baslik": "Günlük favorim",
+    "metin": "Her gün giyebileceğim bir parça. Yıkamada şekil bozmadı.",
+    "yazar": "Kaan M.",
+    "tarih": "2026-12-23"
+  },
+  {
+    "id": 29,
+    "urunId": 47,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Ege T.",
+    "tarih": "2026-07-25"
+  },
+  {
+    "id": 30,
+    "urunId": 52,
+    "puan": 5,
+    "baslik": "Tam bedenim",
+    "metin": "Bedeni tam oldu, rengi görseldeki gibi geldi.",
+    "yazar": "Ege T.",
+    "tarih": "2026-08-08"
+  },
+  {
+    "id": 31,
+    "urunId": 98,
+    "puan": 5,
+    "baslik": "Çok memnun kaldım",
+    "metin": "Kumaşı kaliteli, kalıbı tam beklediğim gibi. Tekrar alırım.",
+    "yazar": "Mert K.",
+    "tarih": "2026-05-16"
+  },
+  {
+    "id": 32,
+    "urunId": 74,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Mert K.",
+    "tarih": "2026-01-06"
+  },
+  {
+    "id": 33,
+    "urunId": 89,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Naz Ö.",
+    "tarih": "2026-11-26"
+  },
+  {
+    "id": 34,
+    "urunId": 42,
+    "puan": 5,
+    "baslik": "Tam bedenim",
+    "metin": "Bedeni tam oldu, rengi görseldeki gibi geldi.",
+    "yazar": "Kaan M.",
+    "tarih": "2026-10-06"
+  },
+  {
+    "id": 35,
+    "urunId": 58,
+    "puan": 4,
+    "baslik": "Fiyatına göre iyi",
+    "metin": "Fiyatına göre gayet iyi. Dikişleri sağlam görünüyor.",
+    "yazar": "Zeynep B.",
+    "tarih": "2026-08-03"
+  },
+  {
+    "id": 36,
+    "urunId": 23,
+    "puan": 5,
+    "baslik": "Çok memnun kaldım",
+    "metin": "Kumaşı kaliteli, kalıbı tam beklediğim gibi. Tekrar alırım.",
+    "yazar": "Selin D.",
+    "tarih": "2026-05-26"
+  },
+  {
+    "id": 37,
+    "urunId": 65,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Selin D.",
+    "tarih": "2026-03-24"
+  },
+  {
+    "id": 38,
+    "urunId": 40,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Selin D.",
+    "tarih": "2026-10-03"
+  },
+  {
+    "id": 39,
+    "urunId": 19,
+    "puan": 2,
+    "baslik": "Beklentimi karşılamadı",
+    "metin": "Rengi fotoğraftakinden biraz farklı geldi, kalıp da dar.",
+    "yazar": "Zeynep B.",
+    "tarih": "2026-04-12"
+  },
+  {
+    "id": 40,
+    "urunId": 27,
+    "puan": 5,
+    "baslik": "Çok memnun kaldım",
+    "metin": "Kumaşı kaliteli, kalıbı tam beklediğim gibi. Tekrar alırım.",
+    "yazar": "Ege T.",
+    "tarih": "2026-05-12"
+  },
+  {
+    "id": 41,
+    "urunId": 86,
+    "puan": 2,
+    "baslik": "Beklentimi karşılamadı",
+    "metin": "Rengi fotoğraftakinden biraz farklı geldi, kalıp da dar.",
+    "yazar": "Emre G.",
+    "tarih": "2026-01-12"
+  },
+  {
+    "id": 42,
+    "urunId": 93,
+    "puan": 5,
+    "baslik": "Çok memnun kaldım",
+    "metin": "Kumaşı kaliteli, kalıbı tam beklediğim gibi. Tekrar alırım.",
+    "yazar": "Mert K.",
+    "tarih": "2026-03-03"
+  },
+  {
+    "id": 43,
+    "urunId": 84,
+    "puan": 4,
+    "baslik": "Fiyatına göre iyi",
+    "metin": "Fiyatına göre gayet iyi. Dikişleri sağlam görünüyor.",
+    "yazar": "Naz Ö.",
+    "tarih": "2026-08-11"
+  },
+  {
+    "id": 44,
+    "urunId": 50,
+    "puan": 1,
+    "baslik": "Olmamış",
+    "metin": "Bedeni küçük geldi, iade ettim.",
+    "yazar": "Emre G.",
+    "tarih": "2026-02-01"
+  },
+  {
+    "id": 45,
+    "urunId": 38,
+    "puan": 4,
+    "baslik": "Fiyatına göre iyi",
+    "metin": "Fiyatına göre gayet iyi. Dikişleri sağlam görünüyor.",
+    "yazar": "Emre G.",
+    "tarih": "2026-05-06"
+  },
+  {
+    "id": 46,
+    "urunId": 99,
+    "puan": 5,
+    "baslik": "Günlük favorim",
+    "metin": "Her gün giyebileceğim bir parça. Yıkamada şekil bozmadı.",
+    "yazar": "Can Y.",
+    "tarih": "2026-06-20"
+  },
+  {
+    "id": 47,
+    "urunId": 56,
+    "puan": 1,
+    "baslik": "Olmamış",
+    "metin": "Bedeni küçük geldi, iade ettim.",
+    "yazar": "Emre G.",
+    "tarih": "2026-05-01"
+  },
+  {
+    "id": 48,
+    "urunId": 37,
+    "puan": 5,
+    "baslik": "Tam bedenim",
+    "metin": "Bedeni tam oldu, rengi görseldeki gibi geldi.",
+    "yazar": "Selin D.",
+    "tarih": "2026-04-06"
+  },
+  {
+    "id": 49,
+    "urunId": 1,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Zeynep B.",
+    "tarih": "2026-01-15"
+  },
+  {
+    "id": 50,
+    "urunId": 164,
+    "puan": 4,
+    "baslik": "Fiyatına göre iyi",
+    "metin": "Fiyatına göre gayet iyi. Dikişleri sağlam görünüyor.",
+    "yazar": "Naz Ö.",
+    "tarih": "2026-10-26"
+  },
+  {
+    "id": 51,
+    "urunId": 28,
+    "puan": 5,
+    "baslik": "Tam bedenim",
+    "metin": "Bedeni tam oldu, rengi görseldeki gibi geldi.",
+    "yazar": "Deniz A.",
+    "tarih": "2026-11-25"
+  },
+  {
+    "id": 52,
+    "urunId": 55,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Deniz A.",
+    "tarih": "2026-05-27"
+  },
+  {
+    "id": 53,
+    "urunId": 47,
+    "puan": 4,
+    "baslik": "Fiyatına göre iyi",
+    "metin": "Fiyatına göre gayet iyi. Dikişleri sağlam görünüyor.",
+    "yazar": "Deniz A.",
+    "tarih": "2026-05-04"
+  },
+  {
+    "id": 54,
+    "urunId": 52,
+    "puan": 4,
+    "baslik": "Fiyatına göre iyi",
+    "metin": "Fiyatına göre gayet iyi. Dikişleri sağlam görünüyor.",
+    "yazar": "Mert K.",
+    "tarih": "2026-02-25"
+  },
+  {
+    "id": 55,
+    "urunId": 98,
+    "puan": 5,
+    "baslik": "Çok memnun kaldım",
+    "metin": "Kumaşı kaliteli, kalıbı tam beklediğim gibi. Tekrar alırım.",
+    "yazar": "Ada R.",
+    "tarih": "2026-04-10"
+  },
+  {
+    "id": 56,
+    "urunId": 74,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Selin D.",
+    "tarih": "2026-01-16"
+  },
+  {
+    "id": 57,
+    "urunId": 89,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Deniz A.",
+    "tarih": "2026-07-09"
+  },
+  {
+    "id": 58,
+    "urunId": 42,
+    "puan": 4,
+    "baslik": "Güzel ama biraz bol",
+    "metin": "Genel olarak güzel, kalıbı beklediğimden biraz bol. Bir beden küçüğünü alabilirsiniz.",
+    "yazar": "Deniz A.",
+    "tarih": "2026-03-14"
+  },
+  {
+    "id": 59,
+    "urunId": 58,
+    "puan": 3,
+    "baslik": "Idare eder",
+    "metin": "Kumaşı biraz ince geldi ama günlük kullanım için yeterli.",
+    "yazar": "Ada R.",
+    "tarih": "2026-06-04"
+  },
+  {
+    "id": 60,
+    "urunId": 23,
+    "puan": 5,
+    "baslik": "Tam bedenim",
+    "metin": "Bedeni tam oldu, rengi görseldeki gibi geldi.",
+    "yazar": "Barış C.",
+    "tarih": "2026-12-15"
+  }
+]

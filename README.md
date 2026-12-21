@@ -126,6 +126,37 @@ Tip denetimi:
 npx nuxi typecheck
 ```
 
+## API
+
+`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site şimdilik Nitro + Firestore kullanmaya devam eder, API'ye bağlı değildir.
+
+```bash
+npm run api        # API: http://localhost:3001/api
+npm run dev:tum    # Nuxt (3000) ve API (3001) birlikte
+npm run api:veri   # JSON verisini yeniden üretir (deterministik)
+npm run api:kontrol  # API'yi kendisi başlatıp 12 uç noktayı dener
+npm run typecheck:api
+```
+
+Port `API_PORT` ortam değişkeniyle değişir (varsayılan 3001, `.env.example` içinde). CORS yalnızca `http://localhost:3000` için açıktır.
+
+| Yol | Açıklama |
+|---|---|
+| `GET /api/saglik` | Sağlık denetimi |
+| `GET /api/urunler` | Filtre: `cinsiyet`, `kategori`, `marka`, `renk`, `beden`, `minFiyat`, `maxFiyat`, `indirimli`. Sıralama: `siralama=yeni\|fiyat-artan\|fiyat-azalan\|ad`. Sayfalama: `sayfa`, `sayfaBoyutu` (en çok 100) |
+| `GET /api/urunler/:id` | Ürün detayı |
+| `GET /api/urunler/:id/benzer` | Aynı kategoriden en çok 8 benzer ürün |
+| `GET /api/urunler/:id/yorumlar` | `siralama=en-yeni\|puan`, `sayfa`, `sayfaBoyutu` |
+| `GET /api/kategoriler` | Kategori listesi |
+| `GET /api/kategoriler/:slug` | Tek kategori |
+| `GET /api/markalar` | Marka listesi |
+| `GET /api/markalar/:slug` | Tek marka |
+| `GET /api/kampanyalar` | Kampanya listesi |
+| `GET /api/arama?q=` | Arama (`q` zorunlu), `sayfa`, `sayfaBoyutu` |
+| `GET /api/magazalar?sehir=` | Mağaza listesi, isteğe bağlı şehir süzgeci |
+
+Sayfalı yanıt: `{ veri, toplam, sayfa, sayfaBoyutu, toplamSayfa }`. Hata: `{ hata: { kod, mesaj } }` (geçersiz parametre 400 `GECERSIZ_ISTEK`, bulunamayan kaynak 404 `BULUNAMADI`, beklenmeyen 500 `SUNUCU_HATASI`). `kategori`, `marka`, `renk` ve `beden` virgülle birden çok değer alır.
+
 ## Test için
 
 Ödeme sayfasında deneme amacıyla `4242 4242 4242 4242` kart numarası kullanılabilir. Hiçbir ödeme alınmaz, kart bilgisi saklanmaz.

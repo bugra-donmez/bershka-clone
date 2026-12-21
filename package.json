@@ -7,10 +7,17 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "api": "tsx server-api/src/index.ts",
+    "api:veri": "tsx server-api/scripts/veri-uret.ts",
+    "api:kontrol": "tsx server-api/scripts/kontrol.ts",
+    "typecheck:api": "tsc -p server-api --noEmit",
+    "dev:tum": "concurrently -n nuxt,api -c cyan,green \"npm run dev\" \"npm run api\""
   },
   "dependencies": {
     "@pinia/nuxt": "^1.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
     "firebase": "^13.2.0",
     "nuxt": "^3.21.11",
     "pinia": "^4.1.0",
@@ -19,6 +26,10 @@
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
   }

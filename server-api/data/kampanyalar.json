@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "slug": "sezon-sonu",
+    "baslik": "Sezon sonu fırsatları",
+    "aciklama": "Seçili ürünlerde indirim.",
+    "gorsel": "https://placehold.co/1200x500/d62828/ffffff?text=sezon+sonu",
+    "baslangic": "2026-01-05",
+    "bitis": "2026-02-28"
+  },
+  {
+    "id": 2,
+    "slug": "yeni-sezon-kadin",
+    "baslik": "Yeni sezon kadın",
+    "aciklama": "Yeni gelen kadın parçaları.",
+    "gorsel": "https://placehold.co/1200x500/e8a0b4/222222?text=yeni+sezon+kadin",
+    "baslangic": "2026-03-01",
+    "bitis": "2026-05-31",
+    "cinsiyet": "kadin"
+  },
+  {
+    "id": 3,
+    "slug": "yeni-sezon-erkek",
+    "baslik": "Yeni sezon erkek",
+    "aciklama": "Yeni gelen erkek parçaları.",
+    "gorsel": "https://placehold.co/1200x500/1f2a44/ffffff?text=yeni+sezon+erkek",
+    "baslangic": "2026-03-01",
+    "bitis": "2026-05-31",
+    "cinsiyet": "erkek"
+  },
+  {
+    "id": 4,
+    "slug": "denim-haftasi",
+    "baslik": "Denim haftası",
+    "aciklama": "Jean ve denim ceketlerde özel fiyatlar.",
+    "gorsel": "https://placehold.co/1200x500/3b6ea8/ffffff?text=denim+haftasi",
+    "baslangic": "2026-06-01",
+    "bitis": "2026-06-14"
+  }
+]
