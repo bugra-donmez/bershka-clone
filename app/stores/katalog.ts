@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
+import { collection, getDocs } from 'firebase/firestore'
 import type { ApiHata, SayfaliYanit } from '~/types/api'
-import type { ApiUrun } from '~/types/katalog'
+import type { ApiUrun, StokHaritasi, StokKaydi } from '~/types/katalog'
 
 // API hata gövdesini ({ hata: { kod, mesaj } }) anlamlı Türkçe mesaja çevirir.
 function apiHatasiMesaji(e: unknown, varsayilan: string): string {
@@ -22,11 +23,29 @@ export const useKatalogStore = defineStore('katalog', {
     urunler: [] as ApiUrun[],
     yuklendi: false,
     yukleniyor: false,
-    hata: ''
+    hata: '',
+    // Firestore `stoklar/{urunId}` dokümanlarından gelen güncel stok (urun id → beden → adet).
+    // Yalnızca tarayıcıda, bileşen mount olduktan sonra dolar; kalıcı değildir.
+    stoklar: {} as Record<number, StokHaritasi>,
+    stoklarYuklendi: false,
+    stoklarYukleniyor: false
   }),
 
   getters: {
-    idyeGoreBul: state => (id: number): ApiUrun | undefined => state.urunler.find(u => u.id === id)
+    idyeGoreBul: state => (id: number): ApiUrun | undefined => state.urunler.find(u => u.id === id),
+
+    // Ürünün `stok` ve `tukenBedenler` alanlarını güncel stokla değiştirilmiş kopyasını verir.
+    // `stoklar/{id}` dokümanı yoksa (ya da henüz okunmadıysa) ürün olduğu gibi, başlangıç stoğuyla döner.
+    guncelStok: state => (urun: ApiUrun): ApiUrun => {
+      const stok = state.stoklar[urun.id]
+      if (!stok) return urun
+      return { ...urun, stok, tukenBedenler: urun.bedenler.filter(b => (stok[b] ?? 0) <= 0) }
+    },
+
+    // Tüm katalog, güncel stokla
+    guncelUrunler(): ApiUrun[] {
+      return this.urunler.map(u => this.guncelStok(u))
+    }
   },
 
   actions: {
@@ -67,6 +86,34 @@ export const useKatalogStore = defineStore('katalog', {
           : undefined
         throw createError({ statusCode: durum ?? 503, statusMessage: apiHatasiMesaji(e, 'Ürün yüklenemedi.') })
       }
+    },
+
+    // Firestore `stoklar` koleksiyonunu okur. YALNIZCA tarayıcıda çağrılır (onMounted); SSR çıktısı başlangıç stoğuyla kalır.
+    // Okunamazsa (ör. kurallar yayınlanmamış) sessizce başlangıç stoğuyla devam edilir.
+    async stoklariGetir(zorla = false): Promise<void> {
+      if (!import.meta.client) return
+      if (this.stoklarYukleniyor || (this.stoklarYuklendi && !zorla)) return
+      this.stoklarYukleniyor = true
+      try {
+        const { $db } = useNuxtApp()
+        const sonuc = await getDocs(collection($db, 'stoklar'))
+        const yeni: Record<number, StokHaritasi> = {}
+        for (const d of sonuc.docs) {
+          const veri = d.data() as Partial<StokKaydi>
+          if (veri.stok) yeni[Number(d.id)] = veri.stok
+        }
+        this.stoklar = yeni
+        this.stoklarYuklendi = true
+      } catch (e: unknown) {
+        console.warn('Stoklar okunamadı, başlangıç stoğu gösteriliyor.', e)
+      } finally {
+        this.stoklarYukleniyor = false
+      }
+    },
+
+    // Sipariş ya da iade sonrası bir ürünün stoğunu yerelde günceller
+    stokGuncelle(urunId: number, stok: StokHaritasi) {
+      this.stoklar = { ...this.stoklar, [urunId]: stok }
     },
 
     // Bir sonraki `tumunuGetir()` çağrısının API'ye gitmesi için önbelleği düşürür

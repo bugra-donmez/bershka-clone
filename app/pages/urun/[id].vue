@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import type { Urun } from '~/types/urun'
+import type { ApiUrun } from '~/types/katalog'
 import { olcuYaz } from '~/utils/olcu'
 
 const route = useRoute()
 
 const katalog = useKatalogStore()
-const { data: urun, pending, error, refresh } = await useAsyncData<Urun>(
+const { data: apiUrun, pending, error, refresh } = await useAsyncData<ApiUrun>(
   () => `urun-${route.params.id}`,
   () => katalog.birGetir(String(route.params.id)),
   { watch: [() => route.params.id] }
 )
+// Sayfa güncel stokla (Firestore `stoklar`) çizilir; doküman yoksa API'nin başlangıç stoğu geçerlidir
+const urun = computed(() => apiUrun.value ? katalog.guncelStok(apiUrun.value) : apiUrun.value)
+// Güncel stok yalnızca tarayıcıda, mount sonrası okunur (SSR çıktısı başlangıç stoğuyla aynı kalır)
+onMounted(() => { katalog.stoklariGetir() })
 const { data: tumUrunler } = await useUrunler()
 
 // Ürün yoksa (sunucu 404 döndü ya da boş yanıt) error.vue'ya düş. Ağ/sunucu hatasında sayfada "Tekrar dene" çıkar.

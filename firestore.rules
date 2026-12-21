@@ -31,6 +31,18 @@ service cloud.firestore {
                         || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stok']));
     }
 
+    // Stoklar: doküman adı ürün id'si, içerik { stok: { beden: adet } }.
+    // Okuma herkese açık. Yazma (sipariş ve iade transaction'ları dokümanı oluşturur/günceller):
+    // giriş yapmış kullanıcı, yalnızca `stok` alanı (map) içeren doküman. Silme yalnızca yönetici.
+    match /stoklar/{urunId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+                            && request.resource.data.keys().hasOnly(['stok'])
+                            && request.resource.data.stok is map;
+      allow delete: if request.auth != null
+                    && request.auth.uid == 'ROidNZeqNpc0OYWeIDNHiGQSLmr2';
+    }
+
     // Sepet: doküman adı kullanıcının uid'si
     match /sepetler/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;

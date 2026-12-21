@@ -31,13 +31,14 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 
 ## Ürün verisi
 
-Ürünler Firestore'daki `urunler` koleksiyonunda durur (doküman adı ürün id'si). Her renk ayrı bir kayıttır; boylar, beden stoğu, ölçü tablosu, bileşim gibi bilgiler kayıtta saklanır.
+Ürün kataloğu Express API'den gelir. Güncel stok Firestore'daki `stoklar` koleksiyonunda durur (doküman adı ürün id'si, içerik `{ stok: { beden: adet } }`). Doküman yoksa API'deki başlangıç stoğu geçerlidir; sipariş ve iade transaction'ları dokümanı gerektiğinde oluşturur. Firestore koleksiyonları: `sepetler`, `favoriler`, `adresler`, `profiller`, `siparisler`, `stoklar` (ve E3'te kalkacak eski `urunler`). Her renk ayrı bir kayıttır; boylar, ölçü tablosu, bileşim gibi bilgiler API kaydında saklanır.
 
 İlk ürünleri yazmak (ve iade testi için stoğu başa almak) için:
 
 1. `app/pages/admin/tohumla.vue` içindeki `ADMIN_UID` değerini kendi Firebase kullanıcı UID'inle değiştir.
 2. `firestore.rules` içindeki `ADMIN_UID` değerini de aynı UID ile değiştir ve kuralları Firebase konsolunda yayınla.
-3. Bu hesapla giriş yapıp `/admin/tohumla` sayfasını aç ve ürünleri yaz.
+3. Bu hesapla giriş yapıp `/admin/tohumla` sayfasını aç ve ürünleri yaz. "STOĞU BAŞA AL" düğmesi tüm ürünlerin `stoklar` dokümanını başlangıç stoğuyla yazar (API çalışıyor olmalı).
+4. **Kuralları yayınla:** `firestore.rules` içeriğini Firebase konsolunda Firestore → Rules sekmesine yapıştırıp yayınla. Yeni `stoklar` kuralı yayınlanmadıkça sipariş ve iade çalışmaz.
 
 `ADMIN_UID` yer tutucudur; gerçek UID'ini paylaşma.
 
@@ -130,7 +131,7 @@ npx nuxi typecheck
 
 ## API
 
-`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site ürünleri artık bu API'den `katalog` Pinia store'u ile okur. Sipariş ve iade stoğu hâlâ Firestore `urunler` koleksiyonunda tutulur (Nitro `server/api/urunler` uçları duruyor ama site kullanmıyor). API ürün yanıtlarındaki `stok` alanı başlangıç stoğudur.
+`server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site ürünleri artık bu API'den `katalog` Pinia store'u ile okur. Güncel stok (sipariş ve iade) Firestore `stoklar` koleksiyonunda tutulur (Nitro `server/api/urunler` uçları duruyor ama site kullanmıyor). API ürün yanıtlarındaki `stok` alanı başlangıç stoğudur.
 
 ```bash
 npm run api        # API: http://localhost:3001/api
@@ -165,7 +166,7 @@ Sayfalı yanıt: `{ veri, toplam, sayfa, sayfaBoyutu, toplamSayfa }`. Hata: `{ h
 
 ## Notlar
 
-- Ürünler Firestore'daki `urunler` koleksiyonundan okunur (`/api/urunler`).
+- Ürünler Express API'den (`/api/urunler`), güncel stok Firestore `stoklar` koleksiyonundan okunur.
 - Stok ve iade işlemleri tarayıcıdan yazılır (sunucu doğrulaması yok); ders projesi için kabul edildi.
 - Mobil uyum henüz yapılmadı (yol haritasında). Gerçek ödeme entegrasyonu kapsam dışıdır.
 

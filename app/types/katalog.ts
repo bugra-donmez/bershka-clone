@@ -2,7 +2,15 @@ import type { Urun } from './urun'
 
 // API'nin döndürdüğü ürün: Urun ile aynı şekil + marka slug'ı + BAŞLANGIÇ stok haritası (beden → adet).
 // Stok haritası yalnızca gösterim içindir; sipariş ve iade stoğu Firestore'da ayrıca tutulur.
-export type ApiUrun = Urun & { marka: string, stok: Record<string, number> }
+export type ApiUrun = Urun & { marka: string, stok: StokHaritasi }
+
+// beden → adet
+export type StokHaritasi = Record<string, number>
+
+// Firestore `stoklar/{urunId}` dokümanı
+export interface StokKaydi {
+  stok: StokHaritasi
+}
 
 // API'nin JSON dosyasında tuttuğu ürün kaydı. tukenBedenler, renkSayisi ve
 // kardesler kayda yazılmaz, okuma sırasında stoktan ve model alanından türetilir.

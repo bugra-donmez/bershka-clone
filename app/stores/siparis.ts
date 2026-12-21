@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { collection, doc, getDoc, getDocs, query, runTransaction, where } from 'firebase/firestore'
+import type { StokHaritasi, StokKaydi } from '~/types/katalog'
 import type { SepetKalemi } from '~/types/sepet'
 import type { Siparis, SiparisGirdisi, SiparisKalemi } from '~/types/siparis'
 
@@ -63,36 +64,48 @@ export const useSiparisStore = defineStore('siparis', {
         gruplar.set(k.urun.id, [...(gruplar.get(k.urun.id) ?? []), k])
       }
 
-      return await runTransaction($db, async (tx) => {
-        // 1) Önce tüm okumalar. Stok her zaman Firestore'daki güncel dokümandan gelir.
+      // Başlangıç stoğu katalogdadır (stoklar/{id} dokümanı yoksa kullanılır). Transaction'dan önce yüklenir.
+      const katalog = useKatalogStore()
+      await katalog.tumunuGetir()
+
+      const sonuc = await runTransaction($db, async (tx) => {
+        // 1) Önce tüm okumalar. Güncel stok stoklar/{id} dokümanındadır, yoksa katalogdaki başlangıç stoğu kullanılır.
         const okunanlar = await Promise.all(
           [...gruplar.entries()].map(async ([id, kalemler]) => {
-            const ref = doc($db, 'urunler', String(id))
-            return { ref, kalemler, snap: await tx.get(ref) }
+            const ref = doc($db, 'stoklar', String(id))
+            return { id, ref, kalemler, snap: await tx.get(ref) }
           })
         )
 
         // 2) Kontrol ve yeni stok haritaları. Burada hata fırlarsa hiçbir şey yazılmaz.
-        const guncellemeler = okunanlar.map(({ ref, kalemler, snap }) => {
-          const stok: Record<string, number> = { ...(snap.exists() ? snap.data().stok : {}) }
+        const guncellemeler = okunanlar.map(({ id, ref, kalemler, snap }) => {
+          const baslangic = katalog.idyeGoreBul(id)?.stok
+          const kaynak = snap.exists() ? (snap.data() as StokKaydi).stok : baslangic
+          if (!kaynak) throw new Error(`Ürün katalogda bulunamadı: ${kalemler[0]?.urun.ad ?? id}`)
+
+          const stok: StokHaritasi = { ...kaynak }
           for (const k of kalemler) {
             const mevcut = stok[k.beden] ?? 0
-            if (!snap.exists() || mevcut < k.adet) {
+            if (mevcut < k.adet) {
               throw new StokYetersiz(k.urun.id, k.urun.ad, k.beden)
             }
             stok[k.beden] = mevcut - k.adet
           }
-          return { ref, stok }
+          return { id, ref, stok }
         })
 
-        // 3) Yazmalar: stok haritası bütün olarak, sonra sipariş
+        // 3) Yazmalar: stok haritası bütün olarak (doküman yoksa oluşur), sonra sipariş
         for (const { ref, stok } of guncellemeler) {
-          tx.update(ref, { stok })
+          tx.set(ref, { stok })
         }
         const siparisRef = doc(collection($db, 'siparisler'))
         tx.set(siparisRef, veri)
-        return siparisRef.id
+        return { siparisId: siparisRef.id, guncellemeler }
       })
+
+      // Başarılı olunca yerel stok da güncellenir
+      for (const { id, stok } of sonuc.guncellemeler) katalog.stokGuncelle(id, stok)
+      return sonuc.siparisId
     },
 
     // Siparişin tamamını iade eder: stok geri yazılır, durum "İade edildi" olur
@@ -101,8 +114,12 @@ export const useSiparisStore = defineStore('siparis', {
       const kullanici = useKullaniciStore().kullanici
       if (!kullanici) throw new IadeYapilamaz(id, 'giriş yapılmamış')
 
-      await runTransaction($db, async (tx) => {
-        // 1) Önce tüm okumalar: sipariş, sonra siparişteki her ürün dokümanı (bir kez)
+      // Başlangıç stoğu katalogdadır (stoklar/{id} dokümanı yoksa ondan oluşturulur)
+      const katalog = useKatalogStore()
+      await katalog.tumunuGetir()
+
+      const geriYazilanlar = await runTransaction($db, async (tx) => {
+        // 1) Önce tüm okumalar: sipariş, sonra siparişteki her stok dokümanı (bir kez)
         const siparisRef = doc($db, 'siparisler', id)
         const siparisSnap = await tx.get(siparisRef)
         if (!siparisSnap.exists()) throw new IadeYapilamaz(id, 'sipariş bulunamadı')
@@ -118,22 +135,30 @@ export const useSiparisStore = defineStore('siparis', {
 
         const okunanlar = await Promise.all(
           [...gruplar.entries()].map(async ([urunId, kalemler]) => {
-            const ref = doc($db, 'urunler', String(urunId))
-            return { ref, kalemler, snap: await tx.get(ref) }
+            const ref = doc($db, 'stoklar', String(urunId))
+            return { urunId, ref, kalemler, snap: await tx.get(ref) }
           })
         )
 
-        // 2) Yazmalar. Silinmiş ürün dokümanı atlanır, iade yine tamamlanır.
-        for (const { ref, kalemler, snap } of okunanlar) {
-          if (!snap.exists()) continue
-          const stok: Record<string, number> = { ...(snap.data().stok ?? {}) }
+        // 2) Yazmalar. Doküman yoksa katalogdaki başlangıç stoğundan oluşturulur; katalogda da yoksa
+        // (silinmiş ürün) atlanır, iade yine tamamlanır.
+        const yazilanlar: Array<{ id: number, stok: StokHaritasi }> = []
+        for (const { urunId, ref, kalemler, snap } of okunanlar) {
+          const kaynak = snap.exists() ? (snap.data() as StokKaydi).stok : katalog.idyeGoreBul(urunId)?.stok
+          if (!kaynak) continue
+          const stok: StokHaritasi = { ...kaynak }
           for (const k of kalemler) {
             stok[k.beden] = (stok[k.beden] ?? 0) + k.adet
           }
-          tx.update(ref, { stok })
+          tx.set(ref, { stok })
+          yazilanlar.push({ id: urunId, stok })
         }
         tx.update(siparisRef, { durum: 'İade edildi', iadeTarihi: new Date().toISOString() })
+        return yazilanlar
       })
+
+      // Başarılı olunca yerel stok da güncellenir
+      for (const { id: urunId, stok } of geriYazilanlar) katalog.stokGuncelle(urunId, stok)
 
       // Yerel listeyi de güncelle
       const yerel = this.siparisler.find(s => s.id === id)
