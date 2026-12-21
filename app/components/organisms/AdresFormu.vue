@@ -136,7 +136,7 @@ function gonder() {
   flex: 1;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 767px) {
   .iki {
     grid-template-columns: 1fr;
   }

@@ -4,6 +4,7 @@
     <AccountPanel />
     <SearchOverlay />
     <MenuPanel />
+    <MobilMenu />
     <CartAddedPanel />
     <UrunOnizlemePenceresi />
     <MiniSepet />

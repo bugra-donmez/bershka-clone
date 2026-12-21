@@ -23,7 +23,9 @@ export const useArayuzStore = defineStore('arayuz', {
     silindi: null as SilinenOge | null,
     // Hızlı önizlemede açık ürünün id'si (kapalıysa null) ve mini sepetin durumu
     onizlemeUrunId: null as number | null,
-    miniSepet: false
+    miniSepet: false,
+    // Küçük ekran (1024px altı) hamburger menüsü
+    mobilMenuAcik: false
   }),
 
   actions: {
@@ -70,6 +72,12 @@ export const useArayuzStore = defineStore('arayuz', {
     },
     miniSepetKapat() {
       this.miniSepet = false
+    },
+    mobilMenuAc() {
+      this.mobilMenuAcik = true
+    },
+    mobilMenuKapat() {
+      this.mobilMenuAcik = false
     }
   }
 })

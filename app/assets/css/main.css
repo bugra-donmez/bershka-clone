@@ -89,8 +89,25 @@
   box-sizing: border-box;
 }
 
+/*
+  Ekran sınıfları (CSS değişkeni @media içinde kullanılamaz, değerler yazılır):
+    mobil    : @media (max-width: 767px)
+    tablet   : @media (min-width: 768px) and (max-width: 1023px)
+    masaüstü : @media (min-width: 1024px)
+  Hamburger menü ve küçük header 1023px ve altında (mobil + tablet) çalışır.
+*/
+
+/* Küçük ekranda header dokunma hedefi için 48px (masaüstünde 40px kalır) */
+@media (max-width: 1023px) {
+  :root {
+    --header-yukseklik: 48px;
+  }
+}
+
 body {
   margin: 0;
+  /* Yatay kaydırma çıkmasın; clip, sticky öğeleri bozmaz */
+  overflow-x: clip;
   font-family: var(--font-ana);
   font-size: var(--yazi-normal);
   color: var(--renk-ana);

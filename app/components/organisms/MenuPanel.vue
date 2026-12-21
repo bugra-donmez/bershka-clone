@@ -276,6 +276,13 @@ useEscKapat(() => arayuz.menuKapat())
   line-height: 26px;
 }
 
+/* Masaüstü menü paneli küçük ekranda yok; orada MobilMenu kullanılır */
+@media (max-width: 1023px) {
+  .kaplama {
+    display: none;
+  }
+}
+
 .menu-enter-active,
 .menu-leave-active {
   transition: opacity 0.15s;

@@ -15,6 +15,8 @@ const YOLLAR: Partial<Record<BaseIconAd, string>> = {
   'ok-asagi': 'M5 9l7 7 7-7',
   'ok-sol-ince': 'M15 5l-7 7 7 7',
   'ok-sag-ince': 'M9 5l7 7-7 7',
+  menu: 'M3 6h18M3 12h18M3 18h18',
+  favori: 'M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z',
 }
 </script>
 

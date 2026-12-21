@@ -60,7 +60,7 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 |---|---|
 | Atom (17) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseRating, BaseSelect, BaseSpinner, BaseTextarea |
 | Molekül (24) | AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
-| Organizma (40) | MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
+| Organizma (41) | MobilMenu, MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
 ### Bağımlılık kuralları
@@ -70,6 +70,21 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 - `layouts` yalnızca `AppShell` ve çerçeve organizmalarını (`AuthFrame`, `AccountShell`) yerleştirir. `default`, `auth` ve `account` aynı üst çerçeveyi `AppShell` ile paylaşır.
 - Renk, yazı ve boşluk değerleri `app/assets/css/main.css` içindeki CSS değişkenlerinden gelir.
 - Bileşen adları tüm klasörlerde benzersizdir.
+
+## Responsive
+
+Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
+
+| Sınıf | Aralık | Sorgu |
+|---|---|---|
+| Mobil | 767px ve altı | `@media (max-width: 767px)` |
+| Tablet | 768–1023px | `@media (min-width: 768px) and (max-width: 1023px)` |
+| Masaüstü | 1024px ve üstü | `@media (min-width: 1024px)` |
+
+- 1023px ve altında header'da hamburger düğmesi çıkar (`aria-label="Menüyü aç"`, `aria-expanded`, `aria-controls`); masaüstü menü ve `MenuPanel` gizlenir. Header'da logo, arama, favoriler ve sepet simgeleri kalır; header yüksekliği 48px olur.
+- `MobilMenu` organizması soldan açılan paneldir: KADIN ve ERKEK akordeonları (masaüstü menüyle aynı `KADIN_MENU` / `ERKEK_MENU` verisi ve bağlantıları), arama, hesap, favoriler ve sepet. `role="dialog"`, `aria-modal`, Esc, arka plana tıklama, odak tuzağı (`useDialogOdak`), rota değişince ve masaüstü genişliğine geçince kapanır. Açık/kapalı durumu `arayuz` store'unda (`mobilMenuAcik`).
+- Footer tablette iki, mobilde tek sütundur; dokunma hedefleri en az 44x44 px. `body` yatay kaydırma yapmaz.
+- Sayfaların duyarlılığı sonraki fazlardadır (R2, R3).
 
 ## Sayfa render stratejisi
 

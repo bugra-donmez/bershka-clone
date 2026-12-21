@@ -230,7 +230,7 @@ h2 {
   opacity: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .icerik {
     grid-template-columns: 1fr;
   }

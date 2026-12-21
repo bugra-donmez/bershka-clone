@@ -293,4 +293,93 @@ h3 {
   align-items: center;
   gap: 8px;
 }
+
+/* ---- Tablet: iki sütun ---- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ust {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--bosluk-xl);
+    padding: 40px var(--bosluk-l) var(--bosluk-l);
+  }
+
+  .yardim-kutu {
+    grid-column: 1 / -1;
+    max-width: none;
+    padding-right: 0;
+  }
+
+  .sosyal {
+    grid-column: 1 / -1;
+    margin-top: var(--bosluk-l);
+  }
+
+  .alt {
+    flex-wrap: wrap;
+    padding: var(--bosluk-l);
+  }
+}
+
+/* ---- Mobil: tek sütun, 44px dokunma hedefi ---- */
+@media (max-width: 767px) {
+  .ust {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--bosluk-xl) var(--bosluk-m) var(--bosluk-l);
+  }
+
+  .yardim-kutu {
+    max-width: none;
+    padding-right: 0;
+  }
+
+  h3 {
+    margin-bottom: var(--bosluk-m);
+  }
+
+  .kolon {
+    margin-top: var(--bosluk-l);
+  }
+
+  .kolon a {
+    min-height: 44px;
+    line-height: 44px;
+  }
+
+  .whatsapp {
+    min-height: 44px;
+  }
+
+  .sosyal {
+    grid-template-columns: repeat(4, 44px);
+    gap: var(--bosluk-12);
+    margin-top: var(--bosluk-l);
+  }
+
+  .sosyal a {
+    width: 44px;
+    height: 44px;
+  }
+
+  .alt {
+    flex-direction: column;
+    gap: var(--bosluk-l);
+    padding: var(--bosluk-l) var(--bosluk-m);
+  }
+
+  .yasal {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .yasal a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+
+  .sag {
+    flex-direction: column;
+    gap: var(--bosluk-12);
+  }
+}
 </style>

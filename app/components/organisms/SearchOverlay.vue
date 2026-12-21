@@ -86,9 +86,9 @@ function onizle(urunId: number) {
             KAPAT
           </button>
 
-          <AccountLink class="oge" :girisli="!!kullanici.kullanici" :ad="gorunenAd" @giris="girisAc" />
+          <AccountLink class="oge ikon-oge" :girisli="!!kullanici.kullanici" :ad="gorunenAd" @giris="girisAc" />
 
-          <CartLink class="oge" :adet="sepet.toplamAdet" @ac="sepetAc" />
+          <CartLink class="oge ikon-oge" :adet="sepet.toplamAdet" @ac="sepetAc" />
         </div>
       </div>
 
@@ -261,6 +261,68 @@ function onizle(urunId: number) {
 .grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
+}
+
+/* ---- Tablet ---- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---- Mobil + tablet: tam genişlik, taşmayan düzen ---- */
+@media (max-width: 1023px) {
+  .ust {
+    height: var(--header-yukseklik);
+    padding: 0 var(--bosluk-m);
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .sag {
+    gap: var(--bosluk-m);
+  }
+
+  .oge {
+    min-height: 44px;
+  }
+
+  .kutu {
+    margin: var(--bosluk-m) var(--bosluk-m) 0;
+  }
+
+  .oneriler {
+    margin: var(--bosluk-l) var(--bosluk-m) 0;
+  }
+
+  .sonuc-yok {
+    margin: var(--bosluk-xl) var(--bosluk-m);
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kutu input {
+    font-size: 20px;
+  }
+
+  .onerilen h2 {
+    margin: var(--bosluk-xl) 0 var(--bosluk-m);
+    font-size: 18px;
+  }
+
+  /* 320px'te hesap ve sepet yazıları sığmaz: yalnızca simge kalır */
+  .ikon-oge {
+    justify-content: center;
+    min-width: 44px;
+    gap: 0;
+    font-size: 0;
+  }
 }
 
 .arama-enter-active,

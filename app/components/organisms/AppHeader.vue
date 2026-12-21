@@ -43,6 +43,18 @@ const gorunenAd = computed(() => {
 
 <template>
   <header class="header">
+    <button
+      type="button"
+      class="hamburger"
+      aria-label="Menüyü aç"
+      aria-haspopup="dialog"
+      aria-controls="mobil-menu"
+      :aria-expanded="arayuz.mobilMenuAcik"
+      @click="arayuz.mobilMenuAc()"
+    >
+      <BaseIcon ad="menu" :boyut="24" />
+    </button>
+
     <NuxtLink to="/" class="logo">BERSHKA</NuxtLink>
 
     <nav class="menu">
@@ -57,10 +69,19 @@ const gorunenAd = computed(() => {
   </button>
 </nav>
 
-    <SearchTrigger v-if="!arayuz.menuPaneli" class="arama" @click="arayuz.aramaAc()" />
+    <SearchTrigger
+      v-if="!arayuz.menuPaneli"
+      class="arama"
+      aria-label="Burada ara"
+      @click="arayuz.aramaAc()"
+    />
 
     <div class="sag">
-      <AccountLink class="oge" :girisli="girisli" :ad="gorunenAd" @giris="arayuz.hesapAc()" />
+      <AccountLink class="oge hesap" :girisli="girisli" :ad="gorunenAd" @giris="arayuz.hesapAc()" />
+
+      <NuxtLink to="/favoriler" class="oge favori" aria-label="Favoriler">
+        <BaseIcon ad="favori" :boyut="24" :kalinlik="1.8" />
+      </NuxtLink>
 
       <CartLink class="oge" :adet="sepetAdedi" :acik="arayuz.miniSepet" @ac="arayuz.miniSepetAc()" />
     </div>
@@ -164,5 +185,74 @@ const gorunenAd = computed(() => {
 
 .oge:hover {
   opacity: 0.6;
+}
+
+/* Hamburger ve favori simgesi yalnızca küçük ekranda görünür */
+.hamburger,
+.favori {
+  display: none;
+}
+
+/* ---- Mobil + tablet (hamburger menü) ---- */
+@media (max-width: 1023px) {
+  .header {
+    padding: 0 var(--bosluk-s);
+  }
+
+  .hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--renk-ana);
+    cursor: pointer;
+  }
+
+  .logo {
+    margin-right: auto;
+    font-size: 22px;
+  }
+
+  .menu,
+  .hesap {
+    display: none;
+  }
+
+  /* Arama yalnızca simge; metin ekran okuyucu için aria-label'da */
+  .arama {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .arama :deep(span) {
+    display: none;
+  }
+
+  .sag {
+    gap: 0;
+    margin-left: 0;
+  }
+
+  /* Sepet düğmesinde yazı gizlenir, simge ve adet kalır */
+  .oge {
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    gap: 0;
+    font-size: 0;
+  }
+
+  .favori {
+    display: inline-flex;
+  }
 }
 </style>
