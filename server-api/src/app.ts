@@ -58,7 +58,8 @@ function aramaEslesir(urun: ApiUrun, markaAdi: string, aranan: string) {
 export function createApp(katalog: Katalog = katalogYukle()): Express {
   const app = express()
   app.disable('x-powered-by')
-  app.use(cors({ origin: ['http://localhost:3000'], methods: ['GET'] }))
+  // Yalnızca yerel kaynaklar, her porttan (3000 doluysa Nuxt başka porta geçer)
+  app.use(cors({ origin: /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/, methods: ['GET'] }))
 
   const api = express.Router()
 

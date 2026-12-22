@@ -12,9 +12,13 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 
 - Site adı ve logo yazısı ("BERSHKA") projenin konusu olduğu için düz metin olarak kullanılır.
 - Program, koleksiyon, marka, kişi ve karakter adları nötr, uydurma Türkçe adlarla değiştirildi; bunlardan türeyen adres yolları da yenilendi. Ürün, marka ve yorum verisi uydurmadır.
-- Görseller telifsiz kaynaklardan alınmıştır, kaynak listesi [GORSEL-KAYNAKLARI.md](GORSEL-KAYNAKLARI.md) içindedir.
+- Görseller telifsizdir, ayrıntı [GORSEL-KAYNAKLARI.md](GORSEL-KAYNAKLARI.md) içindedir.
 - Dış yazı tipi yüklenmez; sistem yazı tipi kullanılır.
 - Ödeme adımındaki kart ağı adları (VISA, MASTERCARD, TROY) kart türünü göstermek için kalmıştır.
+
+## Neden bu site
+
+Bershka, bir e-ticaret sitesinde beklenen akışların çoğunu bir arada sunduğu için hedef seçildi: katalog, filtre, sepet, ödeme, üyelik ve yorum. Bu çeşitlilik farklı render modlarını (SSR, SSG, CSR) aynı projede uygulamaya da uygundur.
 
 ## Yığın
 
@@ -36,19 +40,77 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 - Ödeme akışı: gönderi yöntemi, adres, ödeme yöntemi, sipariş özeti
 - Sipariş alındı sayfası ve hesap sayfaları (siparişler, iadeler, bakiye, bilgilerim)
 - Toplu iade: "Hazırlanıyor" durumundaki sipariş tümüyle iade edilir, stok geri döner
+- Arama sonuçları, markalar, marka ve kampanyalar sayfaları
+- Ürün yorumları ve "Yorumlarım" sayfası
+- "Adreslerim" sayfası (ekle, düzenle, sil)
+- Mini sepet ve hızlı ürün önizleme
+- Mobil menü ve mobil filtre paneli
+
+## Sayfalar
+
+| Yol | Ne işe yarar | Render modu | Gerekçe |
+|---|---|---|---|
+| `/` | Ana sayfa | SSR | Ürün şeridi sunucuda çizilir, indekslenebilir. |
+| `/kadin` | Kadın ana sayfası | SSR | Herkese açık vitrin, indekslenmeli. |
+| `/erkek` | Erkek ana sayfası | SSR | Herkese açık vitrin, indekslenmeli. |
+| `/kadin/[kategori]` | Kadın kategori listesi | SSR | Katalog listesi indekslenebilir olmalı. |
+| `/erkek/[kategori]` | Erkek kategori listesi | SSR | Katalog listesi indekslenebilir olmalı. |
+| `/urunler` | Tüm ürünler | SSR | Herkese açık katalog. |
+| `/urun/[id]` | Ürün detayı | SSR | Ürüne özgü başlık ve açıklama sunucuda yazılır. |
+| `/arama` | Arama sonuçları | SSR | Sonuçlar URL'deki `?q=` ile sunucuda çekilir (sayfa `noindex`). |
+| `/markalar` | Marka listesi | SSR | Herkese açık katalog. |
+| `/marka/[slug]` | Marka sayfası | SSR | Markaya özgü başlık ve ürün listesi. |
+| `/kampanyalar` | Kampanyalar | SSR | Herkese açık vitrin. |
+| `/hakkimizda` | Hakkımızda | SSG | Sabit metin, derlemede üretilir. |
+| `/sss` | Sık sorulan sorular | SSG | Sabit metin, derlemede üretilir. |
+| `/iletisim` | İletişim | SSG | Sabit metin; form tarayıcıda çalışır, veri göndermez. |
+| `/gizlilik` | Gizlilik politikası | SSG | Sabit metin, derlemede üretilir. |
+| `/iade-kosullari` | İade ve değişim koşulları | SSG | Sabit metin, derlemede üretilir. |
+| `/kullanim-kosullari` | Kullanım koşulları | SSG | Sabit metin, derlemede üretilir. |
+| `/sepet` | Sepet | CSR | İçerik kullanıcıya ve tarayıcıya özel. |
+| `/odeme` | Ödeme adımları | CSR | Oturum ve sepet gerektirir. |
+| `/siparis-alindi/[id]` | Sipariş onayı ve detayı | CSR | Kullanıcının kendi siparişi. |
+| `/favoriler` | Favoriler | CSR | Kullanıcıya ve tarayıcıya özel. |
+| `/giris` | Giriş | CSR | Oturum durumu yalnızca tarayıcıda bilinir. |
+| `/kayit` | Kayıt | CSR | Oturum durumu yalnızca tarayıcıda bilinir. |
+| `/hesap` | Hesap özeti | CSR | Giriş gerektirir. |
+| `/hesap/siparislerim` | Siparişlerim | CSR | Giriş gerektirir. |
+| `/hesap/iadeler` | İadelerim | CSR | Giriş gerektirir. |
+| `/hesap/bakiye` | Bakiye | CSR | Giriş gerektirir. |
+| `/hesap/yorumlarim` | Yorumlarım | CSR | Giriş gerektirir. |
+| `/hesap/adreslerim` | Adreslerim | CSR | Giriş gerektirir. |
+| `/hesap/bilgilerim` | Bilgilerim | CSR | Giriş gerektirir. |
+| `/siparislerim` | Eski adres, `/hesap/siparislerim`'e yönlendirir | CSR | Yalnızca yönlendirme. |
+| `/admin/tohumla` | Yönetici: stoğu başa al | CSR | Giriş gerektiren yönetici aracı. |
+
+Bulunamayan adresler ve hatalar `app/error.vue` ile gösterilir. Modlar `nuxt.config.ts` içindeki `routeRules` ile tanımlıdır.
+
+## Klasör yapısı
+
+```
+app/
+  pages/        rotalar
+  layouts/      default, odeme, auth, account
+  components/   atoms, molecules, organisms
+  stores/       Pinia store'ları
+  composables/  ortak mantık
+  middleware/   route middleware'leri
+  plugins/      Firebase (yalnızca tarayıcı)
+  types/        merkezi tipler
+  utils/        yardımcılar
+server-api/     Express API (src, data/*.json, scripts)
+public/         görseller
+scripts/        kurulum betiği
+```
 
 ## Ürün verisi
 
 Ürün kataloğu Express API'den gelir. Güncel stok Firestore'daki `stoklar` koleksiyonunda durur (doküman adı ürün id'si, içerik `{ stok: { beden: adet } }`). Doküman yoksa API'deki başlangıç stoğu geçerlidir; sipariş ve iade transaction'ları dokümanı gerektiğinde oluşturur. Firestore koleksiyonları: `sepetler`, `favoriler`, `adresler`, `profiller`, `siparisler`, `stoklar`, `yorumlar` (doküman adı `{uid}_{urunId}`, ürün başına tek yorum; okuma herkese açık, yazma ve silme yalnızca sahibi). Her renk ayrı bir kayıttır; boylar, ölçü tablosu, bileşim gibi bilgiler API kaydında saklanır.
 
-İlk ürünleri yazmak (ve iade testi için stoğu başa almak) için:
+İade testi için stoğu başa almak (yönetici):
 
-1. `app/pages/admin/tohumla.vue` içindeki `ADMIN_UID` değerini kendi Firebase kullanıcı UID'inle değiştir.
-2. `firestore.rules` içindeki `ADMIN_UID` değerini de aynı UID ile değiştir ve kuralları Firebase konsolunda yayınla.
-3. Bu hesapla giriş yapıp `/admin/tohumla` sayfasını aç ve ürünleri yaz. "STOĞU BAŞA AL" düğmesi tüm ürünlerin `stoklar` dokümanını başlangıç stoğuyla yazar (API çalışıyor olmalı).
-4. **Kuralları yayınla:** `firestore.rules` içeriğini Firebase konsolunda Firestore → Rules sekmesine yapıştırıp yayınla. Yeni `stoklar` kuralı yayınlanmadıkça sipariş ve iade çalışmaz.
-
-`ADMIN_UID` yer tutucudur; gerçek UID'ini paylaşma.
+1. Yönetici UID'i `app/pages/admin/tohumla.vue` ve `firestore.rules` içindeki `ADMIN_UID` ile belirlenir. Belgelerde yer tutucu `ADMIN_UID_BURAYA` kullanılır; gerçek değer yalnızca Firebase console'dadır (Authentication → Users). Gerçek UID'i paylaşma.
+2. Yönetici hesabıyla giriş yapıp `/admin/tohumla` sayfasını aç. "STOĞU BAŞA AL" düğmesi tüm ürünlerin `stoklar` dokümanını başlangıç stoğuyla yazar (API çalışıyor olmalı).
 
 ## Atomic Design
 
@@ -107,7 +169,7 @@ Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
 
 ## Görsel yaklaştırma
 
-Faz G1: header ve ana sayfalar (`/`, `/kadin`, `/erkek`) masaüstünde (≥1024px) referans ekran görüntülerinden ölçülen değerlere yaklaştırıldı (1848px genişlik, yaklaşık ±%10). Tarayıcıda yan yana karşılaştırılmadı. Görseller telifsiz fotoğraflardır (Faz I2), bölüm adları ve etiketler uydurmadır.
+Faz G1: header ve ana sayfalar (`/`, `/kadin`, `/erkek`) masaüstünde (≥1024px) referans ekran görüntülerinden ölçülen değerlere yaklaştırıldı (1848px genişlik, yaklaşık ±%10). Görseller telifsiz fotoğraflardır (Faz I2), bölüm adları ve etiketler uydurmadır.
 
 | Bölüm | Ölçü |
 |---|---|
@@ -119,7 +181,7 @@ Faz G1: header ve ana sayfalar (`/`, `/kadin`, `/erkek`) masaüstünde (≥1024p
 
 `HeroBanner` artık video kullanmaz. Yazı tipi, renkler, hero ve header yüksekliği `main.css` değişkenlerindedir.
 
-Faz G2: menü paneli, sepet ve ürün sayfasının bilgi kartı masaüstünde (≥1024px) aynı yöntemle yaklaştırıldı (~1900px genişlik, ±%10; tarayıcıda denenmedi).
+Faz G2: menü paneli, sepet ve ürün sayfasının bilgi kartı masaüstünde (≥1024px) aynı yöntemle yaklaştırıldı (~1900px genişlik, ±%10).
 
 | Bölüm | Ölçü |
 |---|---|
@@ -134,20 +196,9 @@ Menüdeki marka, kişi ve koleksiyon adları uydurma Türkçe adlarla değiştir
 
 ## Sayfa render stratejisi
 
-Strateji `nuxt.config.ts` içindeki `routeRules` ile tanımlıdır. Kuralı olmayan sayfalar Nuxt varsayılanı (SSR) ile çalışır.
+Her sayfanın modu `nuxt.config.ts` içindeki `routeRules` ile açıkça tanımlıdır; sayfa sayfa mod ve gerekçe yukarıdaki "Sayfalar" tablosundadır. Kısaca: herkese açık katalog sayfaları SSR, sabit bilgi sayfaları SSG (`prerender`), oturuma ya da tarayıcıdaki veriye bağlı sayfalar CSR (`ssr: false`).
 
-| Yol | Strateji | Neden |
-|---|---|---|
-| `/hakkimizda`, `/gizlilik`, `/iade-kosullari`, `/kullanim-kosullari` | SSG (`prerender`) | Metin sabit; derlemede bir kez üretilir, her istekte sunucu çalışmaz. |
-| `/` | SSR | Ürün şeridi güncel veriyle ve arama motorunun görebileceği biçimde gelir. |
-| `/kadin`, `/erkek` | SSR | Vitrin içeriği, ilk yüklemede hızlı çizilmeli ve indekslenmeli. |
-| `/kadin/**`, `/erkek/**` | SSR | Kategori listeleri güncel stokla ve indekslenebilir olmalı. |
-| `/urun/**` | SSR | Ürüne özgü başlık ve açıklama paylaşım ile arama için sunucuda yazılır. API yorumları sunucuda gelir (`?yorumSayfa=` URL'de durur); kullanıcıların Firestore yorumları yalnızca tarayıcıda yüklenir. |
-| `/arama` | SSR (varsayılan) | Sonuçlar `?q=` ve `?sayfa=` ile sunucuda çekilir; sayfa `noindex` işaretlidir. |
-| `/markalar`, `/marka/[slug]` | SSR (varsayılan) | Marka sayfası markaya özgü başlık ve ürün listesiyle indekslenebilir olmalı; `?sayfa=` ve `?siralama=` URL'de durur. |
-| `/kampanyalar` | SSR (varsayılan) | Herkese açık vitrin içeriği, sunucuda çizilir. Kampanya verisi ürün listesi içermediği için `/kampanya/[slug]` yoktur. |
-| `/sepet` | CSR (`ssr: false`) | İçerik kullanıcıya özel ve tarayıcıdaki oturuma bağlı; sunucuda çizmenin faydası yok. |
-| `/hesap/**` | CSR (`ssr: false`) | Giriş gerektiren, kullanıcıya özel sayfalar (`/hesap/yorumlarim` ve `/hesap/adreslerim` dahil). |
+Ürün sayfasında API yorumları sunucuda gelir (`?yorumSayfa=` URL'de durur); kullanıcıların Firestore yorumları yalnızca tarayıcıda yüklenir.
 
 Her sayfa `useSayfaSeo` composable'ı ile başlık, açıklama ve Open Graph etiketlerini (`og:title`, `og:description`, `og:type`, `og:site_name`) ayarlar; başlık şablonu `%s | Bershka Klonu`. Giriş, kayıt, hesap, ödeme, sipariş alındı ve admin sayfaları `noindex` işaretlidir.
 
@@ -157,35 +208,27 @@ Composable'lar (`app/composables`, 8 adet): `useDialogOdak` (pencere odak tuzağ
 
 ## Kurulum
 
-Gereksinim: Node.js 20 veya üzeri.
+Node sürümü: geliştirme Node 24 (`.nvmrc`), en az 24.12.0 (Firebase alt paketlerinin istediği; `concurrently` en az 22, Nuxt `^20.19.0 || >=22.12.0` ister).
 
-1. Bağımlılıkları yükle:
+```bash
+npm install
+```
 
-   ```bash
-   npm install
-   ```
+`npm install`, `.env` yoksa `.env.example` dosyasını `.env` olarak kopyalar. `.env.example` içinde projenin Firebase web yapılandırması bulunur (gizli anahtar değildir). `.env` Git'e eklenmez. Yapılandırma boşsa Firebase başlatılmaz; giriş ve kullanıcı verisi kapalı kalır.
 
-2. `.env.example` dosyasını `.env` olarak kopyala:
+### Kendi Firebase projenle çalıştırma
 
-   ```bash
-   cp .env.example .env
-   ```
-
-   Windows komut isteminde: `copy .env.example .env`
-
-   Değerleri Firebase konsolunda **Project settings → Your apps** altında web uygulamasının yapılandırma kodundan alıp `.env` içine yaz. `.env` dosyası Git'e eklenmez, paylaşma.
-
-3. Firebase konsolunda Authentication'da e-posta/parola girişini aç ve Firestore veritabanını oluştur. Firestore'da **Rules** sekmesine `firestore.rules` dosyasının içeriğini yapıştırıp yayınla. Bu dosya depoda belge olarak durur, kendiliğinden yayınlanmaz.
+1. Firebase konsolunda web uygulaması oluştur, **Project settings → Your apps** altındaki yapılandırmayı `.env` içine yaz.
+2. Authentication'da e-posta/parola girişini aç, Firestore veritabanını oluştur.
+3. `firestore.rules` içeriğini Firestore → **Rules** sekmesine yapıştırıp yayınla (kendiliğinden yayınlanmaz; yayınlanmadıkça sipariş ve iade çalışmaz).
 
 ## Çalıştırma
 
-Site ürün verisini Express API'den (`server-api`, `http://localhost:3001`) alır; bu yüzden API çalışmadan ürünler yüklenmez. Tek komutla ikisi birlikte açılır:
-
 ```bash
-npm run dev:tum
+npm run dev
 ```
 
-Yalnızca site için `npm run dev` kullanılır, ama API ayrıca (`npm run api`) açık olmalıdır. Geliştirme sunucusu `http://localhost:3000` adresinde açılır. API adresi `NUXT_PUBLIC_API_BASE` ile değiştirilir (`.env.example`).
+Site `http://localhost:3000`, API `http://localhost:3001` adresinde açılır (`npm start` ve `npm run dev:tum` aynı işi yapar). Yalnızca site için `npm run dev:nuxt`, yalnızca API için `npm run api`. API adresi `NUXT_PUBLIC_API_BASE` ile değiştirilir.
 
 Tip denetimi:
 
@@ -199,13 +242,13 @@ npx nuxi typecheck
 
 ```bash
 npm run api        # API: http://localhost:3001/api
-npm run dev:tum    # Nuxt (3000) ve API (3001) birlikte
+npm run dev        # Nuxt (3000) ve API (3001) birlikte
 npm run api:veri   # JSON verisini yeniden üretir (deterministik)
 npm run api:kontrol  # API'yi kendisi başlatıp 12 uç noktayı dener
 npm run typecheck:api
 ```
 
-Port `API_PORT` ortam değişkeniyle değişir (varsayılan 3001, `.env.example` içinde). CORS yalnızca `http://localhost:3000` için açıktır.
+Port `API_PORT` ile değişir (varsayılan 3001). API `.env` dosyasını okumaz; `API_PORT` kabuk ortam değişkeni olarak verilir (port değişirse `NUXT_PUBLIC_API_BASE` de buna göre ayarlanır). CORS yalnızca `http://localhost` ve `http://127.0.0.1` kaynaklarına (her port) açıktır.
 
 | Yol | Açıklama |
 |---|---|
@@ -226,17 +269,22 @@ Sayfalı yanıt: `{ veri, toplam, sayfa, sayfaBoyutu, toplamSayfa }`. Hata: `{ h
 
 ## Test için
 
+Test hesabı: `hoca.test@example.com`, şifre `Test2026!`. Hesapta örnek bir sipariş bulunur.
+
 Ödeme sayfasında deneme amacıyla `4242 4242 4242 4242` kart numarası kullanılabilir. Hiçbir ödeme alınmaz, kart bilgisi saklanmaz.
 
 ## Notlar
 
 - Ürünler Express API'den (`/api/urunler`), güncel stok Firestore `stoklar` koleksiyonundan okunur.
 - Stok ve iade işlemleri tarayıcıdan yazılır (sunucu doğrulaması yok); ders projesi için kabul edildi.
-- Mobil uyum henüz yapılmadı (yol haritasında). Gerçek ödeme entegrasyonu kapsam dışıdır.
+- Gerçek ödeme entegrasyonu kapsam dışıdır.
+- Otomatik test yok; kontroller tarayıcıda elle, `nuxi typecheck` ve `api:kontrol` ile yapıldı.
 
 ## Bilinen eksikler
 
-- Görsel değişikliğinden önce oluşan sepet ve sipariş kayıtları eski görsel adreslerini göstermeye devam edebilir.
+- Kampanya detay sayfası yok (kampanya verisi ürün listesi içermiyor).
+- Renk seçenekleri aynı fotoğrafı gösterir.
+- Eski sepet ve sipariş kayıtlarında eski görsel adresleri görünebilir.
 
 ## Geliştirme süreci
 

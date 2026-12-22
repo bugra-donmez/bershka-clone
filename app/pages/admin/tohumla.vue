@@ -3,7 +3,7 @@ import { doc, writeBatch } from 'firebase/firestore'
 
 // GEÇİCİ SAYFA: tohumlama bittikten sonra silinecek.
 // ADMIN_UID gerçek uid ile değiştirilir (firestore.rules içindeki ile aynı).
-const ADMIN_UID = 'ROidNZeqNpc0OYWeIDNHiGQSLmr2'
+const ADMIN_UID = 'ADMIN_UID_BURAYA'
 
 const { $db } = useNuxtApp()
 const kullanici = useKullaniciStore()

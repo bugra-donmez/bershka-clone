@@ -1,9 +1,22 @@
 import { initializeApp } from 'firebase/app'
-import { getAuth, onAuthStateChanged } from 'firebase/auth'
-import { getFirestore } from 'firebase/firestore'
+import { getAuth, onAuthStateChanged, type Auth } from 'firebase/auth'
+import { getFirestore, type Firestore } from 'firebase/firestore'
 
 export default defineNuxtPlugin(() => {
   const config = useRuntimeConfig().public
+
+  // Yapılandırma yoksa Firebase başlatılmaz; site katalog API'siyle misafir olarak açılır.
+  if (!config.firebaseApiKey) {
+    console.warn('Firebase yapılandırması boş (.env): giriş ve kullanıcı verisi kapalı.')
+    // Oturuma bağlı ekranlar beklemede kalmasın diye "misafir" durumu hazır sayılır
+    useKullaniciStore().hazir = true
+    useFavoriStore().temizle()
+    useSepetStore().oturumKapandi()
+    // `$auth` ve `$db` bu durumda tanımsızdır; tip, store'lardaki kullanım değişmesin diye korunur
+    return {
+      provide: { auth: undefined as unknown as Auth, db: undefined as unknown as Firestore }
+    }
+  }
 
   const app = initializeApp({
     apiKey: config.firebaseApiKey,

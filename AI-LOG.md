@@ -2,7 +2,7 @@
 
 Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Kullanılan araçlar: Claude Code, Claude sohbet. Her kayıt: tarih, araç, istem özeti, çıktının değerlendirmesi, elle düzeltme. "Elle düzeltme" alanlarını kullanıcı doldurur.
 
-## Kayıt 1: Gereksinim belgesinin madde listesine çevrilmesi
+## Giriş 1: Gereksinim belgesinin madde listesine çevrilmesi
 
 - Tarih: 2026-12-18
 - Araç: Claude Code
@@ -10,7 +10,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: Belge K, T, S, AD, F, R, V, P, Y, D numaralı maddelere ayrıldı; denetim raporları bu numaralarla yazılabiliyor. Belge ile çelişirse belge geçerli.
 - Elle düzeltme: (kullanıcı doldurur)
 
-## Kayıt 2: Projenin gereksinimlere göre denetlenmesi
+## Giriş 2: Projenin gereksinimlere göre denetlenmesi
 
 - Tarih: 2026-12-18
 - Araç: Claude Code
@@ -18,7 +18,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: Sonuç: 28 Tamam, 39 Kısmen, 38 Eksik, 11 Bilinmiyor. Başlıca eksikler: Express API, `routeRules`, route middleware, atom/molekül sayıları, 4 layout, açık `any`, commit sayısı.
 - Elle düzeltme: (kullanıcı doldurur)
 
-## Kayıt 3: Belge fazı (CLAUDE.md güncellemesi)
+## Giriş 3: Belge fazı (CLAUDE.md güncellemesi)
 
 - Tarih: 2026-12-18
 - Araç: Claude Code
@@ -26,7 +26,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: CLAUDE.md istenen maddelere göre düzenlendi; Faz 1-6 listesi işaretsiz.
 - Elle düzeltme: (kullanıcı doldurur)
 
-## Kayıt 4: Nuxt 4'ten Nuxt 3'e geçiş (Faz N1)
+## Giriş 4: Nuxt 4'ten Nuxt 3'e geçiş (Faz N1)
 
 - Tarih: 2026-12-18
 - Araç: Claude Code
@@ -34,7 +34,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi prepare` ve `nuxi typecheck` hatasız; `/`, `/kadin`, `/erkek`, `/sepet`, `/giris` 200 döndü. `useFetch` sonuçlarının hepsi zaten `?? []`, `?.` ya da `v-if` ile korunuyor.
 - Elle düzeltme: (kullanıcı doldurur)
 
-## Kayıt 5: CLAUDE.md kural eklemeleri (AD1, AD2, TypeScript, yasaklar)
+## Giriş 5: CLAUDE.md kural eklemeleri (AD1, AD2, TypeScript, yasaklar)
 
 - Tarih: 2026-12-18
 - Araç: Claude Code
@@ -42,7 +42,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: İstenen beş değişiklik uygulandı; "Emin değilsen" kuralı 7. maddeye kaydı.
 - Elle düzeltme: 
 
-## Kayıt 6: Atomic Design Faz 1 (klasörler ve bileşen taşıma)
+## Giriş 6: Atomic Design Faz 1 (klasörler ve bileşen taşıma)
 
 - Tarih: 2026-12-18
 - Araç: Claude Code
@@ -50,7 +50,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `npx nuxi prepare` ve `npx nuxi typecheck` hatasız; `/`, `/kadin`, `/erkek`, `/sepet`, `/giris`, `/urun/1` 200 döndü. Göreli içe aktarma yoktu, bileşen adları ve kullanımlar değişmedi.
 - Elle düzeltme: 
 
-## Kayıt 7: Atomic Design Faz 2 (BaseButton ve BaseInput)
+## Giriş 7: Atomic Design Faz 2 (BaseButton ve BaseInput)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -58,7 +58,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız; `/`, `/kadin`, `/erkek`, `/sepet`, `/giris`, `/kayit`, `/urunler`, `/urun/1`, `/odeme` 200. Görünüm tarayıcıda gözle karşılaştırılmadı.
 - Elle düzeltme: 
 
-## Kayıt 8: Atomic Design Faz 3a (BaseCheckbox, BaseBadge, BaseSelect, yeniden adlandırma)
+## Giriş 8: Atomic Design Faz 3a (BaseCheckbox, BaseBadge, BaseSelect, yeniden adlandırma)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -66,7 +66,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. Not: oturum sırasında bir kez `git mv` çalıştırıldı (yalnızca `IkonNokta` → `BaseDot` adı index'e alındı).
 - Elle düzeltme: 
 
-## Kayıt 9: Atomic Design Faz 3b (BaseIcon, BasePrice, BaseImage, BaseLink, BaseError, BaseOverlay, BaseHeading)
+## Giriş 9: Atomic Design Faz 3b (BaseIcon, BasePrice, BaseImage, BaseLink, BaseError, BaseOverlay, BaseHeading)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -74,7 +74,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. Atom sayısı 14 (hedef 15'in bir altında).
 - Elle düzeltme: 
 
-## Kayıt 10: Atomic Design Faz 4 (moleküller)
+## Giriş 10: Atomic Design Faz 4 (moleküller)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -82,7 +82,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi yapılamadı. Görünüm tarayıcıda karşılaştırılmadı. `FormAlan` çift `@input` sadeleştirilmedi (davranış aynı kalmayabilir).
 - Elle düzeltme: 
 
-## Kayıt 11: Atomic Design Faz 5a (layout'tan mantığın çıkarılması, veri çekmenin sayfaya alınması)
+## Giriş 11: Atomic Design Faz 5a (layout'tan mantığın çıkarılması, veri çekmenin sayfaya alınması)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -90,7 +90,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl denetimi ve F5/SSR/hydration kontrolü yapılamadı. Görünüm tarayıcıda karşılaştırılmadı.
 - Elle düzeltme: 
 
-## Kayıt 12: Atomic Design Faz 5b (auth ve account layout'ları)
+## Giriş 12: Atomic Design Faz 5b (auth ve account layout'ları)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -98,7 +98,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. Dev sunucusu kapalıydı, curl ve görsel karşılaştırma yapılamadı.
 - Elle düzeltme: 
 
-## Kayıt 13: Atomic Design Faz 6 (AppShell, bağımlılık denetimi, belgeler)
+## Giriş 13: Atomic Design Faz 6 (AppShell, bağımlılık denetimi, belgeler)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -106,7 +106,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: bkz. faz raporu (typecheck sonucu). Dev sunucusu başlatılmadı, curl ve görsel karşılaştırma yapılamadı.
 - Elle düzeltme: 
 
-## Kayıt 14: Faz T1 (TypeScript temizliği)
+## Giriş 14: Faz T1 (TypeScript temizliği)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -114,7 +114,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız (çıkış kodu 0). `any` araması 0. Dev sunucusu açılmadı, davranış tarayıcıda denenmedi.
 - Elle düzeltme: 
 
-## Kayıt 15: Faz T2 (store içindeki yerel tip kopyalarının kaldırılması)
+## Giriş 15: Faz T2 (store içindeki yerel tip kopyalarının kaldırılması)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -122,7 +122,7 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Çıktının değerlendirmesi: `nuxi typecheck` hatasız. `any` araması 0. Dev sunucusu açılmadı.
 - Elle düzeltme: 
 
-## Kayıt 16: Faz S1 (bilgilendirme sayfaları)
+## Giriş 16: Faz S1 (bilgilendirme sayfaları)
 
 - Tarih: 2026-12-20
 - Araç: Claude Code
@@ -131,90 +131,120 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Elle düzeltme: 
 
 ## Giriş 17: Faz N2a, render stratejisi, SEO, hata sayfası, sayfa geçişi
+- Tarih: 2026-12-20
+- Araç: Claude Code
 - İstek: routeRules ile 6 SSR / 4 SSG / 2 CSR, tüm sayfalarda useSeoMeta, error.vue, sayfa geçişi.
 - Yapılan: 12 routeRules kuralı, titleTemplate, 19 sayfaya useSeoMeta (6 hazır sayfanın başlık eki temizlendi), app/error.vue, sayfa geçişi, README render tablosu, BaseTextareaVariant tip taşıması.
 - Doğrulama: typecheck temiz, any 0, nuxi build başarılı, 4 sayfa prerender edildi.
 - Elle düzeltme: (boş)
 
 ## Giriş 18: Faz N2b, composable'lar, Open Graph, hidrasyon düzeltmesi
+- Tarih: 2026-12-20
+- Araç: Claude Code
 - İstek: en az 7 composable, tüm sayfalarda Open Graph, SSR hidrasyon uyuşmazlığının giderilmesi (GEREKSINIMLER.md S7, T13, R3, R4).
 - Yapılan: 4 yeni composable (`useSayfaSeo`, `useIstemciHazir`, `useEscKapat`, `useSonsuzKaydirma`; toplam 8) ve `types/seo.ts`. 26 dosyadaki `useSeoMeta` çağrısı Edit ile tek tek `useSayfaSeo`'ya çevrildi (metinler aynı, `ogImage` yok). 7 organizmadaki Esc dinleyicisi `useEscKapat`'a, `KategoriSayfasi`ndeki sonsuz kaydırma `useSonsuzKaydirma`'ya taşındı. Hidrasyon: `AppHeader` (giriş durumu, sepet adedi), `ProductCard` (favori), `CartTabs` (sepet ve favori adedi), `urun/[id]` (favori düğmesi) mount olana kadar varsayılan değeri çizer.
 - Doğrulama: typecheck temiz, `any` 0, `useSeoMeta` yalnızca composable içinde, `nuxi build` başarılı, 4 sayfa prerender edildi, prerender çıktısında og:title, og:description, og:type, og:site_name görüldü. Tarayıcı konsolu (hidrasyon uyarısı) dev sunucusu açılmadığı için denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 19: Faz N2c, route middleware (GEREKSINIMLER.md S8)
+- Tarih: 2026-12-21
+- Araç: Claude Code
 - İstek: en az 3 route middleware; sayfa korumasının `useGirisGerekli()` içinden middleware'e taşınması.
 - Yapılan: `app/middleware/` altında `giris-gerekli`, `misafir`, `sepet-dolu` (tipli, `any`siz, sunucuda atlanır, store'dan yalnızca okur, `kullanici.hazir` / `sepet.hazir` için 5 sn zaman aşımlı bekleme). `definePageMeta` ile 5 hesap sayfası, `odeme` ve `siparis-alindi/[id]` korumaya, `giris` ve `kayit` misafire, `odeme` ayrıca `sepet-dolu`ya bağlandı. `AccountShell`, `odeme` ve `siparis-alindi/[id]` içindeki `useGirisGerekli()` çağrısı `useKullaniciStore()` ile değişti (yönlendirme kalktı, "Yükleniyor..." ekranı ve profil izleyicisi korundu). `giris-gerekli.ts` composable'ı dosya olarak duruyor, kullanılmıyor. CLAUDE.md ve README güncellendi.
 - Doğrulama: typecheck temiz, `any` 0, `nuxi build` başarılı, 4 sayfa prerender edildi. Tarayıcıda denenmedi (dev sunucusu açılmadı).
 - Elle düzeltme: 
 
 ## Giriş 20: Faz N2d, yükleme, hata ve boş durumlar, BaseSpinner (GEREKSINIMLER.md S3, S8, R5)
+- Tarih: 2026-12-21
+- Araç: Claude Code
 - İstek: veri çeken sayfalarda yükleniyor / hata + "Tekrar dene" / boş durum; 16. atom `BaseSpinner`; üç middleware'deki kopya `hazirBekle`'nin tek dosyaya taşınması.
 - Yapılan: `app/utils/hazir-bekle.ts` (middleware'ler artık onu kullanır, davranış aynı). `BaseSpinner` atomu (`role="status"`, gizli metin, `prefers-reduced-motion` ile animasyon kapalı, `main.css`'e 3 değişken) ve `DurumKutusu` molekülü (başlık, açıklama, isteğe bağlı düğme, `eylem` olayı). `useUrunler` üzerinden `pending`/`error`/`refresh` sayfalara alındı; `KategoriSayfasi` `yukleniyor`/`hata` prop'u ve `tekrar` olayı aldı. Durum eklenen sayfalar: kadın/erkek kategori, urunler, ana sayfa (yeni gelenler şeridi), favoriler, sepet (yalnızca spinner), urun/[id] (404'te `showError`, diğer hatada TEKRAR DENE), hesap/siparislerim, hesap/iadeler, siparis-alindi/[id]. "Yükleniyor..." metinleri spinner ile değişti. CLAUDE.md ve README güncellendi, silinmiş `giris-gerekli` composable'ı belgelerden çıkarıldı, composable sayısı 7'ye düzeltildi.
 - Doğrulama: typecheck temiz, `any` 0, `nuxi build` başarılı, 4 sayfa prerender edildi. Dev sunucusu açılmadı, durumlar tarayıcıda görülmedi.
 - Elle düzeltme: 
 
 ## Giriş 21: Faz E1, Express API ve yerel JSON verisi (GEREKSINIMLER.md T9, S10, V1-V6, F4)
+- Tarih: 2026-12-21
+- Araç: Claude Code
 - İstek: ayrı çalışan Express + TypeScript API, 12 GET uç noktası, filtre/sıralama/sayfalama, 100 ürün / 10 kategori / 8 marka JSON verisi. `app/` içindeki siteye dokunulmadı.
 - Yapılan: `server-api/` (`src/app.ts` içinde `createApp()`, `index.ts`, `veri.ts`, `sorgu.ts`, `hata.ts`, `data/*.json`, `scripts/veri-uret.ts`, `scripts/kontrol.ts`, ayrı `tsconfig.json`), `app/types/katalog.ts` ve `app/types/api.ts`, 5 npm script (`api`, `api:veri`, `api:kontrol`, `typecheck:api`, `dev:tum`), `.env.example`e `API_PORT`, README "API" bölümü, CLAUDE.md satırları. Paketler: express, cors, tsx, @types/express, @types/cors, concurrently.
 - Doğrulama: `typecheck:api` temiz, `api:kontrol` 64 kontrol geçti (çıkış kodu 0), `nuxi typecheck` temiz, `any` araması 0. Dev sunucusu açılmadı, site API ile denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 22: Faz E2a, siteyi Express katalog API'sine bağlama, `katalog` store (GEREKSINIMLER.md T6, T12, S6, F2, R5, V12)
+- Tarih: 2026-12-21
+- Araç: Claude Code
 - İstek: ürün verisi `server-api`'den gelsin; 5. Pinia store `katalog`; stok yazma (sipariş/iade transaction'ları) değişmesin.
 - Yapılan: API ürün yanıtlarına (liste, tek, benzer, arama) başlangıç `stok` haritası eklendi (`ApiUrun` tipine `stok`, `server-api/src/veri.ts`); `kontrol.ts`'te "ham stok sızmıyor" yerine "stok haritası döner ve tutarlı" + tek/benzer/arama stok kontrolleri. `runtimeConfig.public.apiBase` ve `.env.example`e `NUXT_PUBLIC_API_BASE`. `app/stores/katalog.ts` (kalıcı değil; `urunler`, `yuklendi`, `yukleniyor`, `hata`; `tumunuGetir`, `birGetir`, `onbellekSil`, `idyeGoreBul`; API hata gövdesi Türkçe mesaja çevrilir). `useUrunler` store üzerinden `useAsyncData` ile çalışır (dönüş biçimi aynı). `urun/[id]`, `CartAddedPanel`, `SearchOverlay` store'a bağlandı. `siparis.ts`, `sepet.ts`, `server/`, `firestore.rules` değişmedi.
 - Doğrulama: `typecheck:api` temiz, `api:kontrol` 67 kontrol geçti, `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı, site API ile tarayıcıda denenmedi. Not: bu fazda üç dosyadaki ilk API düzenlemesi tek seferlik bir Python string-değiştirme betiğiyle yapıldı (istemdeki "toplu betik yok" kuralına aykırı), sonuç `git diff` ile gözden geçirildi.
 - Elle düzeltme: 
 
 ## Giriş 23: Faz E2b, stok için Firestore `stoklar` koleksiyonu (GEREKSINIMLER.md T10, T12, V7, V8, V10)
+- Tarih: 2026-12-21
+- Araç: Claude Code
 - İstek: katalog API'den, güncel stok Firestore `stoklar/{urunId}` (`{ stok: { beden: adet } }`) dokümanlarından gelsin; doküman yoksa başlangıç stoğu katalogdaki `stok`; sipariş ve iade transaction'ları dokümanı gerektiğinde oluştursun.
 - Yapılan: `siparis.ts` `siparisVer` ve `iadeEt` `stoklar` üzerinden çalışır (okumalar yazmalardan önce, `StokYetersiz` ve `IadeYapilamaz` aynı; başarılı olunca yerel stok güncellenir). `katalog` store'una `stoklar` durumu, `stoklariGetir` (yalnızca tarayıcı), `stokGuncelle`, `guncelStok` ve `guncelUrunler` getter'ları eklendi. `useUrunler` ve `urun/[id]` mount sonrası `stoklariGetir` çağırır ve güncel stokla birleşmiş ürün verir (SSR başlangıç stoğuyla aynı). `firestore.rules`'a `stoklar` bloğu. `tohumla.vue`'ya `writeBatch` ile "stoğu başa al". `types/katalog.ts`'e `StokHaritasi`, `StokKaydi`. README ve CLAUDE.md güncellendi.
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı (4 rota prerender). Dev sunucusu açılmadı, kurallar yayınlanmadı, sipariş/iade tarayıcıda denenmedi. Not: `katalog.ts` ve `types/katalog.ts` ilk düzenlemesi küçük bir Python string-değiştirme betiğiyle yapıldı (istemdeki "toplu betik yok" kuralına aykırı), sonuç `git diff` ile gözden geçirildi.
 - Elle düzeltme: 
 
 ## Giriş 24: Faz E3, eski Nitro ürün uçları ve `urunler` bağımlılığının temizliği (GEREKSINIMLER.md T9, S10, V1, V7, V8, F4)
+- Tarih: 2026-12-21
+- Araç: Claude Code
 - İstek: ürün verisinin tek kaynağı Express API olsun; eski `urunler` Firestore bağımlılığı ve kullanılmayan kod temizlensin; dosya silme önerisi raporlansın.
 - Yapılan: `tohumla.vue`'dan eski `urunler` tohumlama düğmesi, `tohumla()` işlevi, ürün listesi ve `setDoc` içe aktarması kaldırıldı ("stoğu başa al" ve yönetici kontrolü aynı). `firestore.rules`'dan `urunler` bloğu kaldırıldı. CLAUDE.md ve README güncellendi. Silinecekler (kullanıcı siler): `server/api/urunler.get.ts`, `server/api/urunler/[id].get.ts`, `server/utils/firestore.ts` ve boşalan `server/` klasörü. `app/utils/tohum-veri.ts` `server-api/scripts/veri-uret.ts` tarafından kullanıldığı için silinmez.
 - Doğrulama: `nuxi typecheck`, `any` araması ve `nuxi build` sonuçları faz raporunda. Dev sunucusu açılmadı, kurallar yayınlanmadı.
 - Elle düzeltme: 
 
 ## Giriş 25: Faz S2, arama sonuçları, marka ve kampanya sayfaları (GEREKSINIMLER.md P3, P5, P6, S1, S9, S10, T7, R2, R3, R5, AD1-AD6)
+- Tarih: 2026-12-21
+- Araç: Claude Code
 - İstek: `/arama?q=`, `/markalar`, `/marka/[slug]`, `/kampanyalar` sayfaları; `katalog` store'una durumsuz çağrı eylemleri; sayfalı ürün ızgarası ve sayfalama; kampanya detayı yalnızca veri elveriyorsa; `server/` temizliği sonrası belge sadeleştirme.
 - Yapılan: Store'a `aramaYap`, `markalariGetir`, `markaGetir`, `markaUrunleri`, `kampanyalariGetir` eklendi (ortak `apiGet`, hata API'nin Türkçe mesajıyla `statusCode` taşıyan hata olarak döner). Yeni bileşenler: `SayfalamaKontrol`, `MarkaKarti`, `KampanyaKarti` (molekül), `UrunIzgarasi` (organizma). Sayfalar `useAsyncData` ile SSR'de çeker; `?q=`, `?sayfa=`, `?siralama=` URL'de durur; yükleme, hata (TEKRAR DENE) ve boş durum var; bulunamayan marka `showError` 404. `SearchOverlay` formu `/arama?q=` adresine gider. `/kampanya/[slug]` yapılmadı: kampanya kaydında ürün bağı yok, API'de detay ucu yok. CLAUDE.md ve README güncellendi (21 molekül, 33 organizma).
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı (4 rota prerender). Dev sunucusu ve API açılmadı, sayfalar tarayıcıda denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 26: Faz S3a, ürün yorumları ve "Yorumlarım" (GEREKSINIMLER.md P4, P17, V7, V8, S3, S4, S5, S11, S15, R3, R4, R5, AD1-AD6)
+- Tarih: 2026-12-21
+- Araç: Claude Code
 - İstek: ürün sayfasında yorum listesi ve yorum yazma; `/hesap/yorumlarim`; Firestore `yorumlar` koleksiyonu ve kuralı; footer'a MARKALAR ve KAMPANYALAR bağlantıları.
 - Yapılan: `yorum` store'u (10. Pinia store; Firestore `yorumlar/{uid}_{urunId}`, ürün yorumları, kullanıcının yorumları, ekle/güncelle/sil, Türkçe hata mesajı). `katalog` store'una `yorumlariGetir` (API seed yorumları). Yeni bileşenler: `BaseRating` (atom), `YildizSecimi`, `YorumKarti` (molekül), `YorumFormu`, `UrunYorumlari` (organizma); `app/types/yorum.ts`. Ürün sayfasında API yorumları SSR (`useAsyncData`, `?yorumSayfa=`), Firestore yorumları yalnızca `useIstemciHazir` sonrası; giriş yoksa "YORUM YAZMAK İÇİN GİRİŞ YAP". `/hesap/yorumlarim` sayfası ve hesap menüsüne YORUMLARIM. `firestore.rules`'a yalnızca `yorumlar` bloğu eklendi. CLAUDE.md ve README güncellendi (17 atom, 23 molekül, 35 organizma).
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı (4 rota prerender). Dev sunucusu ve API açılmadı, kurallar yayınlanmadı, yorum yazma tarayıcıda denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 27: Faz S3b, Adreslerim sayfası ve adres ekle/düzenle penceresi (GEREKSINIMLER.md K3, K4, P15, P29, S3, S15, V7, R3, R4, R5, AD1-AD6)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: hesapta "Adreslerim" sayfası (liste, ekle, düzenle, sil) ve erişilebilir adres penceresi.
 - Yapılan: `adres` store'una `sil` eylemi ve `hata` durumu eklendi (`yukle` hatayı artık Türkçe mesajla `hata`ya yazar, mevcut davranış aynı). `kaydet` zaten ekle/güncelle yaptığı için ayrı `guncelle` yazılmadı. Yeni: `AdresKarti` (molekül), `AdresFormu`, `AdresPenceresi`, `AdresListesi` (organizma), `app/utils/adres.ts` (boş adres, alan doğrulaması), `AdresHatalari` tipi, `/hesap/adreslerim` sayfası ve hesap menüsünde ADRESLERİM. Pencere: `role="dialog"`, `aria-modal`, `aria-labelledby`, Esc, açılınca ilk alana odak, Tab pencerede döner, kapanınca tetikleyiciye odak, arka plan kaydırması kilitli. Doğrulama gönderimde ve alandan çıkınca. Ödeme sayfası değişmedi (adres formu orada ayrı yazılı, çift form var). `adresler` kuralı sahibine okuma/yazma verdiği için yeni eylemler çalışır. CLAUDE.md ve README güncellendi (17 atom, 24 molekül, 38 organizma).
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı (4 rota prerender). Dev sunucusu açılmadı, pencere ve silme tarayıcıda denenmedi, kurallar yayınlanmış mı kontrol edilmedi.
 - Elle düzeltme: 
 
 ## Giriş 28: Faz S4, hızlı ürün önizleme penceresi ve mini sepet (GEREKSINIMLER.md K4, P26, P31, T13, S6, S7, R4, AD1-AD6)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: ürün kartından açılan hızlı önizleme penceresi, header'daki sepet simgesinden açılan mini sepet; odak yönetimi tek composable'da.
 - Yapılan: `useDialogOdak` composable'ı (ilk öğeye odak, Tab döngüsü, kaydırma kilidi, odağı geri verme, kaldırılınca temizlik); `AdresPenceresi` odak kodunu bununla değiştirdi (ilk odak yine `input, select`, davranış aynı). `arayuz` store'una `onizlemeUrunId`, `miniSepet` ve aç/kapat eylemleri. `ProductCard`'a göz düğmesi ve `onizle` olayı (yalnızca olayı dinleyen kartta çizilir); `KategoriSayfasi`, `ProductSlider`, `RecommendStrip`, `UrunIzgarasi`, `SearchOverlay` olayı `arayuz.onizlemeAc`'a bağlar. Yeni organizmalar `UrunOnizlemePenceresi` (katalogdan ürün, `BaseSpinner`/`DurumKutusu`, `guncelStok` ile beden seçimi, `sepete-ekle`, ürün sayfası bağlantısı) ve `MiniSepet` (sepet store eylemleri, `useIstemciHazir` sonrası dolar); ikisi `AppShell`'e bağlandı. `CartLink` düğme oldu (`aria-haspopup`, `aria-expanded`, `ac` olayı). `CartAddedPanel` değişmedi. CLAUDE.md ve README güncellendi (17 atom, 24 molekül, 40 organizma, 8 composable).
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı (4 rota prerender). Dev sunucusu açılmadı, pencereler tarayıcıda denenmedi. `favoriler`, `urunler`, `urun/[id]` sayfaları izin dışı olduğu için olayı bağlamadı; bu sayfalardaki kartlarda önizleme düğmesi yok. Önizleme düğmesi tüm kartlara bağlandı, koşul sadeleştirildi (Faz S4b).
 - Elle düzeltme: 
 
 ## Giriş 29: Faz R1, ekran boyutu sınırları ve mobil menü (GEREKSINIMLER.md S14, P27, K5, T11, AD1-AD6)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: mobil < 768px, tablet 768–1023px, masaüstü ≥ 1024px tek sınır seti; 1024px altında çalışan hamburger menü; küçük ekran header/footer; yatay taşma yok. Masaüstü görünüm değişmez.
 - Yapılan: Envanter: projede yalnızca 3 boyut sorgusu vardı (480px iki yerde, 640px bir yerde), ikisi `AdresFormu`/`AdresPenceresi`, biri `UrunOnizlemePenceresi`; hepsi 767px'e çekildi. Sayfa dosyalarında `@media` yok. `arayuz` store'una `mobilMenuAcik`, `mobilMenuAc`, `mobilMenuKapat`. Yeni `MobilMenu` organizması (soldan panel, KADIN/ERKEK akordeonu masaüstüyle aynı `KADIN_MENU`/`ERKEK_MENU` verisiyle, arama, hesap, favoriler, sepet; `role="dialog"`, `aria-modal`, `aria-labelledby`, Esc, arka plan tıklaması, `useDialogOdak`, rota değişince ve masaüstü genişliğine geçince kapanır; giriş durumu ve sepet adedi `useIstemciHazir` sonrası), `AppShell`'e bağlandı. `AppHeader`: 1023px altında hamburger (`aria-label`, `aria-expanded`, `aria-controls`), masaüstü menü gizli, favoriler simgesi, arama ve sepet yalnızca simge, 44px hedefler. `MenuPanel` küçük ekranda gizli. `AppFooter` tablette iki, mobilde tek sütun, 44px hedefler. `SearchOverlay` küçük ekranda tam genişlik (2/3 sütun öneri ızgarası, simge düğmeleri). `BaseIcon`'a `menu` ve `favori` ikonları. `main.css`: küçük ekranda `--header-yukseklik` 48px, `body` `overflow-x: clip`. CLAUDE.md ve README güncellendi (41 organizma; "henüz bağlı değil" cümlesi düzeltildi).
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; mobil menü ve 320px taşma kontrolü tarayıcıda denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 30: Faz R2a, liste sayfaları ve mobil filtre paneli (GEREKSINIMLER.md K4, K5, S14, P2, P28, S3, S5, S6, T11, T13, R4, R5, AD1-AD6)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: liste sayfaları mobilde 2, tablette 3 sütun; dokunmatikte 44px kart eylemleri; 1024px altında mevcut filtre bileşenini kullanan açılır filtre paneli; masaüstü değişmez.
 - Yapılan: `main.css`'e tek `.kart-izgarasi` sınıfı; `KategoriSayfasi`, `UrunIzgarasi`, `RecommendStrip`, `urunler`, `favoriler`, `markalar`, `kampanyalar` bunu kullanıyor. `ProductCard`'da dokunmatik/küçük ekran 44px hedefler ve beden listesi düzeni. Yeni `MobilFiltrePaneli` organizması; `FilterSidebar`'a `gomulu` prop'u; `arayuz` store'una `filtrePaneliAcik`; `BaseBadge`'e `sayac` varyantı. `SayfalamaKontrol`, `DurumKutusu`, `MarkaKarti`, `KampanyaKarti`, `arama`, `marka/[slug]` için küçük ekran kuralları. CLAUDE.md ve README güncellendi (42 organizma).
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim, panel ve 320px taşma tarayıcıda denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 31: Faz R2b, ürün sayfası, ana sayfalar ve kampanya sütunları responsive (GEREKSINIMLER.md K3, K4, K5, S14, P1, P4, P6, P31, R4, T11, AD1-AD6)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: `/urun/[id]`, `/`, `/kadin`, `/erkek` mobil ve tablette çalışsın; `/kampanyalar` mobilde 1, tablette 2 sütun; masaüstü değişmez; düzen yalnızca CSS ile.
 - Yapılan: Yalnızca `<style scoped>` eklemeleri (şablon ve script değişmedi, yeni bileşen yok). Ürün sayfasında tek sütun, yatay galeri, 44px hedefler, yatay öneri şeridi. `SizeSelector`/`StockBalloon` balonu satıra göre yerleşiyor. `SidePanel`, `StockModal`, `StoreFinder`, yorum bileşenleri, `HeroBanner`, `ProductSlider`, `CinsiyetAnaSayfa`, `index`, `kampanyalar` için küçük ekran kuralları. CLAUDE.md ve README güncellendi.
 - Not: `HeroBanner` `/videolar/banner.mp4` yolunu kullanıyor ama dosya depoda yok (yalnızca poster görünür); temizlik fazına bırakıldı.
@@ -222,24 +252,32 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Elle düzeltme: 
 
 ## Giriş 32: Faz R3, sepet, ödeme, hesap, giriş/kayıt, bilgi ve hata sayfaları responsive (GEREKSINIMLER.md K3, K4, K5, S2, S14, S15, P7-P13, P14-P26, P29, P30, P32, R4, T11, AD1-AD6)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: kalan sayfalar mobil ve tablette çalışsın; masaüstü görünüm ve davranış, ödeme akışının mantığı ve doğrulama değişmesin; responsive grubu kapansın.
 - Yapılan: `@media` içi stil eklemeleri (yeni bileşen yok). Sepet yatay ürün kartı ve tek sütun; ödeme tek sütun, `odeme` layout header'ı 48px; hesap menüsü yatay sekme çubuğu; bilgi sayfaları tek sütun; mini sepet ve sepete eklendi panelinde 44px düğmeler. `main.css`: 1023px altında `--girdi-yukseklik` 44px, mobilde atom girdileri 16px. `FormAlan` ikon yüksekliği ve `BaseSelect` ok konumu bu değişkene bağlandı (masaüstünde aynı değer). Tek script eklemesi: `AccountSidebar` aktif sekmeyi yatay çubukta görünür yapar (`scrollLeft`); ayrıca `nav`e `aria-label`. CLAUDE.md ve README güncellendi.
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim ve 320px taşma tarayıcıda denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 33: Faz G1, header ve ana sayfaların masaüstü görsel yaklaştırması (GEREKSINIMLER.md K5, K7, P1, T11, S3, S4, S5, AD1-AD6, R4, S14)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: header ve `/`, `/kadin`, `/erkek` masaüstünde referans ölçülerine yaklaşsın; telifli görsel, logo, yazı tipi ve metin kullanılmasın; mobil ve tablet davranışı değişmesin.
 - Yapılan: `main.css`'te sistem yazı yığını, header 48px, hero ve renk değişkenleri. `AppHeader` masaüstü ölçüleri. `HeroBanner` videosuz, `slaytlar` prop'lu görsel slayt (kadında 7x2 ızgara ve duraklat). Yeni: `KategoriKutusu`, `SlaytGostergesi` (molekül), `app/types/anasayfa.ts`; `BaseIcon`'a `oynat`, `duraklat`. Stil bölümü ve etiketler uydurma Türkçe metinlerle. `MenuPanel`'de tek başlık Türkçeleştirildi. CLAUDE.md ve README güncellendi (17 atom, 26 molekül, 42 organizma).
 - Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim tarayıcıda denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 34: Faz G2, menü paneli, sepet ve ürün sayfası masaüstü görsel yaklaştırması (GEREKSINIMLER.md K3, K5, K7, P4, P7, T11, S3, S4, S5, S14, R4, AD1-AD6)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: menü paneli, sepet (boş ve dolu) ve ürün bilgi kutusu masaüstünde referans ölçülerine yaklaşsın; telifli ad ve metin kullanılmasın; işlev, veri akışı, mobil ve tablet düzeni değişmesin.
 - Yapılan: `main.css`'e menü, perde, şerit, bilgi kutusu ve onay rengi değişkenleri. `MenuPanel`, `CartTabs`, `RecommendStrip`, `sepet.vue`, `urun/[id].vue` stilleri. Menü adları (`utils/menu.ts`, `MenuPanel`, header'daki SEÇKİLER) ve sepet metinleri uydurma Türkçe metinlerle değişti; slug'lar aynı. Yeni bileşen yok (17 atom, 26 molekül, 42 organizma). CLAUDE.md ve README güncellendi.
 - Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim tarayıcıda denenmedi.
 - Elle düzeltme: 
 
 ## Giriş 35: Faz C1, telifli ad temizliği ve küçük düzeltmeler (GEREKSINIMLER.md K7, K9, R3, P3, T11, AD1-AD6; erişilebilirlik: bölüm 11 bonus)
+- Tarih: 2026-12-22
+- Araç: Claude Code
 - İstek: program/koleksiyon, marka, kişi ve karakter adları ile kullanılmayan Google Fonts bağlantısı kaldırılsın; site adı kalsın; çıkışta yorum store'u sıfırlansın; ikon düğmeleri taransın; `/arama` aralık dışı sayfa düzeltilsin; onay yeşili `#00875f` olsun.
 - Yapılan: `utils/menu.ts` ve `utils/alt-sekmeler.ts` etiket ve slug'ları; ana sayfadaki üyelik ve müzik bölümleri; footer, hesap, bakiye, ödeme ve ürün sayfasındaki adlar; sosyal giriş düğmesindeki marka adı ve logosu nötr metin ve `BaseDot` ile değişti. `nuxt.config.ts`'ten font bağlantıları kaldırıldı. `firebase.client.ts`'e `useYorumStore().sifirla()`. `arama.vue` son sayfaya `replace` ile yönlendiriyor. `--renk-onay` artık `--renk-yesil`'e bağlı. İkon düğmesi taramasında eksik `aria-label` bulunmadı. `server-api/` içinde gerçek ad bulunmadı. README, CLAUDE.md güncellendi.
 - Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; değişiklikler tarayıcıda denenmedi.
@@ -250,4 +288,12 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - İstek: `placehold.co` adresleri, kullanıcının `public/gorseller/` altına indirdiği telifsiz fotoğraflarla değiştirilsin; görsel dosyalarına dokunulmasın.
 - Yapılan: `veri-uret.ts`'e rastgelesiz (kategori, cinsiyet, ad) → dosya eşlemesi, kategori, marka ve kampanya görselleri; veri `npm run api:veri` ile yeniden üretildi (görsel dışı alan değişmedi). `tohum-veri.ts`, ana sayfalar, menü paneli ve ölçü alma görseli güncellendi. Ürün sayfası galerisi 1-2 görsele göre ortalanıyor; gereksiz oynat ve ok düğmeleri gizleniyor. README ve CLAUDE.md güncellendi.
 - Doğrulama: `nuxi typecheck` ve `typecheck:api` temiz, `: any` araması 0, `nuxi build` başarılı, kodda ve veride `placehold.co` adresi 0, üretilen her görsel yolu dosya olarak var. `api:kontrol` API başlattığı için çalıştırılmadı. Tarayıcıda denenmedi.
+- Elle düzeltme: 
+
+## Giriş 37: Faz D1b, teslim sağlamlaştırma (GEREKSINIMLER.md R1, R2, R6, D2, D7, F5, Y2)
+- Tarih: 2026-12-22
+- Araç: Claude Code
+- İstek: `npm install` + `npm run dev` ile Nuxt ve API birlikte açılsın; `.env` hazırlansın; Firebase yapılandırması yokken uygulama açılsın; CORS, render kuralları, README ve AI-LOG güncellensin.
+- Yapılan: `dev`, `dev:nuxt`, `start`, `postinstall` betikleri; `scripts/env-hazirla.mjs`; `.nvmrc` (24); `firebase.client.ts` yapılandırma boşsa Firebase'i başlatmaz; CORS `localhost` ve `127.0.0.1` her port; tüm sayfalara açık `routeRules` (SSS ve iletişim SSG); README, CLAUDE.md, `AGENTS.md`; AI-LOG başlıkları birleştirildi.
+- Doğrulama: `nuxi typecheck` ve `typecheck:api` temiz, `: any` araması 0, `nuxi build` başarılı (büyük paket ve `cache-driver` uyarıları). `nuxi generate` iki denemede de hata verdi (`/urunler?kategori=` prerender sırasında `EPERM rename`). `npm install`, `env-hazirla.mjs`, `api:kontrol`, dev sunucusu ve tarayıcı denenmedi.
 - Elle düzeltme: 

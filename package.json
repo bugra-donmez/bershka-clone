@@ -4,15 +4,17 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "concurrently -n nuxt,api -c cyan,green \"npm run dev:nuxt\" \"npm run api\"",
+    "dev:nuxt": "nuxt dev",
+    "start": "npm run dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
+    "postinstall": "node scripts/env-hazirla.mjs && nuxt prepare",
     "api": "tsx server-api/src/index.ts",
     "api:veri": "tsx server-api/scripts/veri-uret.ts",
     "api:kontrol": "tsx server-api/scripts/kontrol.ts",
     "typecheck:api": "tsc -p server-api --noEmit",
-    "dev:tum": "concurrently -n nuxt,api -c cyan,green \"npm run dev\" \"npm run api\""
+    "dev:tum": "npm run dev"
   },
   "dependencies": {
     "@pinia/nuxt": "^1.0.3",

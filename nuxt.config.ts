@@ -19,6 +19,8 @@ app: {
     '/gizlilik': { prerender: true }, // sabit metin
     '/iade-kosullari': { prerender: true }, // sabit metin
     '/kullanim-kosullari': { prerender: true }, // sabit metin
+    '/sss': { prerender: true }, // sabit metin
+    '/iletisim': { prerender: true }, // sabit metin, form tarayıcıda çalışır
     // SSR: arama motoru ve ilk yükleme hızı için sunucuda üretilen sayfalar
     '/': { ssr: true }, // ana sayfa, ürün şeridi
     '/kadin': { ssr: true }, // kadın ana sayfası
@@ -26,9 +28,22 @@ app: {
     '/kadin/**': { ssr: true }, // kadın kategori listeleri
     '/erkek/**': { ssr: true }, // erkek kategori listeleri
     '/urun/**': { ssr: true }, // ürün detayı, ürüne özgü başlık
-    // CSR: giriş yapmış kullanıcıya özel, tarayıcıda çizilen sayfalar
+    '/urunler': { ssr: true }, // tüm ürünler listesi
+    '/arama': { ssr: true }, // arama sonuçları
+    '/markalar': { ssr: true }, // marka listesi
+    '/marka/**': { ssr: true }, // marka sayfası
+    '/kampanyalar': { ssr: true }, // kampanyalar
+    // CSR: oturuma ya da tarayıcıdaki veriye bağlı, tarayıcıda çizilen sayfalar
     '/sepet': { ssr: false }, // sepet kullanıcıya özel
-    '/hesap/**': { ssr: false } // hesap sayfaları kullanıcıya özel
+    '/odeme': { ssr: false }, // ödeme adımları, giriş ve sepet gerekir
+    '/siparis-alindi/**': { ssr: false }, // kullanıcının siparişi
+    '/favoriler': { ssr: false }, // favoriler kullanıcıya özel
+    '/hesap': { ssr: false }, // hesap özeti
+    '/hesap/**': { ssr: false }, // hesap sayfaları kullanıcıya özel
+    '/siparislerim': { ssr: false }, // eski adres, /hesap/siparislerim'e yönlendirir
+    '/giris': { ssr: false }, // oturum durumu yalnızca tarayıcıda bilinir
+    '/kayit': { ssr: false }, // oturum durumu yalnızca tarayıcıda bilinir
+    '/admin/**': { ssr: false } // yönetici aracı
   },
   runtimeConfig: {
     public: {

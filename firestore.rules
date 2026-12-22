@@ -28,7 +28,7 @@ service cloud.firestore {
                             && request.resource.data.keys().hasOnly(['stok'])
                             && request.resource.data.stok is map;
       allow delete: if request.auth != null
-                    && request.auth.uid == 'ROidNZeqNpc0OYWeIDNHiGQSLmr2';
+                    && request.auth.uid == 'ADMIN_UID_BURAYA';
     }
 
     // Sepet: doküman adı kullanıcının uid'si
