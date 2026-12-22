@@ -73,6 +73,27 @@ function filtreSifirla() {
   filtre.yeni = false
 }
 
+// Küçük ekran araç çubuğu ve filtre paneli. Sıralama filtre sayısına katılmaz.
+const istemciHazir = useIstemciHazir()
+const filtreSayisi = computed(() => {
+  if (!istemciHazir.value) return 0
+  const fiyatDaraltildi = filtre.fiyatMin > sinirlar.value.min || filtre.fiyatMax < sinirlar.value.max
+  return (
+    filtre.renkler.length +
+    filtre.bedenler.length +
+    Number(fiyatDaraltildi) +
+    Number(filtre.indirimli) +
+    Number(filtre.yeni)
+  )
+})
+
+const siralama = computed({
+  get: () => filtre.sirala,
+  set: (deger: string) => {
+    filtre.sirala = deger === 'artan' || deger === 'azalan' ? deger : ''
+  }
+})
+
 // Başka kategoriye geçilince her şeyi sıfırla
 watch(
   () => props.slug,
@@ -210,6 +231,29 @@ onUnmounted(() => window.removeEventListener('resize', seritGuncelle))
         <button type="button" :disabled="kolon === 4" aria-label="Daha az ürün" @click="kolon = 4">−</button>
         <button type="button" :disabled="kolon === 6" aria-label="Daha fazla ürün" @click="kolon = 6">+</button>
       </div>
+
+      <!-- 1023px ve altı: CSS ile gösterilir -->
+      <div class="arac-kucuk">
+        <span v-if="!yukleniyor && !hata" class="adet">{{ liste.length }} ÜRÜN</span>
+
+        <BaseSelect v-model="siralama" variant="arac" aria-label="Sıralama">
+          <option value="">Sıralama</option>
+          <option value="artan">Artan fiyat</option>
+          <option value="azalan">Azalan fiyat</option>
+        </BaseSelect>
+
+        <BaseButton
+          variant="cerceveli"
+          class="filtre-ac"
+          aria-haspopup="dialog"
+          aria-controls="mobil-filtre-paneli"
+          :aria-expanded="arayuz.filtrePaneliAcik"
+          @click="arayuz.filtrePaneliAc()"
+        >
+          FİLTRELE
+          <BaseBadge v-if="filtreSayisi > 0" variant="sayac">{{ filtreSayisi }}</BaseBadge>
+        </BaseButton>
+      </div>
     </div>
 
     <div class="alan">
@@ -247,7 +291,7 @@ onUnmounted(() => window.removeEventListener('resize', seritGuncelle))
           }}
         </p>
 
-        <div v-else class="grid" :style="{ '--kolon': kolon }">
+        <div v-else class="kart-izgarasi" :style="{ '--kolon': kolon }">
           <ProductCard v-for="u in gorunen" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
         </div>
 
@@ -259,6 +303,19 @@ onUnmounted(() => window.removeEventListener('resize', seritGuncelle))
       <span>KOMBİN KAZANIR %10'A VARAN İNDİRİM</span>
       <NuxtLink :to="`/${cinsiyet}/hepsi`">Alışverişe başla</NuxtLink>
     </div>
+
+    <MobilFiltrePaneli
+      :filtre="filtre"
+      :tum-renkler="tumRenkler"
+      :tum-bedenler="tumBedenler"
+      :sinir-min="sinirlar.min"
+      :sinir-max="sinirlar.max"
+      :musait-renkler="musaitRenkler"
+      :musait-bedenler="musaitBedenler"
+      :sonuc-sayisi="liste.length"
+      :temizlenebilir="filtreSayisi > 0 || !!filtre.sirala"
+      @temizle="filtreSifirla"
+    />
   </div>
 </template>
 
@@ -396,11 +453,6 @@ h1 {
   min-width: 0;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(var(--kolon), 1fr);
-}
-
 .bos {
   padding: 64px 32px;
   text-align: center;
@@ -445,5 +497,95 @@ h1 {
 
 h1.kirmizi {
   color: #d62828;
+}
+
+.arac-kucuk {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .ust {
+    padding-top: var(--bosluk-l);
+  }
+
+  h1 {
+    padding: 0 var(--bosluk-12);
+    font-size: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  .sekme-alan {
+    margin-top: var(--bosluk-s);
+    padding: 0 44px;
+  }
+
+  .sekmeler button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ok {
+    width: 44px;
+  }
+
+  .arac {
+    padding: var(--bosluk-m) var(--bosluk-12) var(--bosluk-12);
+  }
+
+  /* Masaüstü filtre düğmesi, görünüm seçici ve kenar çubuğu yerine küçük araç satırı */
+  .filtre-dugme,
+  .gorunum,
+  .alan > .panel {
+    display: none;
+  }
+
+  .arac-kucuk {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--bosluk-s);
+  }
+
+  .adet {
+    margin-right: auto;
+    font-size: var(--yazi-kucuk);
+    letter-spacing: var(--harf-araligi-ince);
+  }
+
+  .arac-kucuk :deep(.base-select__alan) {
+    min-height: 44px;
+    font-size: var(--yazi-orta);
+  }
+
+  .arac-kucuk .filtre-ac {
+    min-height: 44px;
+    padding: 0 var(--bosluk-m);
+  }
+
+  /* Sabit şerit son kartları örtmesin; metin sığmazsa sarar */
+  .sayfa {
+    padding-bottom: 56px;
+  }
+
+  .serit,
+  .serit.kaydirili {
+    left: 0;
+    flex-wrap: wrap;
+    column-gap: var(--bosluk-10);
+    row-gap: 0;
+    height: auto;
+    min-height: 44px;
+    padding: 0 var(--bosluk-s);
+    font-size: var(--yazi-kucuk);
+    text-align: center;
+  }
+
+  .serit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 </style>

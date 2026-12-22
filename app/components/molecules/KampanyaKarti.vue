@@ -61,4 +61,15 @@ p {
   font-size: var(--yazi-kucuk);
   letter-spacing: var(--harf-araligi-ince);
 }
+
+h2,
+p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  h2 {
+    font-size: var(--yazi-normal);
+  }
+}
 </style>

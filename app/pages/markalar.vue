@@ -27,7 +27,7 @@ useSayfaSeo({
 
     <DurumKutusu v-else-if="!markalar || markalar.length === 0" baslik="HENÜZ MARKA YOK" />
 
-    <div v-else class="izgara">
+    <div v-else class="kart-izgarasi izgara">
       <MarkaKarti v-for="m in markalar" :key="m.slug" :marka="m" />
     </div>
   </div>
@@ -41,9 +41,8 @@ h1 {
 }
 
 .izgara {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--bosluk-l);
+  --izgara-sutun-bosluk: var(--bosluk-l);
+  --izgara-satir-bosluk: var(--bosluk-l);
 }
 
 .yukleniyor {

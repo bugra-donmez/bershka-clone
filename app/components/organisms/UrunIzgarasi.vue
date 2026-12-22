@@ -12,7 +12,7 @@ const emit = defineEmits<{ sayfaDegisti: [sayfa: number] }>()
 
 <template>
   <section class="izgara-alan">
-    <div class="izgara">
+    <div class="kart-izgarasi">
       <ProductCard v-for="u in urunler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
     </div>
     <SayfalamaKontrol :sayfa="sayfa" :toplam-sayfa="toplamSayfa" class="sayfalama" @degistir="emit('sayfaDegisti', $event)" />
@@ -20,11 +20,6 @@ const emit = defineEmits<{ sayfaDegisti: [sayfa: number] }>()
 </template>
 
 <style scoped>
-.izgara {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
 .sayfalama {
   margin: var(--bosluk-xl) 0;
 }

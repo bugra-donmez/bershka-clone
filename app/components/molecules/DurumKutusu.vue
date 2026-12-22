@@ -39,4 +39,15 @@ p {
   font-size: var(--yazi-orta);
   line-height: 1.5;
 }
+
+@media (max-width: 767px) {
+  .durum-kutusu {
+    padding: var(--bosluk-xl) var(--bosluk-12);
+    overflow-wrap: anywhere;
+  }
+
+  .durum-kutusu .base-button {
+    min-height: 44px;
+  }
+}
 </style>

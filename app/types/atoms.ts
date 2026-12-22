@@ -4,7 +4,7 @@ export type BaseInputVariant = 'sayfa' | 'arac' | 'bulten' | 'alan' | 'bulten-ku
 
 export type BaseCheckboxVariant = 'onay' | 'sart' | 'hesap' | 'filtre'
 
-export type BaseBadgeVariant = 'yeni' | 'kart' | 'cerceveli' | 'altin' | 'tukendi'
+export type BaseBadgeVariant = 'yeni' | 'kart' | 'cerceveli' | 'altin' | 'tukendi' | 'sayac'
 
 export type BaseSelectVariant = 'form' | 'arac' | 'telefon'
 

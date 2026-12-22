@@ -60,7 +60,7 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 |---|---|
 | Atom (17) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseRating, BaseSelect, BaseSpinner, BaseTextarea |
 | Molekül (24) | AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
-| Organizma (41) | MobilMenu, MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
+| Organizma (42) | MobilFiltrePaneli, MobilMenu, MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
 ### Bağımlılık kuralları
@@ -84,7 +84,10 @@ Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
 - 1023px ve altında header'da hamburger düğmesi çıkar (`aria-label="Menüyü aç"`, `aria-expanded`, `aria-controls`); masaüstü menü ve `MenuPanel` gizlenir. Header'da logo, arama, favoriler ve sepet simgeleri kalır; header yüksekliği 48px olur.
 - `MobilMenu` organizması soldan açılan paneldir: KADIN ve ERKEK akordeonları (masaüstü menüyle aynı `KADIN_MENU` / `ERKEK_MENU` verisi ve bağlantıları), arama, hesap, favoriler ve sepet. `role="dialog"`, `aria-modal`, Esc, arka plana tıklama, odak tuzağı (`useDialogOdak`), rota değişince ve masaüstü genişliğine geçince kapanır. Açık/kapalı durumu `arayuz` store'unda (`mobilMenuAcik`).
 - Footer tablette iki, mobilde tek sütundur; dokunma hedefleri en az 44x44 px. `body` yatay kaydırma yapmaz.
-- Sayfaların duyarlılığı sonraki fazlardadır (R2, R3).
+- Liste sayfaları (kategori, `/urunler`, `/arama`, `/markalar`, `/marka/[slug]`, `/kampanyalar`, `/favoriler`) `main.css` içindeki tek `.kart-izgarasi` sınıfını kullanır: mobilde 2, tablette 3 sütun; masaüstü sütun sayısı bileşenin `--kolon` değeridir.
+- Dokunmatik (`hover: none`) ya da 1023px altında ürün kartı düğmeleri ve beden seçenekleri en az 44x44 px'tir.
+- Kategori sayfalarında 1023px altında kenar çubuğu yerine sonuç sayısı, sıralama ve FİLTRELE düğmesi (uygulanmış filtre sayısı rozetiyle) vardır. Düğme `MobilFiltrePaneli`'ni açar: sağdan açılan `role="dialog"` panel, içinde `FilterSidebar`, altta TEMİZLE ve SONUÇLARI GÖSTER (n). Esc, arka plana tıklama, odak tuzağı, rota değişimi ve masaüstü genişliğine geçiş desteklenir. Açık durumu `arayuz` store'unda (`filtrePaneliAcik`, kalıcı değil); filtre değerleri `KategoriSayfasi`'ndadır.
+- Ürün, sepet, ödeme, hesap ve bilgi sayfaları R2b ve R3'te ele alınacaktır.
 
 ## Sayfa render stratejisi
 

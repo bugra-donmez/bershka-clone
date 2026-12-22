@@ -162,4 +162,22 @@ p {
   justify-content: center;
   padding: 64px 0;
 }
+
+@media (max-width: 1023px) {
+  .geri {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .arac {
+    flex-wrap: wrap;
+    gap: var(--bosluk-s);
+  }
+
+  .arac :deep(.base-select__alan) {
+    max-width: 100%;
+    min-height: 44px;
+  }
+}
 </style>

@@ -80,7 +80,7 @@ Asgari sayılar: 15 atom, 12 molekül, 8 organizma, 4 layout (`default`, `odeme`
 
 ### Geçiş durumu
 
-Atomic Design geçişi tamamlandı: 17 atom, 24 molekül, 41 organizma, 4 layout. Veri çeken sayfalarda yükleme (`BaseSpinner`), hata ve boş durum (`DurumKutusu`) vardır. Ayrıntılı bileşen listesi README.md içindedir.
+Atomic Design geçişi tamamlandı: 17 atom, 24 molekül, 42 organizma, 4 layout. Veri çeken sayfalarda yükleme (`BaseSpinner`), hata ve boş durum (`DurumKutusu`) vardır. Ayrıntılı bileşen listesi README.md içindedir.
 
 ## Ekran sınırları (responsive)
 
@@ -169,11 +169,11 @@ Toplu iade tamam: `siparis` store'undaki `iadeEt` transaction'ı siparişin tama
 Sırayla:
 
 0. [x] **Nuxt 4 → Nuxt 3 geçişi (Faz N1):** `nuxt ^3.21.11`, `future.compatibilityVersion: 4`.
-1. [x] **Atomic Design:** tamamlandı (şu an 17 atom, 24 molekül, 41 organizma, 4 layout). Faz S1'de `BaseTextarea` 15., Faz N2d'de `BaseSpinner` 16. atom oldu.
+1. [x] **Atomic Design:** tamamlandı (şu an 17 atom, 24 molekül, 42 organizma, 4 layout). Faz S1'de `BaseTextarea` 15., Faz N2d'de `BaseSpinner` 16. atom oldu.
 2. **TypeScript temizliği:** `catch` içinde `any` yerine `unknown`; merkezi `types/` içinde en az 12 tip.
 3. **Nuxt gereksinimleri:** [x] `routeRules` ile SSR 6 / SSG 4 / CSR 2, `useSeoMeta`, `error.vue`, sayfa geçişi (Faz N2a tamam), 7 composable (Faz S4'te `useDialogOdak` ile 8), Open Graph, hidrasyon düzeltmesi (Faz N2b tamam), 3 route middleware (Faz N2c tamam), yükleme/hata/boş durum ve `BaseSpinner` (Faz N2d tamam).
 4. **Veri katmanı:** [x] Faz E1: Express API ve yerel JSON hazır (12 GET uç noktası, 100 ürün/10 kategori/8 marka). [x] Faz E2a: site ürün okumasını Express API'ye ve `katalog` store'una bağladı. [x] Faz E2b: stok Firestore `stoklar` koleksiyonunda (100 ürüne yayıldı). [x] Faz E3: eski `urunler` kuralı ve tohumlama kodu kaldırıldı; eski Nitro `server/` klasörü silindi.
 5. **Eksik sayfalar:** [x] Faz S2: arama sonuçları (`/arama`), `/markalar`, `/marka/[slug]`, `/kampanyalar` (kampanya verisi ürün listesi içermediği için `/kampanya/[slug]` yok). [x] Faz S3a: ürün yorumları (ürün sayfasında liste ve yazma) ve `/hesap/yorumlarim`; footer'a MARKALAR ve KAMPANYALAR. [x] Faz S3b: `/hesap/adreslerim` (liste, ekle, düzenle, sil) ve erişilebilir adres penceresi (`AdresPenceresi`). [x] Faz S4: hızlı ürün önizleme (`UrunOnizlemePenceresi`, kartta göz düğmesi, `onizle` olayı) ve mini sepet (`MiniSepet`, header'daki sepet düğmesi); `arayuz` store'u `onizlemeUrunId` ve `miniSepet` tutar. Önizleme düğmesi yalnızca `@onizle` bağlı kartlarda görünür; `favoriler`, `urunler` ve `urun/[id]` sayfaları S4b'de bağlandı.
-6. **Responsive:** mobil, tablet, masaüstü. [x] Faz R1: ortak ekran sınırları, `MobilMenu` hamburger menüsü, küçük ekran header/footer, yatay taşma önleme. Sayfaların ve kalan bileşenlerin duyarlılığı R2 ve R3'te.
+6. **Responsive:** mobil, tablet, masaüstü. [x] Faz R1: ortak ekran sınırları, `MobilMenu` hamburger menüsü, küçük ekran header/footer, yatay taşma önleme. [x] Faz R2a: liste sayfaları (ortak `.kart-izgarasi` sınıfı: mobil 2, tablet 3 sütun), ürün kartı dokunma hedefleri, `MobilFiltrePaneli` (`arayuz.filtrePaneliAcik`). Kalan: R2b ve R3 (ürün, sepet, ödeme, hesap, bilgi sayfaları).
 7. **Bershka'ya görsel yaklaştırma:** font, yazı boyutları, boşluklar ve renkler (ölçüler referans görüntülerden veya geliştirici araçlarından alınır). Görseller yer tutucu ya da telifsizdir; telifli görsel kullanılmaz.
 8. **Teslim:** README, AI-LOG, en az 50 commit, temiz `npm install` denemesi, demo videosu, kısa rapor, depo erişimi.

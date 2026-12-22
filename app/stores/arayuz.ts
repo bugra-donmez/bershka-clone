@@ -25,7 +25,9 @@ export const useArayuzStore = defineStore('arayuz', {
     onizlemeUrunId: null as number | null,
     miniSepet: false,
     // Küçük ekran (1024px altı) hamburger menüsü
-    mobilMenuAcik: false
+    mobilMenuAcik: false,
+    // Küçük ekran filtre paneli (kategori sayfaları)
+    filtrePaneliAcik: false
   }),
 
   actions: {
@@ -78,6 +80,12 @@ export const useArayuzStore = defineStore('arayuz', {
     },
     mobilMenuKapat() {
       this.mobilMenuAcik = false
+    },
+    filtrePaneliAc() {
+      this.filtrePaneliAcik = true
+    },
+    filtrePaneliKapat() {
+      this.filtrePaneliAcik = false
     }
   }
 })

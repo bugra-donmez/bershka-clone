@@ -10,6 +10,8 @@ const props = defineProps<{
   sinirMax: number
   musaitRenkler: Set<string>
   musaitBedenler: Set<string>
+  // Mobil filtre panelinin içinde: kenar çubuğu ölçüleri ve kendi TEMİZLE düğmesi olmaz
+  gomulu?: boolean
 }>()
 
 const emit = defineEmits<{ temizle: [] }>()
@@ -60,7 +62,7 @@ function tl(n: number) {
 </script>
 
 <template>
-  <aside class="panel">
+  <component :is="gomulu ? 'div' : 'aside'" class="panel" :class="{ gomulu }">
     <div class="bolum">
       <p class="baslik ust">SIRALA</p>
       <button
@@ -168,8 +170,8 @@ function tl(n: number) {
       <span class="alt">En yeni ürünleri gör</span>
     </BaseCheckbox>
 
-    <button type="button" class="temizle" :disabled="!aktif" @click="emit('temizle')">TEMİZLE</button>
-  </aside>
+    <button v-if="!gomulu" type="button" class="temizle" :disabled="!aktif" @click="emit('temizle')">TEMİZLE</button>
+  </component>
 </template>
 
 <style scoped>
@@ -419,5 +421,49 @@ function tl(n: number) {
   border-color: #e5e5e5;
   color: #ccc;
   cursor: default;
+}
+
+/* Mobil panel içi: kaydırmayı panel yapar, dokunma hedefleri 44px */
+.panel.gomulu {
+  position: static;
+  height: auto;
+  overflow: visible;
+  padding: var(--bosluk-m);
+}
+
+.gomulu .secenek,
+.gomulu .renk-satir,
+.gomulu .onay-ust {
+  min-height: 44px;
+}
+
+.gomulu .beden-kutu {
+  height: 44px;
+}
+
+.gomulu .aralik,
+.gomulu .aralik input,
+.gomulu .aralik input::-webkit-slider-runnable-track {
+  height: 44px;
+}
+
+.gomulu .cizgi {
+  top: 21px;
+  left: 22px;
+  right: 22px;
+}
+
+/* Tutamak 44px dokunma alanı; görünen kare 12px */
+.gomulu .aralik input::-webkit-slider-thumb {
+  width: 44px;
+  height: 44px;
+  margin-top: 0;
+  background: linear-gradient(#000, #000) center / 12px 12px no-repeat;
+}
+
+.gomulu .aralik input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(#000, #000) center / 12px 12px no-repeat;
 }
 </style>

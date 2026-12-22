@@ -53,4 +53,17 @@ function git(hedef: number) {
   padding: 0 var(--bosluk-4);
   color: var(--renk-yazi-soluk);
 }
+
+/* Küçük ekran: 44px hedefler; sığmayan numaralar alt satıra sarar */
+@media (max-width: 1023px) {
+  .sayfalama {
+    gap: var(--bosluk-4);
+  }
+
+  .sayfalama .base-button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--bosluk-s);
+  }
+}
 </style>

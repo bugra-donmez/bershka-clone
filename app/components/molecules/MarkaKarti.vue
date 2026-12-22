@@ -50,4 +50,9 @@ p {
 .marka-karti:hover h2 {
   text-decoration: underline;
 }
+
+h2,
+p {
+  overflow-wrap: anywhere;
+}
 </style>

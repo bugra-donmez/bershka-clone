@@ -47,6 +47,19 @@ withDefaults(defineProps<{ variant?: BaseBadgeVariant }>(), { variant: 'yeni' })
   vertical-align: middle;
 }
 
+/* Sayı rozeti (uygulanmış filtre sayısı) */
+.base-badge--sayac {
+  display: inline-block;
+  min-width: var(--kutu-18);
+  margin-left: var(--bosluk-6);
+  padding: var(--bosluk-2) var(--bosluk-4);
+  border-radius: var(--kutu-18);
+  background: var(--renk-ana);
+  color: var(--renk-zemin);
+  font-size: var(--yazi-10);
+  text-align: center;
+}
+
 /* TÜKENDİ yazısı */
 .base-badge--tukendi {
   font-size: var(--yazi-kucuk);

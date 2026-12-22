@@ -58,7 +58,7 @@ useSayfaSeo({
     />
 
     <template v-else>
-      <section v-if="favoriUrunler.length" class="liste">
+      <section v-if="favoriUrunler.length" class="kart-izgarasi liste">
         <ProductCard v-for="u in favoriUrunler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
       </section>
 
@@ -84,8 +84,7 @@ useSayfaSeo({
 }
 
 .liste {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  --kolon: 6;
   padding-top: 0;
 }
 
@@ -105,5 +104,11 @@ useSayfaSeo({
   margin: 0 auto;
   font-size: 13px;
   line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .bos {
+    padding-top: var(--bosluk-xl);
+  }
 }
 </style>

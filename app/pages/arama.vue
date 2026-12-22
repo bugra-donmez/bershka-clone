@@ -109,4 +109,21 @@ h1 {
   justify-content: center;
   padding: 64px 0;
 }
+
+@media (max-width: 1023px) {
+  .arama-formu :deep(.base-input) {
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  .arama-formu :deep(.base-button) {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  h1 {
+    overflow-wrap: anywhere;
+  }
+}
 </style>

@@ -25,7 +25,7 @@ function bedenSec(beden: string) {
 </script>
 
 <template>
-  <div class="card" @mouseleave="bedenAcik = false">
+  <div class="card" :class="{ 'beden-acik': bedenAcik && !tukendi }" @mouseleave="bedenAcik = false">
     <div class="gorsel">
       <NuxtLink :to="hedef" class="gorsel-link">
         <BaseImage :src="urun.gorsel" :alt="urun.ad" blok zemin />
@@ -230,6 +230,52 @@ img {
 
 .etiket.kampanya {
   color: #d62828;
+}
+
+/* Dokunmatik ve küçük ekran: 44px hedefler; fareyle kullanılan masaüstü değişmez */
+@media (max-width: 1023px), (hover: none) {
+  .ikonlar {
+    right: 6px;
+    bottom: 6px;
+    gap: var(--bosluk-s);
+  }
+
+  .ikon {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Beden listesi açıkken yalnızca sepet düğmesi (kapatmak için) kalır, liste onun üstüne açılır */
+  .beden-acik .ikon:not(:nth-child(2)) {
+    display: none;
+  }
+
+  .bedenler {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    bottom: 56px;
+    max-height: calc(100% - 56px);
+    padding: var(--bosluk-4) 0;
+    overflow-y: auto;
+  }
+
+  .bedenler button {
+    min-height: 44px;
+    padding: 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .bilgi {
+    padding: var(--bosluk-s) var(--bosluk-s) var(--bosluk-14);
+    overflow-wrap: anywhere;
+  }
+
+  .fiyat-satir {
+    flex-wrap: wrap;
+    gap: var(--bosluk-4) var(--bosluk-s);
+  }
 }
 
 </style>

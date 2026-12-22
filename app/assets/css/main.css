@@ -127,6 +127,41 @@ textarea {
   font-family: inherit;
 }
 
+/*
+  Liste ızgarası (ürün, marka, kampanya). Masaüstü sütun sayısı bileşenin verdiği --kolon
+  (yoksa 4); tablette 3, mobilde 2. Boşluk isteyen liste --izgara-sutun-bosluk ve
+  --izgara-satir-bosluk verir; 1023px ve altında boşluklar küçülür.
+*/
+.kart-izgarasi {
+  display: grid;
+  grid-template-columns: repeat(var(--kolon, 4), 1fr);
+  column-gap: var(--izgara-sutun-bosluk, 0px);
+  row-gap: var(--izgara-satir-bosluk, 0px);
+}
+
+.kart-izgarasi > * {
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .kart-izgarasi {
+    column-gap: min(var(--izgara-sutun-bosluk, 0px), var(--bosluk-s));
+    row-gap: min(var(--izgara-satir-bosluk, 0px), var(--bosluk-m));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .kart-izgarasi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .kart-izgarasi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ---- Ödeme akışı ortak stilleri ---- */
 .ck-adim {
   flex: 1;

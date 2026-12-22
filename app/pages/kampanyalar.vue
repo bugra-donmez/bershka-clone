@@ -27,7 +27,7 @@ useSayfaSeo({
 
     <DurumKutusu v-else-if="!kampanyalar || kampanyalar.length === 0" baslik="ŞU AN KAMPANYA YOK" />
 
-    <div v-else class="izgara">
+    <div v-else class="kart-izgarasi izgara">
       <KampanyaKarti v-for="k in kampanyalar" :key="k.id" :kampanya="k" />
     </div>
   </div>
@@ -41,9 +41,9 @@ h1 {
 }
 
 .izgara {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--bosluk-xl) var(--bosluk-l);
+  --kolon: 2;
+  --izgara-sutun-bosluk: var(--bosluk-l);
+  --izgara-satir-bosluk: var(--bosluk-xl);
 }
 
 .yukleniyor {

@@ -10,7 +10,7 @@ const arayuz = useArayuzStore()
   <section v-if="urunler.length" class="serit">
     <h2>{{ baslik }}</h2>
 
-    <div class="grid">
+    <div class="kart-izgarasi">
       <ProductCard v-for="u in urunler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
     </div>
   </section>
@@ -24,8 +24,9 @@ h2 {
   text-align: center;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+@media (max-width: 1023px) {
+  h2 {
+    margin: var(--bosluk-xl) var(--bosluk-m) var(--bosluk-m);
+  }
 }
 </style>

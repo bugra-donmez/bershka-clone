@@ -94,7 +94,7 @@ useSayfaSeo({
 
     <p v-else-if="gorunenUrunler.length === 0" class="bos">Aradığın ürün bulunamadı.</p>
 
-    <div v-else class="grid">
+    <div v-else class="kart-izgarasi grid">
       <ProductCard v-for="urun in gorunenUrunler" :key="urun.id" :urun="urun" @onizle="arayuz.onizlemeAc" />
     </div>
   </div>
@@ -134,8 +134,32 @@ h1 {
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  --izgara-sutun-bosluk: var(--bosluk-m);
+  --izgara-satir-bosluk: var(--bosluk-m);
+}
+
+@media (max-width: 1023px) {
+  .araclar {
+    flex-wrap: wrap;
+  }
+
+  .araclar :deep(.base-input),
+  .araclar :deep(.base-select__alan) {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+  }
+
+  .kategoriler :deep(.base-button) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .araclar :deep(.base-input),
+  .araclar :deep(.base-select__alan) {
+    flex: 1 1 100%;
+  }
 }
 </style>
