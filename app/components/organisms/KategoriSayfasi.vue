@@ -3,6 +3,7 @@ import type { Urun } from '~/types/urun'
 import type { Filtre } from '~/types/filtre'
 import { ALT_SEKMELER, sekmeUyar } from '~/utils/alt-sekmeler'
 import { cinsiyeteUygun, menuBaslikBul } from '~/utils/menu'
+import { sayfaKategorisi } from '~/utils/kategori-esleme'
 
 const props = withDefaults(
   defineProps<{ cinsiyet: 'kadin' | 'erkek'; slug: string; urunler: Urun[]; yukleniyor?: boolean; hata?: boolean }>(),
@@ -34,10 +35,19 @@ const altSekmeler = computed(() => ALT_SEKMELER[`${props.cinsiyet}/${props.slug}
 // Bu sayfanın kategorisindeki tüm ürünler (filtre uygulanmamış)
 const kategoriUrunleri = computed(() => {
   const hepsi = props.urunler.filter(u => cinsiyeteUygun(u, props.cinsiyet))
-  if (props.slug === 'hepsi') return hepsi
   if (props.slug === 'yeni') return hepsi.filter(u => u.yeni)
   if (props.slug === 'ozel-fiyatlar') return hepsi.filter(u => u.eskiFiyat)
-  return hepsi.filter(u => u.kategori === props.slug || !!u.alt?.includes(props.slug))
+  const kategori = sayfaKategorisi(props.slug)
+  if (kategori === 'hepsi') return hepsi
+  return hepsi.filter(u => u.kategori === kategori || !!u.alt?.includes(props.slug))
+})
+
+// Seçili sekmenin ürünleri. Sekmeye uyan ürün yoksa sayfanın tüm ürünleri gösterilir.
+const sekmeUrunleri = computed(() => {
+  const sekme = altSekmeler.value.find(s => s.slug === altSecili.value)
+  if (!sekme) return kategoriUrunleri.value
+  const uyanlar = kategoriUrunleri.value.filter(u => sekmeUyar(u, sekme))
+  return uyanlar.length ? uyanlar : kategoriUrunleri.value
 })
 
 const sinirlar = computed(() => {
@@ -106,12 +116,8 @@ watch(
 
 // haric: o boyutun kendi filtresini saymaz (hangi seçenek hâlâ mümkün diye bakmak için)
 function suz(haric: '' | 'renk' | 'beden' = '') {
-  let sonuc = [...kategoriUrunleri.value]
+  let sonuc = [...sekmeUrunleri.value]
 
-  if (altSecili.value !== 'hepsi') {
-  const sekme = altSekmeler.value.find(s => s.slug === altSecili.value)
-  if (sekme) sonuc = sonuc.filter(u => sekmeUyar(u, sekme))
-  }
   if (haric !== 'renk' && filtre.renkler.length) {
     sonuc = sonuc.filter(u => filtre.renkler.includes(u.renk))
   }

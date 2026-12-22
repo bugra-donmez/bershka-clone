@@ -321,3 +321,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: tüm `#` bağlantıları `BaseLink` atomundan geliyordu; atom `to` verilirse `NuxtLink`, verilmezse odaklanmayan `span` çizer. Stil kutuları, kombin düğmesi, footer, menü paneli, ödeme ve ürün sayfası bağlantıları ile hesap sayfalarındaki SSS düğmeleri bağlandı. Form ve ödeme içindeki yasal metin bağlantıları yeni sekmede açılır. Boş kategoriye düşen menü bağlantıları ve ürün göstermeyen alt sekmeler yalnızca raporlandı.
 - Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, atom ve molekül klasörlerinde `use…(` yok, `app/stores` değişmedi, `nuxi build` başarılı. Dev sunucusu açılmadı; tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Giriş 41: Faz D1f, boş kategori, seçki ve alt sekme sayfalarının doldurulması
+- Tarih: 2026-12-22
+- Araç: Claude Code
+- İstek: menüden, ana sayfa kutularından, footer'dan ya da alt sekmeden açılan hiçbir sayfanın boş kalmaması; adresler aynı kalacak, veri değişmeyecek.
+- Yapılan: `app/utils/kategori-esleme.ts` eklendi (ürün kategorisi olmayan slug → kategori ya da "hepsi"). `KategoriSayfasi` ürün listesini bu eşlemeyle seçer; seçili alt sekmeye uyan ürün yoksa sayfanın tüm ürünlerini gösterir. Menü, sekme ve kutu verileri değişmedi.
+- Doğrulama: menü, vitrin, footer, menü paneli ve sekme adresleri veri dosyasıyla sayıldı (kadın 31, erkek 23 adres ve 217 sekme; boş yok). `nuxi typecheck` temiz, `: any` araması 0, atom ve molekül klasörlerinde `use…(` yok, `app/stores` değişmedi, `nuxi build` başarılı. Dev sunucusu açılmadı; tarayıcıda denenmedi.
+- Elle düzeltme: 
