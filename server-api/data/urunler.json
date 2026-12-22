@@ -22,13 +22,10 @@
       "L": 0,
       "XL": 4
     },
-    "gorsel": "https://placehold.co/400x600/222222/ffffff?text=ceket",
+    "gorsel": "/gorseller/urun/ceket-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/222222/ffffff?text=ceket+1",
-      "https://placehold.co/600x900/222222/ffffff?text=ceket+2",
-      "https://placehold.co/600x900/222222/ffffff?text=ceket+3",
-      "https://placehold.co/600x900/222222/ffffff?text=ceket+4",
-      "https://placehold.co/600x900/222222/ffffff?text=ceket+5"
+      "/gorseller/urun/ceket-erkek-2.jpg",
+      "/gorseller/urun/ceket-erkek-1.jpg"
     ],
     "referans": "4007/301/403",
     "tukenBoylar": [],
@@ -110,13 +107,9 @@
       "L": 4,
       "XL": 4
     },
-    "gorsel": "https://placehold.co/400x600/9a9a9a/ffffff?text=sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+1",
-      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+2",
-      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+3",
-      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+4",
-      "https://placehold.co/600x900/9a9a9a/ffffff?text=sweatshirt+5"
+      "/gorseller/urun/sweatshirt-kadin-1.jpg"
     ],
     "referans": "5148/464/892",
     "tukenBoylar": [],
@@ -181,12 +174,9 @@
     "kategori": "tisort",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=tuz-uzun-kollu-tisort",
+    "gorsel": "/gorseller/urun/tisort-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=tuz-uzun-kollu-tisort+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=tuz-uzun-kollu-tisort+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=tuz-uzun-kollu-tisort+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=tuz-uzun-kollu-tisort+4"
+      "/gorseller/urun/tisort-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -267,12 +257,9 @@
     "kategori": "tisort",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort",
+    "gorsel": "/gorseller/urun/tisort-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort+1",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort+2",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort+3",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=tuz-uzun-kollu-tisort+4"
+      "/gorseller/urun/tisort-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -352,12 +339,9 @@
     "fiyat": 799,
     "kategori": "sweatshirt",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-kapusonlu-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -437,12 +421,10 @@
     "fiyat": 649,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=kiyi-cizgili-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=kiyi-cizgili-gomlek+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=kiyi-cizgili-gomlek+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=kiyi-cizgili-gomlek+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=kiyi-cizgili-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-2.jpg",
+      "/gorseller/urun/gomlek-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -522,12 +504,10 @@
     "fiyat": 649,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=kiyi-cizgili-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-cizgili-gomlek+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-cizgili-gomlek+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-cizgili-gomlek+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-cizgili-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-1.jpg",
+      "/gorseller/urun/gomlek-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -607,12 +587,10 @@
     "fiyat": 1149,
     "kategori": "ceket",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=gece-denim-ceket",
+    "gorsel": "/gorseller/urun/ceket-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=gece-denim-ceket+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=gece-denim-ceket+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=gece-denim-ceket+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=gece-denim-ceket+4"
+      "/gorseller/urun/ceket-erkek-2.jpg",
+      "/gorseller/urun/ceket-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -692,12 +670,9 @@
     "fiyat": 1999,
     "kategori": "mont",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=sahil-kisa-mont",
+    "gorsel": "/gorseller/urun/mont-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-kisa-mont+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-kisa-mont+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-kisa-mont+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-kisa-mont+4"
+      "/gorseller/urun/mont-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -777,12 +752,9 @@
     "fiyat": 1199,
     "kategori": "jean",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=orman-barrel-jean",
+    "gorsel": "/gorseller/urun/jean-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=orman-barrel-jean+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=orman-barrel-jean+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=orman-barrel-jean+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=orman-barrel-jean+4"
+      "/gorseller/urun/jean-kadin-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -874,12 +846,9 @@
     "fiyat": 1199,
     "kategori": "jean",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=orman-barrel-jean",
+    "gorsel": "/gorseller/urun/jean-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/cdb89a/222222?text=orman-barrel-jean+1",
-      "https://placehold.co/600x900/cdb89a/222222?text=orman-barrel-jean+2",
-      "https://placehold.co/600x900/cdb89a/222222?text=orman-barrel-jean+3",
-      "https://placehold.co/600x900/cdb89a/222222?text=orman-barrel-jean+4"
+      "/gorseller/urun/jean-kadin-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -971,12 +940,9 @@
     "fiyat": 1199,
     "kategori": "jean",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=orman-barrel-jean",
+    "gorsel": "/gorseller/urun/jean-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=orman-barrel-jean+1",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=orman-barrel-jean+2",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=orman-barrel-jean+3",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=orman-barrel-jean+4"
+      "/gorseller/urun/jean-kadin-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -1068,12 +1034,9 @@
     "fiyat": 1149,
     "kategori": "pantolon",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=atlas-parasut-pantolon",
+    "gorsel": "/gorseller/urun/pantolon-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-parasut-pantolon+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-parasut-pantolon+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-parasut-pantolon+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-parasut-pantolon+4"
+      "/gorseller/urun/pantolon-kadin-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -1166,12 +1129,9 @@
     "eskiFiyat": 649,
     "kategori": "sort",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=kiyi-jogging-sort",
+    "gorsel": "/gorseller/urun/sort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-jogging-sort+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-jogging-sort+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-jogging-sort+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-jogging-sort+4"
+      "/gorseller/urun/sort-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -1257,12 +1217,9 @@
     "eskiFiyat": 949,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/111111/ffffff?text=atlas-platform-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-sneaker-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/111111/ffffff?text=atlas-platform-ayakkabi+1",
-      "https://placehold.co/600x900/111111/ffffff?text=atlas-platform-ayakkabi+2",
-      "https://placehold.co/600x900/111111/ffffff?text=atlas-platform-ayakkabi+3",
-      "https://placehold.co/600x900/111111/ffffff?text=atlas-platform-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-sneaker-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -1303,12 +1260,9 @@
     "kategori": "aksesuar",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=orman-cuzdan-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-cuzdan-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=orman-cuzdan-aksesuar+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=orman-cuzdan-aksesuar+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=orman-cuzdan-aksesuar+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=orman-cuzdan-aksesuar+4"
+      "/gorseller/urun/aksesuar-cuzdan-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -1336,12 +1290,9 @@
     "fiyat": 399,
     "kategori": "tisort",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=tuz-nakisli-tisort",
+    "gorsel": "/gorseller/urun/tisort-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-nakisli-tisort+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-nakisli-tisort+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-nakisli-tisort+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-nakisli-tisort+4"
+      "/gorseller/urun/tisort-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -1421,12 +1372,9 @@
     "fiyat": 899,
     "kategori": "sweatshirt",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt+1",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt+2",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt+3",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=sahil-yarim-fermuarli-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -1506,12 +1454,9 @@
     "fiyat": 899,
     "kategori": "sweatshirt",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sahil-yarim-fermuarli-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -1592,12 +1537,10 @@
     "eskiFiyat": 599,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=sahil-kareli-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-kareli-gomlek+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-kareli-gomlek+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-kareli-gomlek+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-kareli-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-2.jpg",
+      "/gorseller/urun/gomlek-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -1678,12 +1621,10 @@
     "kategori": "ceket",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=tuz-harrington-ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-harrington-ceket+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-harrington-ceket+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-harrington-ceket+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=tuz-harrington-ceket+4"
+      "/gorseller/urun/ceket-kadin-1.jpg",
+      "/gorseller/urun/ceket-kadin-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -1764,12 +1705,10 @@
     "kategori": "ceket",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=tuz-harrington-ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b705c/ffffff?text=tuz-harrington-ceket+1",
-      "https://placehold.co/600x900/6b705c/ffffff?text=tuz-harrington-ceket+2",
-      "https://placehold.co/600x900/6b705c/ffffff?text=tuz-harrington-ceket+3",
-      "https://placehold.co/600x900/6b705c/ffffff?text=tuz-harrington-ceket+4"
+      "/gorseller/urun/ceket-kadin-2.jpg",
+      "/gorseller/urun/ceket-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -1849,12 +1788,9 @@
     "fiyat": 2399,
     "kategori": "mont",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=sehir-kaban-mont",
+    "gorsel": "/gorseller/urun/mont-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-kaban-mont+1",
-      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-kaban-mont+2",
-      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-kaban-mont+3",
-      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-kaban-mont+4"
+      "/gorseller/urun/mont-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -1935,12 +1871,9 @@
     "eskiFiyat": 1249,
     "kategori": "jean",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=atlas-barrel-jean",
+    "gorsel": "/gorseller/urun/jean-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-barrel-jean+1",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-barrel-jean+2",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-barrel-jean+3",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-barrel-jean+4"
+      "/gorseller/urun/jean-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -2031,12 +1964,9 @@
     "eskiFiyat": 1249,
     "kategori": "jean",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=atlas-barrel-jean",
+    "gorsel": "/gorseller/urun/jean-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=atlas-barrel-jean+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=atlas-barrel-jean+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=atlas-barrel-jean+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=atlas-barrel-jean+4"
+      "/gorseller/urun/jean-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -2127,12 +2057,9 @@
     "eskiFiyat": 1249,
     "kategori": "jean",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=atlas-barrel-jean",
+    "gorsel": "/gorseller/urun/jean-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b705c/ffffff?text=atlas-barrel-jean+1",
-      "https://placehold.co/600x900/6b705c/ffffff?text=atlas-barrel-jean+2",
-      "https://placehold.co/600x900/6b705c/ffffff?text=atlas-barrel-jean+3",
-      "https://placehold.co/600x900/6b705c/ffffff?text=atlas-barrel-jean+4"
+      "/gorseller/urun/jean-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -2223,12 +2150,9 @@
     "kategori": "pantolon",
     "cinsiyet": "erkek",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=kiyi-kargo-pantolon",
+    "gorsel": "/gorseller/urun/pantolon-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-kargo-pantolon+1",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-kargo-pantolon+2",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-kargo-pantolon+3",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-kargo-pantolon+4"
+      "/gorseller/urun/pantolon-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -2319,12 +2243,9 @@
     "kategori": "sort",
     "cinsiyet": "erkek",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=atlas-baggy-sort",
+    "gorsel": "/gorseller/urun/sort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/222222?text=atlas-baggy-sort+1",
-      "https://placehold.co/600x900/9a9a9a/222222?text=atlas-baggy-sort+2",
-      "https://placehold.co/600x900/9a9a9a/222222?text=atlas-baggy-sort+3",
-      "https://placehold.co/600x900/9a9a9a/222222?text=atlas-baggy-sort+4"
+      "/gorseller/urun/sort-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -2409,12 +2330,9 @@
     "fiyat": 1049,
     "kategori": "ayakkabi",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=orman-platform-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-sneaker-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=orman-platform-ayakkabi+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=orman-platform-ayakkabi+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=orman-platform-ayakkabi+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=orman-platform-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-sneaker-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -2454,12 +2372,9 @@
     "fiyat": 1049,
     "kategori": "ayakkabi",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=orman-platform-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-sneaker-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b705c/ffffff?text=orman-platform-ayakkabi+1",
-      "https://placehold.co/600x900/6b705c/ffffff?text=orman-platform-ayakkabi+2",
-      "https://placehold.co/600x900/6b705c/ffffff?text=orman-platform-ayakkabi+3",
-      "https://placehold.co/600x900/6b705c/ffffff?text=orman-platform-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-sneaker-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -2500,12 +2415,9 @@
     "eskiFiyat": 399,
     "kategori": "aksesuar",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=bulut-atki-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-atki-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-atki-aksesuar+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-atki-aksesuar+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-atki-aksesuar+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-atki-aksesuar+4"
+      "/gorseller/urun/aksesuar-atki-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -2534,12 +2446,9 @@
     "eskiFiyat": 399,
     "kategori": "aksesuar",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=bulut-atki-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-atki-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=bulut-atki-aksesuar+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=bulut-atki-aksesuar+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=bulut-atki-aksesuar+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=bulut-atki-aksesuar+4"
+      "/gorseller/urun/aksesuar-atki-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -2568,12 +2477,9 @@
     "eskiFiyat": 399,
     "kategori": "aksesuar",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=bulut-atki-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-atki-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-atki-aksesuar+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-atki-aksesuar+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-atki-aksesuar+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-atki-aksesuar+4"
+      "/gorseller/urun/aksesuar-atki-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -2601,12 +2507,9 @@
     "fiyat": 349,
     "kategori": "tisort",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=ruzgar-basic-tisort",
+    "gorsel": "/gorseller/urun/tisort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-basic-tisort+1",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-basic-tisort+2",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-basic-tisort+3",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-basic-tisort+4"
+      "/gorseller/urun/tisort-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -2686,12 +2589,9 @@
     "fiyat": 349,
     "kategori": "tisort",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=ruzgar-basic-tisort",
+    "gorsel": "/gorseller/urun/tisort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/f2f2f2/222222?text=ruzgar-basic-tisort+1",
-      "https://placehold.co/600x900/f2f2f2/222222?text=ruzgar-basic-tisort+2",
-      "https://placehold.co/600x900/f2f2f2/222222?text=ruzgar-basic-tisort+3",
-      "https://placehold.co/600x900/f2f2f2/222222?text=ruzgar-basic-tisort+4"
+      "/gorseller/urun/tisort-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -2772,12 +2672,9 @@
     "eskiFiyat": 649,
     "kategori": "sweatshirt",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=kuzey-baskili-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b705c/ffffff?text=kuzey-baskili-sweatshirt+1",
-      "https://placehold.co/600x900/6b705c/ffffff?text=kuzey-baskili-sweatshirt+2",
-      "https://placehold.co/600x900/6b705c/ffffff?text=kuzey-baskili-sweatshirt+3",
-      "https://placehold.co/600x900/6b705c/ffffff?text=kuzey-baskili-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -2858,12 +2755,9 @@
     "eskiFiyat": 649,
     "kategori": "sweatshirt",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=kuzey-baskili-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-baskili-sweatshirt+1",
-      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-baskili-sweatshirt+2",
-      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-baskili-sweatshirt+3",
-      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-baskili-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -2944,12 +2838,9 @@
     "eskiFiyat": 649,
     "kategori": "sweatshirt",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=kuzey-baskili-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-baskili-sweatshirt+1",
-      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-baskili-sweatshirt+2",
-      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-baskili-sweatshirt+3",
-      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-baskili-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -3029,12 +2920,10 @@
     "fiyat": 499,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=gece-poplin-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=gece-poplin-gomlek+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=gece-poplin-gomlek+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=gece-poplin-gomlek+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=gece-poplin-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-1.jpg",
+      "/gorseller/urun/gomlek-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -3114,12 +3003,10 @@
     "fiyat": 499,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=gece-poplin-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-poplin-gomlek+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-poplin-gomlek+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-poplin-gomlek+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-poplin-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-2.jpg",
+      "/gorseller/urun/gomlek-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -3199,12 +3086,10 @@
     "fiyat": 899,
     "kategori": "ceket",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=vadi-bomber-ceket",
+    "gorsel": "/gorseller/urun/ceket-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=vadi-bomber-ceket+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=vadi-bomber-ceket+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=vadi-bomber-ceket+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=vadi-bomber-ceket+4"
+      "/gorseller/urun/ceket-erkek-1.jpg",
+      "/gorseller/urun/ceket-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -3284,12 +3169,10 @@
     "fiyat": 899,
     "kategori": "ceket",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=vadi-bomber-ceket",
+    "gorsel": "/gorseller/urun/ceket-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=vadi-bomber-ceket+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=vadi-bomber-ceket+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=vadi-bomber-ceket+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=vadi-bomber-ceket+4"
+      "/gorseller/urun/ceket-erkek-2.jpg",
+      "/gorseller/urun/ceket-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -3369,12 +3252,10 @@
     "fiyat": 899,
     "kategori": "ceket",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=vadi-bomber-ceket",
+    "gorsel": "/gorseller/urun/ceket-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b705c/ffffff?text=vadi-bomber-ceket+1",
-      "https://placehold.co/600x900/6b705c/ffffff?text=vadi-bomber-ceket+2",
-      "https://placehold.co/600x900/6b705c/ffffff?text=vadi-bomber-ceket+3",
-      "https://placehold.co/600x900/6b705c/ffffff?text=vadi-bomber-ceket+4"
+      "/gorseller/urun/ceket-erkek-1.jpg",
+      "/gorseller/urun/ceket-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -3454,12 +3335,9 @@
     "fiyat": 1599,
     "kategori": "mont",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=sehir-parka-mont",
+    "gorsel": "/gorseller/urun/mont-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-parka-mont+1",
-      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-parka-mont+2",
-      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-parka-mont+3",
-      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-parka-mont+4"
+      "/gorseller/urun/mont-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -3540,12 +3418,9 @@
     "eskiFiyat": 1099,
     "kategori": "jean",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=sehir-straight-jean",
+    "gorsel": "/gorseller/urun/jean-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sehir-straight-jean+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sehir-straight-jean+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sehir-straight-jean+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=sehir-straight-jean+4"
+      "/gorseller/urun/jean-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -3635,12 +3510,9 @@
     "fiyat": 599,
     "kategori": "sort",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=kuzey-bermuda-sort",
+    "gorsel": "/gorseller/urun/sort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-bermuda-sort+1",
-      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-bermuda-sort+2",
-      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-bermuda-sort+3",
-      "https://placehold.co/600x900/f2f2f2/222222?text=kuzey-bermuda-sort+4"
+      "/gorseller/urun/sort-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -3725,12 +3597,9 @@
     "fiyat": 1649,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-sneaker-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-spor-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-sneaker-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -3770,12 +3639,9 @@
     "fiyat": 1649,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/111111/ffffff?text=ruzgar-spor-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-sneaker-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/111111/ffffff?text=ruzgar-spor-ayakkabi+1",
-      "https://placehold.co/600x900/111111/ffffff?text=ruzgar-spor-ayakkabi+2",
-      "https://placehold.co/600x900/111111/ffffff?text=ruzgar-spor-ayakkabi+3",
-      "https://placehold.co/600x900/111111/ffffff?text=ruzgar-spor-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-sneaker-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -3815,12 +3681,9 @@
     "fiyat": 1649,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ruzgar-spor-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-sneaker-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-spor-ayakkabi+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-spor-ayakkabi+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-spor-ayakkabi+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-spor-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-sneaker-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -3860,12 +3723,9 @@
     "fiyat": 399,
     "kategori": "tisort",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=tuz-basic-tisort",
+    "gorsel": "/gorseller/urun/tisort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/222222?text=tuz-basic-tisort+1",
-      "https://placehold.co/600x900/9a9a9a/222222?text=tuz-basic-tisort+2",
-      "https://placehold.co/600x900/9a9a9a/222222?text=tuz-basic-tisort+3",
-      "https://placehold.co/600x900/9a9a9a/222222?text=tuz-basic-tisort+4"
+      "/gorseller/urun/tisort-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -3945,12 +3805,9 @@
     "fiyat": 649,
     "kategori": "sweatshirt",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt+1",
-      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt+2",
-      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt+3",
-      "https://placehold.co/600x900/cdb89a/222222?text=kuzey-kapusonlu-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -4030,12 +3887,10 @@
     "fiyat": 799,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8a0b4/222222?text=kuzey-poplin-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8a0b4/222222?text=kuzey-poplin-gomlek+1",
-      "https://placehold.co/600x900/e8a0b4/222222?text=kuzey-poplin-gomlek+2",
-      "https://placehold.co/600x900/e8a0b4/222222?text=kuzey-poplin-gomlek+3",
-      "https://placehold.co/600x900/e8a0b4/222222?text=kuzey-poplin-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-2.jpg",
+      "/gorseller/urun/gomlek-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -4115,12 +3970,10 @@
     "fiyat": 1499,
     "kategori": "ceket",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=kiyi-denim-ceket",
+    "gorsel": "/gorseller/urun/ceket-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-denim-ceket+1",
-      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-denim-ceket+2",
-      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-denim-ceket+3",
-      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-denim-ceket+4"
+      "/gorseller/urun/ceket-erkek-1.jpg",
+      "/gorseller/urun/ceket-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -4200,12 +4053,10 @@
     "fiyat": 1499,
     "kategori": "ceket",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=kiyi-denim-ceket",
+    "gorsel": "/gorseller/urun/ceket-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-denim-ceket+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-denim-ceket+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-denim-ceket+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=kiyi-denim-ceket+4"
+      "/gorseller/urun/ceket-erkek-2.jpg",
+      "/gorseller/urun/ceket-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -4285,12 +4136,10 @@
     "fiyat": 1499,
     "kategori": "ceket",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8a0b4/222222?text=kiyi-denim-ceket",
+    "gorsel": "/gorseller/urun/ceket-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8a0b4/222222?text=kiyi-denim-ceket+1",
-      "https://placehold.co/600x900/e8a0b4/222222?text=kiyi-denim-ceket+2",
-      "https://placehold.co/600x900/e8a0b4/222222?text=kiyi-denim-ceket+3",
-      "https://placehold.co/600x900/e8a0b4/222222?text=kiyi-denim-ceket+4"
+      "/gorseller/urun/ceket-erkek-1.jpg",
+      "/gorseller/urun/ceket-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -4370,12 +4219,9 @@
     "fiyat": 1299,
     "kategori": "jean",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=gece-straight-jean",
+    "gorsel": "/gorseller/urun/jean-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-straight-jean+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-straight-jean+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-straight-jean+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-straight-jean+4"
+      "/gorseller/urun/jean-kadin-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -4465,12 +4311,9 @@
     "fiyat": 1299,
     "kategori": "jean",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=gece-straight-jean",
+    "gorsel": "/gorseller/urun/jean-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/f2f2f2/222222?text=gece-straight-jean+1",
-      "https://placehold.co/600x900/f2f2f2/222222?text=gece-straight-jean+2",
-      "https://placehold.co/600x900/f2f2f2/222222?text=gece-straight-jean+3",
-      "https://placehold.co/600x900/f2f2f2/222222?text=gece-straight-jean+4"
+      "/gorseller/urun/jean-kadin-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -4561,12 +4404,9 @@
     "eskiFiyat": 1049,
     "kategori": "pantolon",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=tuz-parasut-pantolon",
+    "gorsel": "/gorseller/urun/pantolon-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/1f2a44/ffffff?text=tuz-parasut-pantolon+1",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=tuz-parasut-pantolon+2",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=tuz-parasut-pantolon+3",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=tuz-parasut-pantolon+4"
+      "/gorseller/urun/pantolon-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -4657,12 +4497,9 @@
     "eskiFiyat": 499,
     "kategori": "sort",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=orman-bermuda-sort",
+    "gorsel": "/gorseller/urun/sort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=orman-bermuda-sort+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=orman-bermuda-sort+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=orman-bermuda-sort+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=orman-bermuda-sort+4"
+      "/gorseller/urun/sort-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -4748,12 +4585,9 @@
     "eskiFiyat": 499,
     "kategori": "sort",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=orman-bermuda-sort",
+    "gorsel": "/gorseller/urun/sort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=orman-bermuda-sort+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=orman-bermuda-sort+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=orman-bermuda-sort+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=orman-bermuda-sort+4"
+      "/gorseller/urun/sort-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -4838,12 +4672,9 @@
     "fiyat": 1099,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=ruzgar-bot-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-bot-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=ruzgar-bot-ayakkabi+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=ruzgar-bot-ayakkabi+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=ruzgar-bot-ayakkabi+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=ruzgar-bot-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-bot-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -4883,12 +4714,9 @@
     "fiyat": 1099,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ruzgar-bot-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-bot-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-bot-ayakkabi+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-bot-ayakkabi+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-bot-ayakkabi+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-bot-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-bot-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -4928,12 +4756,9 @@
     "fiyat": 1099,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-bot-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-bot-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-bot-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -4974,12 +4799,9 @@
     "kategori": "aksesuar",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=gece-atki-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-atki-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-atki-aksesuar+1",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-atki-aksesuar+2",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-atki-aksesuar+3",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-atki-aksesuar+4"
+      "/gorseller/urun/aksesuar-atki-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -5008,12 +4830,9 @@
     "kategori": "aksesuar",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=gece-atki-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-atki-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-atki-aksesuar+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-atki-aksesuar+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-atki-aksesuar+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-atki-aksesuar+4"
+      "/gorseller/urun/aksesuar-atki-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -5042,12 +4861,9 @@
     "kategori": "tisort",
     "cinsiyet": "erkek",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=atlas-grafik-tisort",
+    "gorsel": "/gorseller/urun/tisort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=atlas-grafik-tisort+1",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=atlas-grafik-tisort+2",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=atlas-grafik-tisort+3",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=atlas-grafik-tisort+4"
+      "/gorseller/urun/tisort-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5128,12 +4944,9 @@
     "kategori": "tisort",
     "cinsiyet": "erkek",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=atlas-grafik-tisort",
+    "gorsel": "/gorseller/urun/tisort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-grafik-tisort+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-grafik-tisort+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-grafik-tisort+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=atlas-grafik-tisort+4"
+      "/gorseller/urun/tisort-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5214,12 +5027,9 @@
     "kategori": "tisort",
     "cinsiyet": "erkek",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=atlas-grafik-tisort",
+    "gorsel": "/gorseller/urun/tisort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-grafik-tisort+1",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-grafik-tisort+2",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-grafik-tisort+3",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=atlas-grafik-tisort+4"
+      "/gorseller/urun/tisort-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5299,12 +5109,9 @@
     "fiyat": 599,
     "kategori": "sweatshirt",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-vintage-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5384,12 +5191,9 @@
     "fiyat": 599,
     "kategori": "sweatshirt",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ruzgar-vintage-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-vintage-sweatshirt+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-vintage-sweatshirt+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-vintage-sweatshirt+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ruzgar-vintage-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5470,12 +5274,10 @@
     "eskiFiyat": 499,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=gece-cizgili-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-cizgili-gomlek+1",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-cizgili-gomlek+2",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-cizgili-gomlek+3",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=gece-cizgili-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-1.jpg",
+      "/gorseller/urun/gomlek-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5556,12 +5358,10 @@
     "eskiFiyat": 499,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=gece-cizgili-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/222222?text=gece-cizgili-gomlek+1",
-      "https://placehold.co/600x900/9a9a9a/222222?text=gece-cizgili-gomlek+2",
-      "https://placehold.co/600x900/9a9a9a/222222?text=gece-cizgili-gomlek+3",
-      "https://placehold.co/600x900/9a9a9a/222222?text=gece-cizgili-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-2.jpg",
+      "/gorseller/urun/gomlek-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5642,12 +5442,10 @@
     "eskiFiyat": 499,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=gece-cizgili-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b705c/ffffff?text=gece-cizgili-gomlek+1",
-      "https://placehold.co/600x900/6b705c/ffffff?text=gece-cizgili-gomlek+2",
-      "https://placehold.co/600x900/6b705c/ffffff?text=gece-cizgili-gomlek+3",
-      "https://placehold.co/600x900/6b705c/ffffff?text=gece-cizgili-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-1.jpg",
+      "/gorseller/urun/gomlek-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5728,12 +5526,10 @@
     "kategori": "ceket",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=ada-harrington-ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=ada-harrington-ceket+1",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=ada-harrington-ceket+2",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=ada-harrington-ceket+3",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=ada-harrington-ceket+4"
+      "/gorseller/urun/ceket-kadin-2.jpg",
+      "/gorseller/urun/ceket-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5814,12 +5610,10 @@
     "kategori": "ceket",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ada-harrington-ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=ada-harrington-ceket+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ada-harrington-ceket+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ada-harrington-ceket+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ada-harrington-ceket+4"
+      "/gorseller/urun/ceket-kadin-1.jpg",
+      "/gorseller/urun/ceket-kadin-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5900,12 +5694,10 @@
     "kategori": "ceket",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/e8a0b4/222222?text=ada-harrington-ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8a0b4/222222?text=ada-harrington-ceket+1",
-      "https://placehold.co/600x900/e8a0b4/222222?text=ada-harrington-ceket+2",
-      "https://placehold.co/600x900/e8a0b4/222222?text=ada-harrington-ceket+3",
-      "https://placehold.co/600x900/e8a0b4/222222?text=ada-harrington-ceket+4"
+      "/gorseller/urun/ceket-kadin-2.jpg",
+      "/gorseller/urun/ceket-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -5985,12 +5777,9 @@
     "fiyat": 1399,
     "kategori": "mont",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=kiyi-sisme-mont",
+    "gorsel": "/gorseller/urun/mont-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-sisme-mont+1",
-      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-sisme-mont+2",
-      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-sisme-mont+3",
-      "https://placehold.co/600x900/cdb89a/222222?text=kiyi-sisme-mont+4"
+      "/gorseller/urun/mont-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -6070,12 +5859,9 @@
     "fiyat": 1399,
     "kategori": "mont",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/111111/ffffff?text=kiyi-sisme-mont",
+    "gorsel": "/gorseller/urun/mont-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/111111/ffffff?text=kiyi-sisme-mont+1",
-      "https://placehold.co/600x900/111111/ffffff?text=kiyi-sisme-mont+2",
-      "https://placehold.co/600x900/111111/ffffff?text=kiyi-sisme-mont+3",
-      "https://placehold.co/600x900/111111/ffffff?text=kiyi-sisme-mont+4"
+      "/gorseller/urun/mont-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -6155,12 +5941,9 @@
     "fiyat": 899,
     "kategori": "jean",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/1f2a44/ffffff?text=ada-skinny-jean",
+    "gorsel": "/gorseller/urun/jean-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/1f2a44/ffffff?text=ada-skinny-jean+1",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=ada-skinny-jean+2",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=ada-skinny-jean+3",
-      "https://placehold.co/600x900/1f2a44/ffffff?text=ada-skinny-jean+4"
+      "/gorseller/urun/jean-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -6250,12 +6033,9 @@
     "fiyat": 899,
     "kategori": "jean",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=ada-skinny-jean",
+    "gorsel": "/gorseller/urun/jean-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/cdb89a/222222?text=ada-skinny-jean+1",
-      "https://placehold.co/600x900/cdb89a/222222?text=ada-skinny-jean+2",
-      "https://placehold.co/600x900/cdb89a/222222?text=ada-skinny-jean+3",
-      "https://placehold.co/600x900/cdb89a/222222?text=ada-skinny-jean+4"
+      "/gorseller/urun/jean-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -6346,12 +6126,9 @@
     "kategori": "pantolon",
     "cinsiyet": "erkek",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=ruzgar-kargo-pantolon",
+    "gorsel": "/gorseller/urun/pantolon-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-kargo-pantolon+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-kargo-pantolon+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-kargo-pantolon+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=ruzgar-kargo-pantolon+4"
+      "/gorseller/urun/pantolon-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -6442,12 +6219,9 @@
     "kategori": "pantolon",
     "cinsiyet": "erkek",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=ruzgar-kargo-pantolon",
+    "gorsel": "/gorseller/urun/pantolon-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-kargo-pantolon+1",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-kargo-pantolon+2",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-kargo-pantolon+3",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ruzgar-kargo-pantolon+4"
+      "/gorseller/urun/pantolon-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -6538,12 +6312,9 @@
     "kategori": "pantolon",
     "cinsiyet": "erkek",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=ruzgar-kargo-pantolon",
+    "gorsel": "/gorseller/urun/pantolon-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-kargo-pantolon+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-kargo-pantolon+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-kargo-pantolon+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=ruzgar-kargo-pantolon+4"
+      "/gorseller/urun/pantolon-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -6633,12 +6404,9 @@
     "fiyat": 499,
     "kategori": "sort",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=ada-baggy-sort",
+    "gorsel": "/gorseller/urun/sort-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/cdb89a/222222?text=ada-baggy-sort+1",
-      "https://placehold.co/600x900/cdb89a/222222?text=ada-baggy-sort+2",
-      "https://placehold.co/600x900/cdb89a/222222?text=ada-baggy-sort+3",
-      "https://placehold.co/600x900/cdb89a/222222?text=ada-baggy-sort+4"
+      "/gorseller/urun/sort-erkek-1.jpg"
     ],
     "bedenler": [
       "34",
@@ -6724,12 +6492,9 @@
     "eskiFiyat": 1899,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-mokasen-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=sahil-mokasen-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-mokasen-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -6770,12 +6535,9 @@
     "eskiFiyat": 1899,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/e8e0cf/222222?text=sahil-mokasen-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-mokasen-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8e0cf/222222?text=sahil-mokasen-ayakkabi+1",
-      "https://placehold.co/600x900/e8e0cf/222222?text=sahil-mokasen-ayakkabi+2",
-      "https://placehold.co/600x900/e8e0cf/222222?text=sahil-mokasen-ayakkabi+3",
-      "https://placehold.co/600x900/e8e0cf/222222?text=sahil-mokasen-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-mokasen-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -6816,12 +6578,9 @@
     "eskiFiyat": 1899,
     "kategori": "ayakkabi",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/cdb89a/222222?text=sahil-mokasen-ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-mokasen-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/cdb89a/222222?text=sahil-mokasen-ayakkabi+1",
-      "https://placehold.co/600x900/cdb89a/222222?text=sahil-mokasen-ayakkabi+2",
-      "https://placehold.co/600x900/cdb89a/222222?text=sahil-mokasen-ayakkabi+3",
-      "https://placehold.co/600x900/cdb89a/222222?text=sahil-mokasen-ayakkabi+4"
+      "/gorseller/urun/ayakkabi-mokasen-1.jpg"
     ],
     "bedenler": [
       "38",
@@ -6861,12 +6620,9 @@
     "fiyat": 199,
     "kategori": "aksesuar",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6b4a35/ffffff?text=gece-sapka-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-sapka-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-sapka-aksesuar+1",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-sapka-aksesuar+2",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-sapka-aksesuar+3",
-      "https://placehold.co/600x900/6b4a35/ffffff?text=gece-sapka-aksesuar+4"
+      "/gorseller/urun/aksesuar-sapka-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -6894,12 +6650,9 @@
     "fiyat": 199,
     "kategori": "aksesuar",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=gece-sapka-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-sapka-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-sapka-aksesuar+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-sapka-aksesuar+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-sapka-aksesuar+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=gece-sapka-aksesuar+4"
+      "/gorseller/urun/aksesuar-sapka-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -6927,12 +6680,9 @@
     "fiyat": 199,
     "kategori": "aksesuar",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/f2f2f2/222222?text=gece-sapka-aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-sapka-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/f2f2f2/222222?text=gece-sapka-aksesuar+1",
-      "https://placehold.co/600x900/f2f2f2/222222?text=gece-sapka-aksesuar+2",
-      "https://placehold.co/600x900/f2f2f2/222222?text=gece-sapka-aksesuar+3",
-      "https://placehold.co/600x900/f2f2f2/222222?text=gece-sapka-aksesuar+4"
+      "/gorseller/urun/aksesuar-sapka-1.jpg"
     ],
     "bedenler": [
       "Tek Beden"
@@ -6961,12 +6711,9 @@
     "kategori": "tisort",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=bulut-slim-tisort",
+    "gorsel": "/gorseller/urun/tisort-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-slim-tisort+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-slim-tisort+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-slim-tisort+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=bulut-slim-tisort+4"
+      "/gorseller/urun/tisort-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7047,12 +6794,9 @@
     "kategori": "tisort",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=bulut-slim-tisort",
+    "gorsel": "/gorseller/urun/tisort-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-slim-tisort+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-slim-tisort+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-slim-tisort+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=bulut-slim-tisort+4"
+      "/gorseller/urun/tisort-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7133,12 +6877,9 @@
     "kategori": "sweatshirt",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/e8a0b4/222222?text=ada-fermuarli-sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/e8a0b4/222222?text=ada-fermuarli-sweatshirt+1",
-      "https://placehold.co/600x900/e8a0b4/222222?text=ada-fermuarli-sweatshirt+2",
-      "https://placehold.co/600x900/e8a0b4/222222?text=ada-fermuarli-sweatshirt+3",
-      "https://placehold.co/600x900/e8a0b4/222222?text=ada-fermuarli-sweatshirt+4"
+      "/gorseller/urun/sweatshirt-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7218,12 +6959,10 @@
     "fiyat": 699,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek+1",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek+2",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek+3",
-      "https://placehold.co/600x900/3b6ea8/ffffff?text=kiyi-keten-etkili-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-2.jpg",
+      "/gorseller/urun/gomlek-erkek-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7303,12 +7042,10 @@
     "fiyat": 699,
     "kategori": "gomlek",
     "cinsiyet": "erkek",
-    "gorsel": "https://placehold.co/400x600/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek+1",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek+2",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek+3",
-      "https://placehold.co/600x900/6d1f2f/ffffff?text=kiyi-keten-etkili-gomlek+4"
+      "/gorseller/urun/gomlek-erkek-1.jpg",
+      "/gorseller/urun/gomlek-erkek-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7388,12 +7125,10 @@
     "fiyat": 1349,
     "kategori": "ceket",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=sehir-bomber-ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-bomber-ceket+1",
-      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-bomber-ceket+2",
-      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-bomber-ceket+3",
-      "https://placehold.co/600x900/9a9a9a/222222?text=sehir-bomber-ceket+4"
+      "/gorseller/urun/ceket-kadin-2.jpg",
+      "/gorseller/urun/ceket-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7473,12 +7208,10 @@
     "fiyat": 1349,
     "kategori": "ceket",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=sehir-bomber-ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=sehir-bomber-ceket+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=sehir-bomber-ceket+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=sehir-bomber-ceket+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=sehir-bomber-ceket+4"
+      "/gorseller/urun/ceket-kadin-1.jpg",
+      "/gorseller/urun/ceket-kadin-2.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7558,12 +7291,10 @@
     "fiyat": 1349,
     "kategori": "ceket",
     "cinsiyet": "kadin",
-    "gorsel": "https://placehold.co/400x600/6b705c/ffffff?text=sehir-bomber-ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-2.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-bomber-ceket+1",
-      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-bomber-ceket+2",
-      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-bomber-ceket+3",
-      "https://placehold.co/600x900/6b705c/ffffff?text=sehir-bomber-ceket+4"
+      "/gorseller/urun/ceket-kadin-2.jpg",
+      "/gorseller/urun/ceket-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7644,12 +7375,9 @@
     "kategori": "mont",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9a9a9a/222222?text=ada-kaban-mont",
+    "gorsel": "/gorseller/urun/mont-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9a9a9a/222222?text=ada-kaban-mont+1",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ada-kaban-mont+2",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ada-kaban-mont+3",
-      "https://placehold.co/600x900/9a9a9a/222222?text=ada-kaban-mont+4"
+      "/gorseller/urun/mont-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",
@@ -7730,12 +7458,9 @@
     "kategori": "mont",
     "cinsiyet": "kadin",
     "yeni": true,
-    "gorsel": "https://placehold.co/400x600/9dbfe0/222222?text=ada-kaban-mont",
+    "gorsel": "/gorseller/urun/mont-kadin-1.jpg",
     "gorseller": [
-      "https://placehold.co/600x900/9dbfe0/222222?text=ada-kaban-mont+1",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ada-kaban-mont+2",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ada-kaban-mont+3",
-      "https://placehold.co/600x900/9dbfe0/222222?text=ada-kaban-mont+4"
+      "/gorseller/urun/mont-kadin-1.jpg"
     ],
     "bedenler": [
       "XS",

@@ -244,3 +244,10 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: `utils/menu.ts` ve `utils/alt-sekmeler.ts` etiket ve slug'ları; ana sayfadaki üyelik ve müzik bölümleri; footer, hesap, bakiye, ödeme ve ürün sayfasındaki adlar; sosyal giriş düğmesindeki marka adı ve logosu nötr metin ve `BaseDot` ile değişti. `nuxt.config.ts`'ten font bağlantıları kaldırıldı. `firebase.client.ts`'e `useYorumStore().sifirla()`. `arama.vue` son sayfaya `replace` ile yönlendiriyor. `--renk-onay` artık `--renk-yesil`'e bağlı. İkon düğmesi taramasında eksik `aria-label` bulunmadı. `server-api/` içinde gerçek ad bulunmadı. README, CLAUDE.md güncellendi.
 - Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; değişiklikler tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Giriş 36: Faz I2, telifsiz görselleri bağlama (GEREKSINIMLER.md K7)
+- Araç ve tarih: Claude Code, 2026-12-22.
+- İstek: `placehold.co` adresleri, kullanıcının `public/gorseller/` altına indirdiği telifsiz fotoğraflarla değiştirilsin; görsel dosyalarına dokunulmasın.
+- Yapılan: `veri-uret.ts`'e rastgelesiz (kategori, cinsiyet, ad) → dosya eşlemesi, kategori, marka ve kampanya görselleri; veri `npm run api:veri` ile yeniden üretildi (görsel dışı alan değişmedi). `tohum-veri.ts`, ana sayfalar, menü paneli ve ölçü alma görseli güncellendi. Ürün sayfası galerisi 1-2 görsele göre ortalanıyor; gereksiz oynat ve ok düğmeleri gizleniyor. README ve CLAUDE.md güncellendi.
+- Doğrulama: `nuxi typecheck` ve `typecheck:api` temiz, `: any` araması 0, `nuxi build` başarılı, kodda ve veride `placehold.co` adresi 0, üretilen her görsel yolu dosya olarak var. `api:kontrol` API başlattığı için çalıştırılmadı. Tarayıcıda denenmedi.
+- Elle düzeltme: 

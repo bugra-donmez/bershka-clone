@@ -6,7 +6,7 @@
       "kadin",
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=tisort",
+    "gorsel": "/gorseller/urun/tisort-kadin-1.jpg",
     "urunSayisi": 11
   },
   {
@@ -16,7 +16,7 @@
       "kadin",
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=sweatshirt",
+    "gorsel": "/gorseller/urun/sweatshirt-erkek-1.jpg",
     "urunSayisi": 11
   },
   {
@@ -25,7 +25,7 @@
     "cinsiyetler": [
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=gomlek",
+    "gorsel": "/gorseller/urun/gomlek-erkek-1.jpg",
     "urunSayisi": 11
   },
   {
@@ -35,7 +35,7 @@
       "kadin",
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=ceket",
+    "gorsel": "/gorseller/urun/ceket-kadin-1.jpg",
     "urunSayisi": 16
   },
   {
@@ -45,7 +45,7 @@
       "kadin",
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=mont",
+    "gorsel": "/gorseller/urun/mont-erkek-1.jpg",
     "urunSayisi": 7
   },
   {
@@ -55,7 +55,7 @@
       "kadin",
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=jean",
+    "gorsel": "/gorseller/urun/jean-kadin-1.jpg",
     "urunSayisi": 11
   },
   {
@@ -65,7 +65,7 @@
       "kadin",
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=pantolon",
+    "gorsel": "/gorseller/urun/pantolon-erkek-1.jpg",
     "urunSayisi": 6
   },
   {
@@ -74,7 +74,7 @@
     "cinsiyetler": [
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=sort",
+    "gorsel": "/gorseller/urun/sort-erkek-1.jpg",
     "urunSayisi": 6
   },
   {
@@ -84,7 +84,7 @@
       "kadin",
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=ayakkabi",
+    "gorsel": "/gorseller/urun/ayakkabi-sneaker-1.jpg",
     "urunSayisi": 12
   },
   {
@@ -94,7 +94,7 @@
       "kadin",
       "erkek"
     ],
-    "gorsel": "https://placehold.co/600x800/222222/ffffff?text=aksesuar",
+    "gorsel": "/gorseller/urun/aksesuar-sapka-1.jpg",
     "urunSayisi": 9
   }
 ]

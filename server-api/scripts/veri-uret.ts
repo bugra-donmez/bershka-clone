@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url'
 import type { BakimOgesi, Bilesim, OlcuTablosu } from '../../app/types/urun'
 import type { ApiUrunKaydi, Kampanya, Kategori, Magaza, Marka, Yorum } from '../../app/types/katalog'
 import { TOHUM_URUNLER } from '../../app/utils/tohum-veri'
-import { renkKodu } from '../../app/utils/renk'
 
 // ---------- yardımcılar ----------
 function rastgeleUretici(tohum: number) {
@@ -42,14 +41,45 @@ function slugla(metin: string) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 }
-function yazimRengi(hex: string) {
-  const n = parseInt(hex.slice(1), 16)
-  const parlaklik = (((n >> 16) & 255) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000
-  return parlaklik > 150 ? '222222' : 'ffffff'
+// ---------- görseller (public/gorseller altındaki telifsiz fotoğraflar; rnd() kullanılmaz) ----------
+const gorselYolu = (klasor: string, ad: string) => `/gorseller/${klasor}/${ad}.jpg`
+
+// kategori → cinsiyet → dosyalar. Ayakkabı ve aksesuar ürün adına göre seçilir.
+const URUN_DOSYALARI: Record<string, Partial<Record<'kadin' | 'erkek', string[]>>> = {
+  tisort: { kadin: ['tisort-kadin-1'], erkek: ['tisort-erkek-1'] },
+  sweatshirt: { kadin: ['sweatshirt-kadin-1'], erkek: ['sweatshirt-erkek-1'] },
+  gomlek: { erkek: ['gomlek-erkek-1', 'gomlek-erkek-2'] },
+  ceket: { kadin: ['ceket-kadin-1', 'ceket-kadin-2'], erkek: ['ceket-erkek-1', 'ceket-erkek-2'] },
+  mont: { kadin: ['mont-kadin-1'], erkek: ['mont-erkek-1'] },
+  jean: { kadin: ['jean-kadin-1'], erkek: ['jean-erkek-1'] },
+  pantolon: { kadin: ['pantolon-kadin-1'], erkek: ['pantolon-erkek-1'] },
+  sort: { erkek: ['sort-erkek-1'] }
 }
-function gorselUrl(renk: string, boyut: '400x600' | '600x900', yazi: string) {
-  const hex = renkKodu(renk)
-  return `https://placehold.co/${boyut}/${hex.slice(1)}/${yazimRengi(hex)}?text=${yazi}`
+
+// Ürün adındaki sözcük → dosya; eşleşmeyen ad varsayılana düşer
+const AD_DOSYALARI: Record<string, { sozcukler: Record<string, string>, varsayilan: string }> = {
+  ayakkabi: {
+    sozcukler: { spor: 'ayakkabi-sneaker-1', platform: 'ayakkabi-sneaker-1', bot: 'ayakkabi-bot-1', mokasen: 'ayakkabi-mokasen-1' },
+    varsayilan: 'ayakkabi-sneaker-1'
+  },
+  aksesuar: {
+    sozcukler: { 'atkı': 'aksesuar-atki-1', 'şapka': 'aksesuar-sapka-1', 'cüzdan': 'aksesuar-cuzdan-1' },
+    varsayilan: 'aksesuar-cuzdan-1'
+  }
+}
+
+function urunDosyalari(u: ApiUrunKaydi): string[] {
+  const adaGore = AD_DOSYALARI[u.kategori]
+  if (adaGore) {
+    const sozcuk = u.ad.toLocaleLowerCase('tr').split(' ').find(s => s in adaGore.sozcukler)
+    return [(sozcuk && adaGore.sozcukler[sozcuk]) || adaGore.varsayilan]
+  }
+  const grup = URUN_DOSYALARI[u.kategori]
+  // O cinsiyetin dosyası yoksa aynı kategorinin öbür cinsiyetine düşülür
+  const dosyalar = u.cinsiyet === 'kadin' ? grup?.kadin ?? grup?.erkek : grup?.erkek ?? grup?.kadin
+  if (!dosyalar) throw new Error(`Görsel eşlemesi yok: ${u.kategori}`)
+  // İki fotoğraflı gruplarda ana görsel id'ye göre değişir
+  return dosyalar.length === 2 && u.id % 2 === 1 ? [...dosyalar].reverse() : dosyalar
 }
 
 // ---------- kategoriler (slug'lar app/utils/menu.ts ve alt-sekmeler.ts ile uyumlu) ----------
@@ -94,14 +124,14 @@ const ONEKLER = ['Kuzey', 'Atlas', 'Gece', 'Sahil', 'Orman', 'Şehir', 'Bulut', 
 const RENKLER = ['Siyah', 'Gri', 'Haki', 'Mavi', 'Açık Mavi', 'Beyaz', 'Pembe', 'Lacivert', 'Bordo', 'Ekru', 'Bej', 'Kahverengi']
 
 const MARKALAR: Array<Omit<Marka, 'urunSayisi'>> = [
-  { slug: 'lumora', ad: 'Lumora', aciklama: 'Günlük giyim için sade ve rahat kesimler.', logo: 'https://placehold.co/200x80/111111/ffffff?text=LUMORA' },
-  { slug: 'kuzey-hatti', ad: 'Kuzey Hattı', aciklama: 'Soğuk günlerin dış giyim koleksiyonu.', logo: 'https://placehold.co/200x80/1f2a44/ffffff?text=KUZEY+HATTI' },
-  { slug: 'ardic-atolye', ad: 'Ardıç Atölye', aciklama: 'Küçük seriler, doğal dokular.', logo: 'https://placehold.co/200x80/6b705c/ffffff?text=ARDIC' },
-  { slug: 'sokak-dili', ad: 'Sokak Dili', aciklama: 'Baskılı ve bol kesimli sokak stili.', logo: 'https://placehold.co/200x80/d62828/ffffff?text=SOKAK+DILI' },
-  { slug: 'gece-yarisi', ad: 'Gece Yarısı', aciklama: 'Koyu tonlar, akşam çıkışları için parçalar.', logo: 'https://placehold.co/200x80/000000/ffffff?text=GECE+YARISI' },
-  { slug: 'tasra-denim', ad: 'Taşra Denim', aciklama: 'Yıkamalı denim ve işçi giyimi.', logo: 'https://placehold.co/200x80/3b6ea8/ffffff?text=TASRA+DENIM' },
-  { slug: 'nova-basic', ad: 'Nova Basic', aciklama: 'Her gardıroba uyan temel parçalar.', logo: 'https://placehold.co/200x80/e8e0cf/222222?text=NOVA+BASIC' },
-  { slug: 'yesil-vadi', ad: 'Yeşil Vadi', aciklama: 'Açık hava ve rahat giyim.', logo: 'https://placehold.co/200x80/2f6b4f/ffffff?text=YESIL+VADI' }
+  { slug: 'lumora', ad: 'Lumora', aciklama: 'Günlük giyim için sade ve rahat kesimler.', logo: '/gorseller/hero/yeni-sezon.jpg' },
+  { slug: 'kuzey-hatti', ad: 'Kuzey Hattı', aciklama: 'Soğuk günlerin dış giyim koleksiyonu.', logo: '/gorseller/hero/kadin.jpg' },
+  { slug: 'ardic-atolye', ad: 'Ardıç Atölye', aciklama: 'Küçük seriler, doğal dokular.', logo: '/gorseller/hero/erkek.jpg' },
+  { slug: 'sokak-dili', ad: 'Sokak Dili', aciklama: 'Baskılı ve bol kesimli sokak stili.', logo: '/gorseller/hero/bot.jpg' },
+  { slug: 'gece-yarisi', ad: 'Gece Yarısı', aciklama: 'Koyu tonlar, akşam çıkışları için parçalar.', logo: '/gorseller/hero/mont.jpg' },
+  { slug: 'tasra-denim', ad: 'Taşra Denim', aciklama: 'Yıkamalı denim ve işçi giyimi.', logo: '/gorseller/banner/ozel-fiyatlar.jpg' },
+  { slug: 'nova-basic', ad: 'Nova Basic', aciklama: 'Her gardıroba uyan temel parçalar.', logo: '/gorseller/banner/mmbrs.jpg' },
+  { slug: 'yesil-vadi', ad: 'Yeşil Vadi', aciklama: 'Açık hava ve rahat giyim.', logo: '/gorseller/kampanya/denim-haftasi.jpg' }
 ]
 
 const VARSAYILAN_BAKIM: BakimOgesi[] = [
@@ -172,8 +202,9 @@ while (urunler.length < HEDEF_URUN) {
       kategori: kat.slug,
       cinsiyet,
       ...(yeni ? { yeni: true } : {}),
-      gorsel: gorselUrl(renk, '400x600', slugla(ad)),
-      gorseller: [1, 2, 3, 4].map(n => gorselUrl(renk, '600x900', `${slugla(ad)}+${n}`)),
+      // Görseller döngüden sonra atanır (alan sırası korunsun diye burada boş durur)
+      gorsel: '',
+      gorseller: [],
       bedenler,
       stok,
       tukenBoylar: [],
@@ -191,6 +222,13 @@ while (urunler.length < HEDEF_URUN) {
   }
 }
 
+// Tohum kayıtları dahil tüm ürünlerin görselleri aynı kuralla atanır
+for (const u of urunler) {
+  const yollar = urunDosyalari(u).map(ad => gorselYolu('urun', ad))
+  u.gorsel = yollar[0] as string
+  u.gorseller = yollar
+}
+
 // Tükenmiş (tüm bedenler 0) ve tek bedenle kalmış örnekler. id 1 ve 164 dokunulmaz.
 const degisebilir = urunler.filter(u => u.id !== 1 && u.id !== 164 && u.kategori !== 'aksesuar')
 const karisik = karistir(degisebilir)
@@ -203,21 +241,34 @@ for (const u of karisik.slice(7, 13)) {
 for (const u of urunler.filter(x => x.boylar).slice(0, 4)) u.tukenBoylar = ['Uzun']
 
 // ---------- kategoriler ve markalar ----------
+// Her kategori kendi ürün fotoğraflarından biriyle gösterilir
+const KATEGORI_DOSYALARI: Record<string, string> = {
+  tisort: 'tisort-kadin-1',
+  sweatshirt: 'sweatshirt-erkek-1',
+  gomlek: 'gomlek-erkek-1',
+  ceket: 'ceket-kadin-1',
+  mont: 'mont-erkek-1',
+  jean: 'jean-kadin-1',
+  pantolon: 'pantolon-erkek-1',
+  sort: 'sort-erkek-1',
+  ayakkabi: 'ayakkabi-sneaker-1',
+  aksesuar: 'aksesuar-sapka-1'
+}
 const kategoriler: Kategori[] = KATEGORILER.map(k => ({
   slug: k.slug,
   ad: k.ad,
   cinsiyetler: k.cinsiyetler,
-  gorsel: `https://placehold.co/600x800/222222/ffffff?text=${slugla(k.ad)}`,
+  gorsel: gorselYolu('urun', KATEGORI_DOSYALARI[k.slug] as string),
   urunSayisi: urunler.filter(u => u.kategori === k.slug).length
 }))
 const markalar: Marka[] = MARKALAR.map(m => ({ ...m, urunSayisi: urunler.filter(u => u.marka === m.slug).length }))
 
 // ---------- kampanyalar ----------
 const kampanyalar: Kampanya[] = [
-  { id: 1, slug: 'sezon-sonu', baslik: 'Sezon sonu fırsatları', aciklama: 'Seçili ürünlerde indirim.', gorsel: 'https://placehold.co/1200x500/d62828/ffffff?text=sezon+sonu', baslangic: '2026-01-05', bitis: '2026-02-28' },
-  { id: 2, slug: 'yeni-sezon-kadin', baslik: 'Yeni sezon kadın', aciklama: 'Yeni gelen kadın parçaları.', gorsel: 'https://placehold.co/1200x500/e8a0b4/222222?text=yeni+sezon+kadin', baslangic: '2026-03-01', bitis: '2026-05-31', cinsiyet: 'kadin' },
-  { id: 3, slug: 'yeni-sezon-erkek', baslik: 'Yeni sezon erkek', aciklama: 'Yeni gelen erkek parçaları.', gorsel: 'https://placehold.co/1200x500/1f2a44/ffffff?text=yeni+sezon+erkek', baslangic: '2026-03-01', bitis: '2026-05-31', cinsiyet: 'erkek' },
-  { id: 4, slug: 'denim-haftasi', baslik: 'Denim haftası', aciklama: 'Jean ve denim ceketlerde özel fiyatlar.', gorsel: 'https://placehold.co/1200x500/3b6ea8/ffffff?text=denim+haftasi', baslangic: '2026-06-01', bitis: '2026-06-14' }
+  { id: 1, slug: 'sezon-sonu', baslik: 'Sezon sonu fırsatları', aciklama: 'Seçili ürünlerde indirim.', gorsel: '/gorseller/banner/ozel-fiyatlar.jpg', baslangic: '2026-01-05', bitis: '2026-02-28' },
+  { id: 2, slug: 'yeni-sezon-kadin', baslik: 'Yeni sezon kadın', aciklama: 'Yeni gelen kadın parçaları.', gorsel: '/gorseller/kampanya/yeni-sezon-kadin.jpg', baslangic: '2026-03-01', bitis: '2026-05-31', cinsiyet: 'kadin' },
+  { id: 3, slug: 'yeni-sezon-erkek', baslik: 'Yeni sezon erkek', aciklama: 'Yeni gelen erkek parçaları.', gorsel: '/gorseller/kampanya/yeni-sezon-erkek.jpg', baslangic: '2026-03-01', bitis: '2026-05-31', cinsiyet: 'erkek' },
+  { id: 4, slug: 'denim-haftasi', baslik: 'Denim haftası', aciklama: 'Jean ve denim ceketlerde özel fiyatlar.', gorsel: '/gorseller/kampanya/denim-haftasi.jpg', baslangic: '2026-06-01', bitis: '2026-06-14' }
 ]
 
 // ---------- yorumlar (60) ----------

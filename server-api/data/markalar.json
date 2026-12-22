@@ -3,56 +3,56 @@
     "slug": "lumora",
     "ad": "Lumora",
     "aciklama": "Günlük giyim için sade ve rahat kesimler.",
-    "logo": "https://placehold.co/200x80/111111/ffffff?text=LUMORA",
+    "logo": "/gorseller/hero/yeni-sezon.jpg",
     "urunSayisi": 5
   },
   {
     "slug": "kuzey-hatti",
     "ad": "Kuzey Hattı",
     "aciklama": "Soğuk günlerin dış giyim koleksiyonu.",
-    "logo": "https://placehold.co/200x80/1f2a44/ffffff?text=KUZEY+HATTI",
+    "logo": "/gorseller/hero/kadin.jpg",
     "urunSayisi": 14
   },
   {
     "slug": "ardic-atolye",
     "ad": "Ardıç Atölye",
     "aciklama": "Küçük seriler, doğal dokular.",
-    "logo": "https://placehold.co/200x80/6b705c/ffffff?text=ARDIC",
+    "logo": "/gorseller/hero/erkek.jpg",
     "urunSayisi": 16
   },
   {
     "slug": "sokak-dili",
     "ad": "Sokak Dili",
     "aciklama": "Baskılı ve bol kesimli sokak stili.",
-    "logo": "https://placehold.co/200x80/d62828/ffffff?text=SOKAK+DILI",
+    "logo": "/gorseller/hero/bot.jpg",
     "urunSayisi": 8
   },
   {
     "slug": "gece-yarisi",
     "ad": "Gece Yarısı",
     "aciklama": "Koyu tonlar, akşam çıkışları için parçalar.",
-    "logo": "https://placehold.co/200x80/000000/ffffff?text=GECE+YARISI",
+    "logo": "/gorseller/hero/mont.jpg",
     "urunSayisi": 13
   },
   {
     "slug": "tasra-denim",
     "ad": "Taşra Denim",
     "aciklama": "Yıkamalı denim ve işçi giyimi.",
-    "logo": "https://placehold.co/200x80/3b6ea8/ffffff?text=TASRA+DENIM",
+    "logo": "/gorseller/banner/ozel-fiyatlar.jpg",
     "urunSayisi": 28
   },
   {
     "slug": "nova-basic",
     "ad": "Nova Basic",
     "aciklama": "Her gardıroba uyan temel parçalar.",
-    "logo": "https://placehold.co/200x80/e8e0cf/222222?text=NOVA+BASIC",
+    "logo": "/gorseller/banner/mmbrs.jpg",
     "urunSayisi": 2
   },
   {
     "slug": "yesil-vadi",
     "ad": "Yeşil Vadi",
     "aciklama": "Açık hava ve rahat giyim.",
-    "logo": "https://placehold.co/200x80/2f6b4f/ffffff?text=YESIL+VADI",
+    "logo": "/gorseller/kampanya/denim-haftasi.jpg",
     "urunSayisi": 14
   }
 ]

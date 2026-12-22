@@ -7,24 +7,45 @@ const props = defineProps<{ cinsiyet: 'kadin' | 'erkek' }>()
 const arayuz = useArayuzStore()
 const kullanici = useKullaniciStore()
 
-// Gerçek görseller gelince bu adresleri değiştirmen yeter (örn. '/gorseller/ozel-fiyatlar.jpg')
-const OZEL_GORSEL = 'https://placehold.co/1896x842/555555/dddddd?text=OZEL+FIYATLAR'
-const UYELIK_GORSEL = 'https://placehold.co/1895x713/2a4aa8/ffffff?text=UYELIK'
+// Telifsiz fotoğraflar: public/gorseller altında (kaynaklar README'de)
+const OZEL_GORSEL = '/gorseller/banner/ozel-fiyatlar.jpg'
+const UYELIK_GORSEL = '/gorseller/banner/mmbrs.jpg'
+const urunGorsel = (ad: string) => `/gorseller/urun/${ad}.jpg`
+const stilYolu = (ad: string) => `/gorseller/stil/${ad}.jpg`
+// Dosya adı boşluk içeriyor, bu yüzden adres kodlanmış yazılır
+const TRIKO_GORSEL = '/gorseller/kategori/triko.jpg'
 
 const vitrin = computed(() => (props.cinsiyet === 'kadin' ? KADIN_VITRIN : ERKEK_VITRIN))
-// Düz renk yer tutucu (görsel üstünde yazı yok)
-const duzGorsel = (boyut: string, renk: string) => `https://placehold.co/${boyut}/${renk}/${renk}?text=+`
 
-// Kutular siyah ve beyaz zemin dönüşümlü
-const vitrinGorsel = (i: number) => duzGorsel('600x750', i % 2 === 0 ? '111111' : 'f4f4f4')
-
-const HUCRE_TONLARI = ['d9d5cf', '4b4b4f', 'bfc4c9', '6f6a64', '9aa4ad', 'e4e1dc', '7d6e62']
-
-function hucreler(kayma: number) {
-  return Array.from({ length: 14 }, (_, i) =>
-    duzGorsel('264x362', HUCRE_TONLARI[(i * 3 + kayma) % HUCRE_TONLARI.length] ?? '999999')
-  )
+// Kategori kutusu görselleri (slug'a göre)
+const VITRIN_GORSELLERI: Record<'kadin' | 'erkek', Record<string, string>> = {
+  kadin: {
+    'ceket': urunGorsel('ceket-kadin-1'),
+    'pantolon': urunGorsel('pantolon-kadin-1'),
+    'jean': urunGorsel('jean-kadin-1'),
+    'kazak-hirka': TRIKO_GORSEL
+  },
+  erkek: {
+    jean: urunGorsel('jean-erkek-1'),
+    ceket: urunGorsel('ceket-erkek-1'),
+    pantolon: urunGorsel('pantolon-erkek-1'),
+    triko: TRIKO_GORSEL
+  }
 }
+const vitrinGorsel = (slug: string) => VITRIN_GORSELLERI[props.cinsiyet][slug] ?? TRIKO_GORSEL
+
+// Kadın hero ızgarasının 14 hücresi
+const HUCRE_GORSELLERI = [
+  ...[
+    'ceket-kadin-1', 'ceket-kadin-2', 'sweatshirt-kadin-1', 'tisort-kadin-1', 'jean-kadin-1',
+    'pantolon-kadin-1', 'mont-kadin-1', 'ayakkabi-sneaker-1', 'ayakkabi-bot-1', 'ayakkabi-mokasen-1',
+    'aksesuar-atki-1', 'aksesuar-sapka-1', 'aksesuar-cuzdan-1'
+  ].map(urunGorsel),
+  stilYolu('parti')
+]
+
+// Her slaytta aynı 14 fotoğraf, farklı başlangıç sırasıyla
+const hucreler = (kayma: number) => [...HUCRE_GORSELLERI.slice(kayma), ...HUCRE_GORSELLERI.slice(0, kayma)]
 
 // Kadın: 7x2 görsel ızgarası. Erkek: tek geniş görsel.
 const slaytlar = computed<HeroSlayt[]>(() =>
@@ -35,9 +56,9 @@ const slaytlar = computed<HeroSlayt[]>(() =>
         { anahtar: 'ceket', etiket: 'SERİN HAVALAR', baslik: 'CEKETLER', hedef: '/kadin/ceket', hucreler: hucreler(4) }
       ]
     : [
-        { anahtar: 'yeni', baslik: 'YENİ SEZON', hedef: '/erkek/yeni', gorsel: duzGorsel('1848x724', '6e6862') },
-        { anahtar: 'ayakkabi', baslik: 'BOT MEVSİMİ', hedef: '/erkek/ayakkabi', gorsel: duzGorsel('1848x724', '8c8c90') },
-        { anahtar: 'mont', baslik: 'KAT KAT SICAK', hedef: '/erkek/mont', gorsel: duzGorsel('1848x724', '3f434a') }
+        { anahtar: 'yeni', baslik: 'YENİ SEZON', hedef: '/erkek/yeni', gorsel: '/gorseller/hero/erkek.jpg' },
+        { anahtar: 'ayakkabi', baslik: 'BOT MEVSİMİ', hedef: '/erkek/ayakkabi', gorsel: '/gorseller/hero/bot.jpg' },
+        { anahtar: 'mont', baslik: 'KAT KAT SICAK', hedef: '/erkek/mont', gorsel: '/gorseller/hero/mont.jpg' }
       ]
 )
 
@@ -46,8 +67,12 @@ const stiller = computed(() =>
     ? ['PARTİ', 'SOKAK', 'RAHAT', 'GÜNLÜK']
     : ['SOKAK', 'DENİM', 'GÜNLÜK', 'SPOR']
 )
-const stilRenkleri = ['8a7a68', '5a5f66', '7d8a99', '9a9a9a']
-const stilGorsel = (i: number) => duzGorsel('600x750', stilRenkleri[i % 4] ?? '999999')
+// Sıra, yukarıdaki stil adlarıyla aynı
+const stilGorselleri = computed(() =>
+  props.cinsiyet === 'kadin'
+    ? [stilYolu('parti'), stilYolu('sokak'), urunGorsel('sweatshirt-kadin-1'), urunGorsel('tisort-kadin-1')]
+    : [stilYolu('sokak'), urunGorsel('jean-erkek-1'), urunGorsel('tisort-erkek-1'), stilYolu('spor')]
+)
 
 const daireler = [140, 140, 280, 280]
 
@@ -73,11 +98,11 @@ function aboneOl() {
     <!-- Kategori görselleri -->
     <section class="vitrin">
       <KategoriKutusu
-        v-for="(k, i) in vitrin"
+        v-for="k in vitrin"
         :key="k.slug"
         :ad="k.ad"
         :hedef="`/${cinsiyet}/${k.slug}`"
-        :gorsel="vitrinGorsel(i)"
+        :gorsel="vitrinGorsel(k.slug)"
       />
     </section>
 
@@ -93,7 +118,7 @@ function aboneOl() {
 
       <div class="stil-grid">
         <BaseLink v-for="(s, i) in stiller" :key="s" class="stil-kart">
-          <BaseImage :src="stilGorsel(i)" :alt="s" blok />
+          <BaseImage :src="stilGorselleri[i] ?? ''" :alt="s" blok />
           <span>{{ s }}</span>
         </BaseLink>
       </div>

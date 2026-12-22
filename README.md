@@ -12,7 +12,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 
 - Site adı ve logo yazısı ("BERSHKA") projenin konusu olduğu için düz metin olarak kullanılır.
 - Program, koleksiyon, marka, kişi ve karakter adları nötr, uydurma Türkçe adlarla değiştirildi; bunlardan türeyen adres yolları da yenilendi. Ürün, marka ve yorum verisi uydurmadır.
-- Görseller telifsiz kaynaktandır (placehold.co yer tutucuları).
+- Görseller telifsiz kaynaklardan alınmıştır, kaynak listesi [GORSEL-KAYNAKLARI.md](GORSEL-KAYNAKLARI.md) içindedir.
 - Dış yazı tipi yüklenmez; sistem yazı tipi kullanılır.
 - Ödeme adımındaki kart ağı adları (VISA, MASTERCARD, TROY) kart türünü göstermek için kalmıştır.
 
@@ -23,7 +23,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
 - Sunucu tarafı: ürünler Express API'den (`server-api`) okunur
 - Stil: düz CSS, bileşen başına `<style scoped>` (UI kütüphanesi yok)
-- Font: sistem yazı tipi (Helvetica Neue / Arial), görseller: placehold.co
+- Font: sistem yazı tipi (Helvetica Neue / Arial), görseller: `public/gorseller/` altındaki telifsiz fotoğraflar
 
 ## Özellikler
 
@@ -107,7 +107,7 @@ Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
 
 ## Görsel yaklaştırma
 
-Faz G1: header ve ana sayfalar (`/`, `/kadin`, `/erkek`) masaüstünde (≥1024px) referans ekran görüntülerinden ölçülen değerlere yaklaştırıldı (1848px genişlik, yaklaşık ±%10). Tarayıcıda yan yana karşılaştırılmadı. Görseller düz renk yer tutucudur, bölüm adları ve etiketler uydurmadır.
+Faz G1: header ve ana sayfalar (`/`, `/kadin`, `/erkek`) masaüstünde (≥1024px) referans ekran görüntülerinden ölçülen değerlere yaklaştırıldı (1848px genişlik, yaklaşık ±%10). Tarayıcıda yan yana karşılaştırılmadı. Görseller telifsiz fotoğraflardır (Faz I2), bölüm adları ve etiketler uydurmadır.
 
 | Bölüm | Ölçü |
 |---|---|
@@ -233,6 +233,10 @@ Sayfalı yanıt: `{ veri, toplam, sayfa, sayfaBoyutu, toplamSayfa }`. Hata: `{ h
 - Ürünler Express API'den (`/api/urunler`), güncel stok Firestore `stoklar` koleksiyonundan okunur.
 - Stok ve iade işlemleri tarayıcıdan yazılır (sunucu doğrulaması yok); ders projesi için kabul edildi.
 - Mobil uyum henüz yapılmadı (yol haritasında). Gerçek ödeme entegrasyonu kapsam dışıdır.
+
+## Bilinen eksikler
+
+- Görsel değişikliğinden önce oluşan sepet ve sipariş kayıtları eski görsel adreslerini göstermeye devam edebilir.
 
 ## Geliştirme süreci
 

@@ -4,24 +4,18 @@ import type { HeroSlayt } from '~/types/anasayfa'
 const { data: urunler, pending, error, refresh } = await useUrunler()
 
 const kategoriler = [
-  { ad: 'CEKET', slug: 'ceket' },
-  { ad: 'PANTOLON', slug: 'pantolon' },
-  { ad: 'TİŞÖRT', slug: 'tisort' },
-  { ad: 'MONT', slug: 'mont' },
-  { ad: 'SWEATSHIRT', slug: 'sweatshirt' }
+  { ad: 'CEKET', slug: 'ceket', gorsel: '/gorseller/urun/ceket-erkek-2.jpg' },
+  { ad: 'PANTOLON', slug: 'pantolon', gorsel: '/gorseller/urun/pantolon-erkek-1.jpg' },
+  { ad: 'TİŞÖRT', slug: 'tisort', gorsel: '/gorseller/urun/tisort-kadin-1.jpg' },
+  { ad: 'MONT', slug: 'mont', gorsel: '/gorseller/urun/mont-kadin-1.jpg' },
+  { ad: 'SWEATSHIRT', slug: 'sweatshirt', gorsel: '/gorseller/urun/sweatshirt-erkek-1.jpg' }
 ]
-
-// Düz renk yer tutucu (görsel üstünde yazı yok)
-const duzGorsel = (boyut: string, renk: string) => `https://placehold.co/${boyut}/${renk}/${renk}?text=+`
 
 const slaytlar: HeroSlayt[] = [
-  { anahtar: 'yeni', baslik: 'YENİ SEZON', hedef: '/urunler', gorsel: duzGorsel('1848x724', '5d5a57') },
-  { anahtar: 'kadin', baslik: 'KADIN SEÇKİSİ', hedef: '/kadin', gorsel: duzGorsel('1848x724', '9a8f86') },
-  { anahtar: 'erkek', baslik: 'ERKEK SEÇKİSİ', hedef: '/erkek', gorsel: duzGorsel('1848x724', '4a515b') }
+  { anahtar: 'yeni', baslik: 'YENİ SEZON', hedef: '/urunler', gorsel: '/gorseller/hero/yeni-sezon.jpg' },
+  { anahtar: 'kadin', baslik: 'KADIN SEÇKİSİ', hedef: '/kadin', gorsel: '/gorseller/hero/kadin.jpg' },
+  { anahtar: 'erkek', baslik: 'ERKEK SEÇKİSİ', hedef: '/erkek', gorsel: '/gorseller/hero/erkek.jpg' }
 ]
-
-// Kutular siyah ve beyaz zemin dönüşümlü
-const kutuGorsel = (i: number) => duzGorsel('600x750', i % 2 === 0 ? '111111' : 'f4f4f4')
 
 const email = ref('')
 const aboneDurum = ref<'' | 'hata' | 'tamam'>('')
@@ -43,16 +37,16 @@ useSayfaSeo({
 
     <section class="kategoriler">
       <KategoriKutusu
-        v-for="(k, i) in kategoriler"
+        v-for="k in kategoriler"
         :key="k.slug"
         :ad="k.ad"
         :hedef="`/urunler?kategori=${k.slug}`"
-        :gorsel="kutuGorsel(i)"
+        :gorsel="k.gorsel"
       />
     </section>
 
     <NuxtLink to="/urunler" class="promo">
-      <BaseImage src="https://placehold.co/1600x700/555/fff?text=OZEL+FIYATLAR" alt="Özel fiyatlar" blok />
+      <BaseImage src="/gorseller/banner/ozel-fiyatlar.jpg" alt="Özel fiyatlar" blok />
       <span class="etiket">ÖZEL FİYATLAR</span>
     </NuxtLink>
 

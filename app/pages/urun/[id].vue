@@ -260,7 +260,13 @@ useSayfaSeo({
             <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
           </svg>
         </button>
-        <button type="button" :aria-label="oynuyor ? 'Durdur' : 'Oynat'" @click="oynuyor = !oynuyor">
+        <button
+          v-if="urun.gorseller.length > 1"
+          type="button"
+          :class="{ sigar: urun.gorseller.length <= 2 }"
+          :aria-label="oynuyor ? 'Durdur' : 'Oynat'"
+          @click="oynuyor = !oynuyor"
+        >
           <svg v-if="oynuyor" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <rect x="6" y="4" width="4" height="16" />
             <rect x="14" y="4" width="4" height="16" />
@@ -424,9 +430,9 @@ useSayfaSeo({
       <button type="button" class="tam-kapat" aria-label="Kapat" @click="tamEkran = false">
         <BaseIcon ad="kapat" :boyut="24" :kalinlik="2.2" />
       </button>
-      <button type="button" class="tam-ok sol" aria-label="Önceki" @click="tamGit(-1)">‹</button>
+      <button v-if="urun.gorseller.length > 1" type="button" class="tam-ok sol" aria-label="Önceki" @click="tamGit(-1)">‹</button>
       <img :src="urun.gorseller[tamIndex]" :alt="urun.ad" />
-      <button type="button" class="tam-ok sag" aria-label="Sonraki" @click="tamGit(1)">›</button>
+      <button v-if="urun.gorseller.length > 1" type="button" class="tam-ok sag" aria-label="Sonraki" @click="tamGit(1)">›</button>
     </div>
 
     <!-- BEDEN KILAVUZU -->
@@ -466,7 +472,7 @@ useSayfaSeo({
       <button v-if="!tukendi" type="button" class="ekle" @click="sepeteEkle">SEPETE EKLE</button>
 
       <h3 class="nasil">ÖLÇÜLERİNİ NASIL ALABİLİRSİN?</h3>
-      <img class="nasil-gorsel" src="https://placehold.co/600x700/e5e5e5/222222?text=Olcu+alma" alt="Ölçü alma" />
+      <img class="nasil-gorsel" src="/gorseller/urun/olcu-alma.jpg" alt="Ölçü alma" />
     </SidePanel>
 
     <!-- BİLEŞİM / GÖNDERİ VE İADELER / BOYLAR HAKKINDA YARDIM -->
@@ -629,6 +635,15 @@ useSayfaSeo({
   flex: 0 0 33.3334%;
   height: 100%;
   scroll-snap-align: start;
+}
+
+/* 3'ten az görsel varsa ortalanır; kaydırma gerektiğinde auto boşluk sıfır olur */
+.slayt:first-child {
+  margin-left: auto;
+}
+
+.slayt:last-child {
+  margin-right: auto;
 }
 
 .slayt img {
@@ -1111,6 +1126,11 @@ h4 {
     background: var(--renk-dugme-zemin);
   }
 
+  /* Bütün görseller ekrana sığıyorsa oynat/durdur düğmesinin işi yok */
+  .kontrol .sigar {
+    display: none;
+  }
+
   .bilgi {
     right: var(--bosluk-34);
     bottom: 38px;
@@ -1357,6 +1377,10 @@ h4 {
   /* Tablette yan yana iki görsel */
   .slayt {
     flex-basis: 50%;
+  }
+
+  .kontrol .sigar {
+    display: none;
   }
 
   .detay-alt {

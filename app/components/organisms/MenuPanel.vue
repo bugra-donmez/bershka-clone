@@ -21,12 +21,12 @@ const cinsiyetMenusu = computed(() => {
 const influencerGruplari = [
   {
     baslik: '',
-    gorsel: 'https://placehold.co/580x540?text=Kadin+kombin',
+    gorsel: '/gorseller/menu/kadin-kombin.jpg',
     ogeler: ['GECE', 'RAHAT', 'TREND', 'GÜNLÜK', 'ÖRGÜ', 'SUNİ KÜRK', 'DENİM', 'POPÜLER', 'TERZİ KESİM', 'DERİ GÖRÜNÜMLÜ', 'AKTİF GİYİM']
   },
   {
     baslik: 'ERKEK KOMBİNLERİ',
-    gorsel: 'https://placehold.co/580x540?text=Erkek+kombin',
+    gorsel: '/gorseller/menu/erkek-kombin.jpg',
     ogeler: ['SOKAK STİLİ', 'GÜNLÜK', 'TEMEL PARÇALAR', 'DENİM', 'EŞOFMAN', 'TERZİ KESİM', 'DERİ GÖRÜNÜMLÜ', 'GECE']
   }
 ]
