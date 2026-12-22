@@ -512,7 +512,7 @@ useSayfaSeo({
           <li>Saç ürünleri</li>
           <li>Şapkalar</li>
         </ul>
-        <BaseLink class="alt-link">İade ve değişim koşulları</BaseLink>
+        <BaseLink to="/iade-kosullari" class="alt-link">İade ve değişim koşulları</BaseLink>
       </div>
 
       <!-- Boylar hakkında yardım -->

@@ -290,6 +290,8 @@ Test hesabı: `hoca.test@example.com`, şifre `Test2026!`. Hesapta örnek bir si
 - Renk seçenekleri aynı fotoğrafı gösterir.
 - Ürün başına 1-2 fotoğraf olduğu için galeri bandı aynı fotoğrafları tekrarlar; bant elle kaydırılamaz (hareket azaltma tercihi dışında).
 - Eski sepet ve sipariş kayıtlarında eski görsel adresleri görünebilir.
+- Menüdeki bazı kategorilerde ürün yoktur ve kategori sayfasındaki alt sekmelerin çoğu boş liste gösterir (örnek veride alt kategori bilgisi yok).
+- Sayfası olmayan footer ve menü öğeleri (örneğin sosyal ağ kısaltmaları) bağlantı değil, düz yazıdır.
 
 ## Geliştirme süreci
 

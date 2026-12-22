@@ -63,10 +63,10 @@ useSayfaSeo({
 
       <footer>
         <div class="linkler">
-          <BaseLink>SATIN ALMA ŞARTLARI VE KOŞULLARI</BaseLink>
-          <BaseLink>#KOMBİNİM ŞARTLAR VE KOŞULLARI</BaseLink>
-          <BaseLink>GİZLİLİK POLİTİKASI</BaseLink>
-          <BaseLink>ÇEREZLER POLİTİKASI</BaseLink>
+          <BaseLink to="/kullanim-kosullari" target="_blank">SATIN ALMA ŞARTLARI VE KOŞULLARI</BaseLink>
+          <BaseLink to="/kullanim-kosullari" target="_blank">#KOMBİNİM ŞARTLAR VE KOŞULLARI</BaseLink>
+          <BaseLink to="/gizlilik" target="_blank">GİZLİLİK POLİTİKASI</BaseLink>
+          <BaseLink to="/gizlilik" target="_blank">ÇEREZLER POLİTİKASI</BaseLink>
         </div>
         <span>© {{ yil }} BERSHKA</span>
       </footer>

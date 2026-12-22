@@ -68,7 +68,7 @@ useSayfaSeo({
     <div class="sss">
       <h4>ÜYELİK PROGRAMI HAKKINDA AKLINA SORU MU TAKILDI?</h4>
       <p>Sık sorulan sorularımıza göz at</p>
-      <button type="button">SIK SORULAN SORULARA BAK</button>
+      <NuxtLink to="/sss">SIK SORULAN SORULARA BAK</NuxtLink>
     </div>
   </div>
 </template>
@@ -219,14 +219,17 @@ h3 {
   font-size: 11px;
 }
 
-.sss button {
+.sss a {
+  display: inline-flex;
+  align-items: center;
   height: 34px;
   padding: 0 12px;
   border: 1px solid #000;
   background: #fff;
   font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
+  color: #000;
+  text-decoration: none;
 }
 
 @media (max-width: 1023px) {
@@ -235,7 +238,7 @@ h3 {
   }
 
   .birikim a,
-  .sss button {
+  .sss a {
     min-height: 44px;
   }
 

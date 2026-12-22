@@ -313,3 +313,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: `GaleriBandi` düğmeleri 32px, altta ortada; 1140px altı masaüstünde bilgi kartının solundaki boşluğa kayıyor (yalnızca CSS). Yeni `TamEkranGaleri` organizması (`useDialogOdak`, `useEscKapat`, ok tuşları); `urun/[id].vue`'daki eski tam ekran kodu ve stilleri kaldırıldı. `--z-tam-ekran` eklendi. README ve CLAUDE.md güncellendi (43 organizma). Referans görüntüleri `referans/` içinde yoktu; istekteki ölçüler kullanıldı.
 - Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, atom ve molekül klasörlerinde `use…(` yok, `app/stores` değişmedi, `nuxi build` başarılı. Dev sunucusu açılmadı; tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Giriş 40: Faz D1e, ölü bağlantı (#) taraması ve düzeltmesi
+- Tarih: 2026-12-22
+- Araç: Claude Code
+- İstek: `#`'e giden ya da tıklanınca bir şey yapmayan bağlantıları bulup mevcut sayfalara yönlendirmek; uygun hedef yoksa bağlantı olmaktan çıkarmak.
+- Yapılan: tüm `#` bağlantıları `BaseLink` atomundan geliyordu; atom `to` verilirse `NuxtLink`, verilmezse odaklanmayan `span` çizer. Stil kutuları, kombin düğmesi, footer, menü paneli, ödeme ve ürün sayfası bağlantıları ile hesap sayfalarındaki SSS düğmeleri bağlandı. Form ve ödeme içindeki yasal metin bağlantıları yeni sekmede açılır. Boş kategoriye düşen menü bağlantıları ve ürün göstermeyen alt sekmeler yalnızca raporlandı.
+- Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, atom ve molekül klasörlerinde `use…(` yok, `app/stores` değişmedi, `nuxi build` başarılı. Dev sunucusu açılmadı; tarayıcıda denenmedi.
+- Elle düzeltme: 

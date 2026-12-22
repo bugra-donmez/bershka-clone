@@ -67,6 +67,13 @@ const stiller = computed(() =>
     ? ['PARTİ', 'SOKAK', 'RAHAT', 'GÜNLÜK']
     : ['SOKAK', 'DENİM', 'GÜNLÜK', 'SPOR']
 )
+// Stil kutusunun açtığı kategori
+const STIL_HEDEFLERI: Record<'kadin' | 'erkek', Record<string, string>> = {
+  kadin: { 'PARTİ': 'ayakkabi', 'SOKAK': 'jean', 'RAHAT': 'sweatshirt', 'GÜNLÜK': 'tisort' },
+  erkek: { 'SOKAK': 'pantolon', 'DENİM': 'jean', 'GÜNLÜK': 'tisort', 'SPOR': 'sweatshirt' }
+}
+const stilHedefi = (ad: string) => `/${props.cinsiyet}/${STIL_HEDEFLERI[props.cinsiyet][ad] ?? 'hepsi'}`
+
 // Sıra, yukarıdaki stil adlarıyla aynı
 const stilGorselleri = computed(() =>
   props.cinsiyet === 'kadin'
@@ -117,14 +124,14 @@ function aboneOl() {
       <h2>STİLİNİ KEŞFET</h2>
 
       <div class="stil-grid">
-        <BaseLink v-for="(s, i) in stiller" :key="s" class="stil-kart">
+        <BaseLink v-for="(s, i) in stiller" :key="s" :to="stilHedefi(s)" class="stil-kart">
           <BaseImage :src="stilGorselleri[i] ?? ''" :alt="s" blok />
           <span>{{ s }}</span>
         </BaseLink>
       </div>
 
       <div class="stil-alt">
-        <button type="button">BÜTÜN KOMBİNLERİ GÖR</button>
+        <NuxtLink :to="`/${cinsiyet}/hepsi`" class="kombin">BÜTÜN KOMBİNLERİ GÖR</NuxtLink>
       </div>
     </section>
 
@@ -143,7 +150,7 @@ function aboneOl() {
     </section>
 
     <!-- Müzik köşesi -->
-    <BaseLink class="muzik">
+    <div class="muzik">
       <div class="muzik-yazi">
         <span>MÜZİK</span>
         <span>KÖŞESİ</span>
@@ -158,7 +165,7 @@ function aboneOl() {
         <span>events</span>
         <span>playlists</span>
       </div>
-    </BaseLink>
+    </div>
 
     <!-- Bülten -->
     <section class="bulten">
@@ -238,6 +245,7 @@ function aboneOl() {
 }
 
 .stil-kart img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
 }
@@ -257,7 +265,11 @@ function aboneOl() {
   padding: 30px 0 52px;
 }
 
-.stil-alt button {
+.stil-alt .kombin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   height: 50px;
   padding: 0 14px;
   border: 1px solid #fff;
@@ -266,10 +278,9 @@ function aboneOl() {
   font-weight: 700;
   letter-spacing: 0.3px;
   color: #fff;
-  cursor: pointer;
 }
 
-.stil-alt button:hover {
+.stil-alt .kombin:hover {
   background: #fff;
   color: #000;
 }
@@ -443,7 +454,7 @@ function aboneOl() {
     padding: 30px 0 26px;
   }
 
-  .stil-alt button {
+  .stil-alt .kombin {
     width: 276px;
     font-size: 15px;
   }

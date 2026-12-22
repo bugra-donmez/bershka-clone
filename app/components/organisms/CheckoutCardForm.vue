@@ -112,7 +112,7 @@ function devam() {
         </div>
 
         <BaseCheckbox v-if="tur === 'giftcard'" v-model="sart" variant="sart">
-          Kabul et <BaseLink>Şartları ve Koşullar</BaseLink>
+          Kabul et <BaseLink to="/kullanim-kosullari" target="_blank">Şartları ve Koşullar</BaseLink>
         </BaseCheckbox>
         <BaseError v-if="hatalar.sart" boyut="11" class="hata">{{ hatalar.sart }}</BaseError>
       </template>

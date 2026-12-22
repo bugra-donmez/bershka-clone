@@ -18,20 +18,49 @@ const cinsiyetMenusu = computed(() => {
   return null
 })
 
+// `yol` boşsa uygun kategori yoktur; öğe düz yazı olarak çizilir
 const influencerGruplari = [
   {
     baslik: '',
     gorsel: '/gorseller/menu/kadin-kombin.jpg',
-    ogeler: ['GECE', 'RAHAT', 'TREND', 'GÜNLÜK', 'ÖRGÜ', 'SUNİ KÜRK', 'DENİM', 'POPÜLER', 'TERZİ KESİM', 'DERİ GÖRÜNÜMLÜ', 'AKTİF GİYİM']
+    hedef: '/kadin/hepsi',
+    ogeler: [
+      { ad: 'GECE', yol: '/kadin/ayakkabi' },
+      { ad: 'RAHAT', yol: '/kadin/sweatshirt' },
+      { ad: 'TREND', yol: '/kadin/yeni' },
+      { ad: 'GÜNLÜK', yol: '/kadin/tisort' },
+      { ad: 'ÖRGÜ', yol: '' },
+      { ad: 'SUNİ KÜRK', yol: '' },
+      { ad: 'DENİM', yol: '/kadin/jean' },
+      { ad: 'POPÜLER', yol: '/kadin/hepsi' },
+      { ad: 'TERZİ KESİM', yol: '/kadin/pantolon' },
+      { ad: 'DERİ GÖRÜNÜMLÜ', yol: '/kadin/ceket' },
+      { ad: 'AKTİF GİYİM', yol: '/kadin/sweatshirt' }
+    ]
   },
   {
     baslik: 'ERKEK KOMBİNLERİ',
     gorsel: '/gorseller/menu/erkek-kombin.jpg',
-    ogeler: ['SOKAK STİLİ', 'GÜNLÜK', 'TEMEL PARÇALAR', 'DENİM', 'EŞOFMAN', 'TERZİ KESİM', 'DERİ GÖRÜNÜMLÜ', 'GECE']
+    hedef: '/erkek/hepsi',
+    ogeler: [
+      { ad: 'SOKAK STİLİ', yol: '/erkek/pantolon' },
+      { ad: 'GÜNLÜK', yol: '/erkek/tisort' },
+      { ad: 'TEMEL PARÇALAR', yol: '/erkek/tisort' },
+      { ad: 'DENİM', yol: '/erkek/jean' },
+      { ad: 'EŞOFMAN', yol: '/erkek/sweatshirt' },
+      { ad: 'TERZİ KESİM', yol: '/erkek/pantolon' },
+      { ad: 'DERİ GÖRÜNÜMLÜ', yol: '/erkek/ceket' },
+      { ad: 'GECE', yol: '/erkek/gomlek' }
+    ]
   }
 ]
 
-const alt = ['HEDİYE KARTI', 'ÜYELİK', 'BÜLTEN', 'YARDIM']
+const alt = [
+  { ad: 'HEDİYE KARTI', yol: '' },
+  { ad: 'ÜYELİK', yol: '/hesap' },
+  { ad: 'BÜLTEN', yol: '' },
+  { ad: 'YARDIM', yol: '/sss' }
+]
 
 function aramayaGec() {
   arayuz.menuKapat()
@@ -81,9 +110,9 @@ useEscKapat(() => arayuz.menuKapat())
           </div>
 
           <div class="alt">
-            <BaseLink v-for="a in alt" :key="a">
-              <BaseDot v-if="a === 'ÜYELİK'" :boyut="16" />
-              {{ a }}
+            <BaseLink v-for="a in alt" :key="a.ad" :to="a.yol">
+              <BaseDot v-if="a.ad === 'ÜYELİK'" :boyut="16" />
+              {{ a.ad }}
             </BaseLink>
           </div>
         </div>
@@ -91,14 +120,14 @@ useEscKapat(() => arayuz.menuKapat())
         <!-- SEÇKİLER -->
         <div v-else class="influencer">
           <section v-for="(g, i) in influencerGruplari" :key="i" class="inf-grup">
-            <BaseLink class="inf-gorsel">
+            <BaseLink :to="g.hedef" class="inf-gorsel">
               <BaseImage :src="g.gorsel" alt="" blok zemin />
               <span>HEPSİNİ KEŞFET</span>
             </BaseLink>
 
             <div class="inf-liste">
               <p v-if="g.baslik" class="inf-baslik">{{ g.baslik }}</p>
-              <BaseLink v-for="o in g.ogeler" :key="o">{{ o }}</BaseLink>
+              <BaseLink v-for="o in g.ogeler" :key="o.ad" :to="o.yol">{{ o.ad }}</BaseLink>
             </div>
           </section>
         </div>
@@ -215,7 +244,8 @@ useEscKapat(() => arayuz.menuKapat())
   border-top: 1px solid var(--renk-kenar);
 }
 
-.alt a {
+.alt a,
+.alt .pasif {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -272,7 +302,8 @@ useEscKapat(() => arayuz.menuKapat())
   color: #aaa;
 }
 
-.inf-liste a {
+.inf-liste a,
+.inf-liste .pasif {
   display: block;
   font-size: 12px;
   line-height: 26px;

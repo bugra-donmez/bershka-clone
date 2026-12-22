@@ -173,7 +173,7 @@ async function siparisOlustur() {
       <summary>İPTAL POLİTİKASI</summary>
       <p>Bu bölüm projede örnek metindir.</p>
     </details>
-    <BaseLink class="yasal link">
+    <BaseLink to="/gizlilik" target="_blank" class="yasal link">
       GİZLİLİK POLİTİKASI
       <BaseIcon ad="ok-sag" :boyut="16" />
     </BaseLink>
@@ -182,10 +182,10 @@ async function siparisOlustur() {
 
     <BaseCheckbox v-model="kabul" class="onay">
       Kabul ediyorum:
-      <BaseLink>Şartlar ve Koşullar</BaseLink> -
-      <BaseLink>Mesafeli Satış Sözleşmesi</BaseLink> -
-      <BaseLink>İptal Politikası</BaseLink> -
-      <BaseLink>Gizlilik Politikası</BaseLink>
+      <BaseLink to="/kullanim-kosullari" target="_blank">Şartlar ve Koşullar</BaseLink> -
+      <BaseLink to="/kullanim-kosullari" target="_blank">Mesafeli Satış Sözleşmesi</BaseLink> -
+      <BaseLink to="/iade-kosullari" target="_blank">İptal Politikası</BaseLink> -
+      <BaseLink to="/gizlilik" target="_blank">Gizlilik Politikası</BaseLink>
     </BaseCheckbox>
 
     <BaseError v-if="hata" boyut="11" class="hata">{{ hata }}</BaseError>

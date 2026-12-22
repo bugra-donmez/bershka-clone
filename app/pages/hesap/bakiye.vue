@@ -46,13 +46,13 @@ useSayfaSeo({
 
     <div class="baslik">
       <h2>BEKLEYEN BAKİYE</h2>
-      <span class="nedir">
+      <NuxtLink to="/sss" class="nedir">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <path d="M9.5 9a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 4M12 17v.5" />
         </svg>
         BU NEDİR?
-      </span>
+      </NuxtLink>
     </div>
 
     <div v-if="bekleyenler.length === 0" class="bilgi">Şu anda bekleyen bakiyen yok</div>
@@ -69,7 +69,7 @@ useSayfaSeo({
     <div class="sss">
       <h4>ÜYELİK PROGRAMI HAKKINDA AKLINA SORU MU TAKILDI?</h4>
       <p>Sık sorulan sorularımıza göz at</p>
-      <button type="button">SIK SORULAN SORULARA BAK</button>
+      <NuxtLink to="/sss">SIK SORULAN SORULARA BAK</NuxtLink>
     </div>
   </div>
 </template>
@@ -126,6 +126,8 @@ h2 {
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
+  color: inherit;
+  text-decoration: none;
 }
 
 .bilgi {
@@ -176,14 +178,17 @@ h2 {
   font-size: 11px;
 }
 
-.sss button {
+.sss a {
+  display: inline-flex;
+  align-items: center;
   height: 34px;
   padding: 0 12px;
   border: 1px solid #000;
   background: #fff;
   font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
+  color: #000;
+  text-decoration: none;
 }
 
 @media (max-width: 1023px) {
@@ -198,7 +203,7 @@ h2 {
     overflow-wrap: anywhere;
   }
 
-  .sss button {
+  .sss a {
     min-height: 44px;
   }
 }

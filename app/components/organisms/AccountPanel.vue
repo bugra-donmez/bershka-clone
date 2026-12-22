@@ -165,7 +165,7 @@ useEscKapat(() => arayuz.hesapKapat())
 
           <p class="gizlilik">
             Sosyal medya hesabımla giriş yaparak hesaplarımın
-            <BaseLink>Gizlilik Politikasına</BaseLink>
+            <BaseLink to="/gizlilik" target="_blank">Gizlilik Politikasına</BaseLink>
             uygun şekilde bağlanmasını kabul ediyorum
           </p>
 
@@ -245,7 +245,7 @@ useEscKapat(() => arayuz.hesapKapat())
             </BaseCheckbox>
 
             <BaseCheckbox v-model="gizlilik" variant="hesap" class="onay">
-              <BaseLink>Gizlilik Politikasını</BaseLink> okudum ve kabul ediyorum
+              <BaseLink to="/gizlilik" target="_blank">Gizlilik Politikasını</BaseLink> okudum ve kabul ediyorum
             </BaseCheckbox>
 
             <BaseError v-if="hata" boyut="12" class="hata">{{ hata }}</BaseError>

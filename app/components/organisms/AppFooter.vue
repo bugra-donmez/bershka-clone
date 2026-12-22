@@ -42,8 +42,16 @@ const yardim = [
 
 const biz = ['BERSHKA HAKKINDA', 'BİZİMLE ÇALIŞ', 'MAĞAZALARIMIZ', 'MARKALAR', 'KAMPANYALAR']
 
-// Gerçek sayfası olan girişler; diğerleri henüz bağlı değil
+// Sayfası olan girişler; diğerleri düz yazı olarak çizilir
 const sayfaYollari: Record<string, string> = {
+  'ONLİNE SATIN AL': '/sss',
+  'ÖDEMELER': '/sss',
+  'GÖNDERİLER VE SİPARİŞ TAKİBİ': '/hesap/siparislerim',
+  'MİSAFİR OLARAK İADE ET': '/iade-kosullari',
+  'ÜYELİK PROGRAMI': '/hesap',
+  'KULLANICI KAYDIMI SİL': '/gizlilik',
+  '#KOMBİNİM ŞARTLAR VE KOŞULLARI': '/kullanim-kosullari',
+  'ÇEREZLER POLİTİKASI': '/gizlilik',
   'İADELER': '/iade-kosullari',
   'BERSHKA HAKKINDA': '/hakkimizda',
   'MARKALAR': '/markalar',
@@ -73,7 +81,7 @@ const yasal = [
       <div class="yardim-kutu">
         <h3>YARDIMA İHTİYACIN VAR MI?</h3>
 
-        <BaseLink class="mesaj">
+        <BaseLink to="/iletisim" class="mesaj">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.8-1z" />
           </svg>
@@ -172,7 +180,8 @@ h3 {
   letter-spacing: 0.2px;
 }
 
-.kolon a {
+.kolon a,
+.kolon .pasif {
   display: block;
   font-size: 13px;
   line-height: 42px;
@@ -243,7 +252,7 @@ h3 {
   justify-content: start;
 }
 
-.sosyal a {
+.sosyal .pasif {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -272,7 +281,8 @@ h3 {
   max-width: 1100px;
 }
 
-.yasal a {
+.yasal a,
+.yasal .pasif {
   font-size: 12px;
   font-weight: 700;
   color: #000;
@@ -339,7 +349,8 @@ h3 {
     margin-top: var(--bosluk-l);
   }
 
-  .kolon a {
+  .kolon a,
+  .kolon .pasif {
     min-height: 44px;
     line-height: 44px;
   }
@@ -354,7 +365,7 @@ h3 {
     margin-top: var(--bosluk-l);
   }
 
-  .sosyal a {
+  .sosyal .pasif {
     width: 44px;
     height: 44px;
   }
@@ -370,7 +381,8 @@ h3 {
     gap: 0;
   }
 
-  .yasal a {
+  .yasal a,
+  .yasal .pasif {
     display: flex;
     align-items: center;
     min-height: 44px;
