@@ -94,7 +94,7 @@ useSayfaSeo({
 
     <p v-else-if="gorunenUrunler.length === 0" class="bos">Aradığın ürün bulunamadı.</p>
 
-    <div v-else class="kart-izgarasi grid">
+    <div v-else class="kart-izgarasi grid odak-grubu">
       <ProductCard v-for="urun in gorunenUrunler" :key="urun.id" :urun="urun" @onizle="arayuz.onizlemeAc" />
     </div>
   </div>

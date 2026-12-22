@@ -13,6 +13,8 @@ app: {
   }
 },
   modules: ['@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt'],
+  // generate yalnızca routeRules'taki SSG sayfalarını ve ana sayfayı üretir; bağlantılar taranmaz
+  nitro: { prerender: { crawlLinks: false } },
   routeRules: {
     // SSG: derleme sırasında önceden üretilen sabit içerik sayfaları
     '/hakkimizda': { prerender: true }, // sabit metin

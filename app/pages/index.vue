@@ -35,7 +35,7 @@ useSayfaSeo({
   <div>
     <HeroBanner :slaytlar="slaytlar" />
 
-    <section class="kategoriler">
+    <section class="kategoriler odak-grubu">
       <KategoriKutusu
         v-for="k in kategoriler"
         :key="k.slug"

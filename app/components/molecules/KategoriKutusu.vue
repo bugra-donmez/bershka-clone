@@ -23,10 +23,6 @@ defineProps<{ ad: string; hedef: string; gorsel: string }>()
   aspect-ratio: 4 / 5;
 }
 
-.kutu:hover img {
-  opacity: 0.85;
-}
-
 .kutu span {
   display: block;
   padding: 0 var(--bosluk-5);

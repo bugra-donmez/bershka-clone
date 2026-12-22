@@ -297,3 +297,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: `dev`, `dev:nuxt`, `start`, `postinstall` betikleri; `scripts/env-hazirla.mjs`; `.nvmrc` (24); `firebase.client.ts` yapılandırma boşsa Firebase'i başlatmaz; CORS `localhost` ve `127.0.0.1` her port; tüm sayfalara açık `routeRules` (SSS ve iletişim SSG); README, CLAUDE.md, `AGENTS.md`; AI-LOG başlıkları birleştirildi.
 - Doğrulama: `nuxi typecheck` ve `typecheck:api` temiz, `: any` araması 0, `nuxi build` başarılı (büyük paket ve `cache-driver` uyarıları). `nuxi generate` iki denemede de hata verdi (`/urunler?kategori=` prerender sırasında `EPERM rename`). `npm install`, `env-hazirla.mjs`, `api:kontrol`, dev sunucusu ve tarayıcı denenmedi.
 - Elle düzeltme: 
+
+## Giriş 38: Faz D1c, galeri bandı, hover odağı ve generate (GEREKSINIMLER.md K5, R6, P1, P4, P6, P17, V7)
+- Tarih: 2026-12-22
+- Araç: Claude Code
+- İstek: yorum bölümü, hiçbir madde şart koşmuyorsa kaldırılsın; ürün galerisi tam genişlikte kayan banda dönsün; ızgaralarda hover odağı; `nuxi generate` düzelsin.
+- Yapılan: yorum V7, P4 ve P17 ile zorunlu olduğu için hiçbir şey kaldırılmadı. `GaleriBandi` molekülü (CSS animasyonu, durdur/oynat, tam ekran); `.odak-grubu` sınıfı ürün listeleri, kategori kutuları, marka ızgarası ve kadın hero ızgarasında; `KategoriKutusu`'nun eski hover soluklaştırması kaldırıldı; `nitro.prerender.crawlLinks: false`. README ve CLAUDE.md güncellendi (27 molekül).
+- Doğrulama: `nuxi typecheck` temiz, `nuxi build` ve `nuxi generate` başarılı (generate ana sayfayı üretmiyor). Dev sunucusu ve tarayıcı denenmedi.
+- Elle düzeltme: 

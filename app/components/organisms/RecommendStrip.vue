@@ -10,7 +10,7 @@ const arayuz = useArayuzStore()
   <section v-if="urunler.length" class="serit">
     <h2>{{ baslik }}</h2>
 
-    <div class="kart-izgarasi">
+    <div class="kart-izgarasi odak-grubu">
       <ProductCard v-for="u in urunler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
     </div>
   </section>

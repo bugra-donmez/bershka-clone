@@ -58,7 +58,7 @@ useSayfaSeo({
     />
 
     <template v-else>
-      <section v-if="favoriUrunler.length" class="kart-izgarasi liste">
+      <section v-if="favoriUrunler.length" class="kart-izgarasi liste odak-grubu">
         <ProductCard v-for="u in favoriUrunler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
       </section>
 

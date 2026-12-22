@@ -126,7 +126,7 @@ function onizle(urunId: number) {
 
         <section v-else class="onerilen">
           <h2>İLGİNİ ÇEKEBİLİR</h2>
-          <div class="grid">
+          <div class="grid odak-grubu">
             <ProductCard v-for="u in onerilenUrunler" :key="u.id" :urun="u" @onizle="onizle" />
           </div>
         </section>

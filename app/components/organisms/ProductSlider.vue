@@ -26,7 +26,7 @@ function kaydir(yon: number) {
       </div>
     </div>
 
-    <div ref="serit" class="serit">
+    <div ref="serit" class="serit odak-grubu">
       <div v-for="urun in urunler" :key="urun.id" class="slide">
         <ProductCard :urun="urun" @onizle="arayuz.onizlemeAc" />
       </div>

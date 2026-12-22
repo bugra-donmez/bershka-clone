@@ -35,7 +35,7 @@ onBeforeUnmount(() => clearInterval(zamanlayici))
 
 <template>
   <section v-if="slayt" class="hero" aria-roledescription="slayt gösterisi" aria-label="Öne çıkanlar">
-    <div v-if="slayt.hucreler" class="izgara">
+    <div v-if="slayt.hucreler" class="izgara odak-grubu">
       <BaseImage v-for="(h, i) in slayt.hucreler" :key="i" :src="h" alt="" blok />
     </div>
     <BaseImage v-else-if="slayt.gorsel" class="gorsel" :src="slayt.gorsel" alt="" blok />

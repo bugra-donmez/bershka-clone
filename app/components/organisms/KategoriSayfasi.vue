@@ -291,7 +291,7 @@ onUnmounted(() => window.removeEventListener('resize', seritGuncelle))
           }}
         </p>
 
-        <div v-else class="kart-izgarasi" :style="{ '--kolon': kolon }">
+        <div v-else class="kart-izgarasi odak-grubu" :style="{ '--kolon': kolon }">
           <ProductCard v-for="u in gorunen" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
         </div>
 

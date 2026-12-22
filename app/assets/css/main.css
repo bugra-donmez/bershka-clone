@@ -185,6 +185,21 @@ textarea {
   }
 }
 
+/*
+  Hover odağı: .odak-grubu'nun bir doğrudan çocuğunun üzerine gelince diğer çocuklar soluklaşıp
+  bulanıklaşır. Yalnızca fareli masaüstünde; hareket azaltma tercihinde yoktur.
+*/
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .odak-grubu > * {
+    transition: opacity 0.25s, filter 0.25s;
+  }
+
+  .odak-grubu:has(> :hover) > :not(:hover) {
+    opacity: 0.55;
+    filter: blur(2px);
+  }
+}
+
 /* ---- Ödeme akışı ortak stilleri ---- */
 .ck-adim {
   flex: 1;

@@ -146,33 +146,12 @@ function sepeteEkle() {
 }
 
 // ---------- Galeri ----------
-const galeri = ref<HTMLElement | null>(null)
-const oynuyor = ref(true)
+// Kayan bant GaleriBandi bileşenindedir; burada yalnızca tam ekran görüntüleme durur
 const tamEkran = ref(false)
 const tamIndex = ref(0)
-let zamanlayici: ReturnType<typeof setInterval> | undefined
 
-function ilerle() {
-  const el = galeri.value
-  const slayt = el?.firstElementChild as HTMLElement | null
-  if (!el || !slayt) return
-
-  const sonda = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
-  if (sonda) el.scrollTo({ left: 0, behavior: 'smooth' })
-  else el.scrollBy({ left: slayt.clientWidth, behavior: 'smooth' })
-}
-
-function zamanlayiciKur() {
-  clearInterval(zamanlayici)
-  if (oynuyor.value) zamanlayici = setInterval(ilerle, 3000)
-}
-
-watch(oynuyor, zamanlayiciKur)
-
-function tamAc() {
-  const el = galeri.value
-  const slayt = el?.firstElementChild as HTMLElement | null
-  tamIndex.value = el && slayt ? Math.round(el.scrollLeft / slayt.clientWidth) : 0
+function tamAc(index: number) {
+  tamIndex.value = index
   tamEkran.value = true
 }
 
@@ -193,13 +172,11 @@ function belgeTikla() {
 }
 
 onMounted(() => {
-  zamanlayiciKur()
   window.addEventListener('keydown', tusBasildi)
   document.addEventListener('click', belgeTikla)
 })
 
 onUnmounted(() => {
-  clearInterval(zamanlayici)
   window.removeEventListener('keydown', tusBasildi)
   document.removeEventListener('click', belgeTikla)
 })
@@ -230,7 +207,6 @@ watch(
     secilenBoy.value = ''
     hata.value = ''
     balon.value = null
-    galeri.value?.scrollTo({ left: 0 })
     window.scrollTo({ top: 0 })
   }
 )
@@ -245,37 +221,7 @@ useSayfaSeo({
   <div v-if="urun" class="sayfa">
     <!-- Galeri ve yüzen bilgi kutusu -->
     <section class="galeri-alan">
-      <div ref="galeri" class="galeri">
-        <template v-if="urun.gorseller.length">
-          <div v-for="(g, i) in urun.gorseller" :key="i" class="slayt">
-            <BaseImage :src="g" :alt="`${urun.ad} ${i + 1}`" blok />
-          </div>
-        </template>
-        <div v-else class="slayt gorsel-yok" />
-      </div>
-
-      <div v-if="urun.gorseller.length" class="kontrol">
-        <button type="button" aria-label="Tam ekran" @click="tamAc">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-          </svg>
-        </button>
-        <button
-          v-if="urun.gorseller.length > 1"
-          type="button"
-          :class="{ sigar: urun.gorseller.length <= 2 }"
-          :aria-label="oynuyor ? 'Durdur' : 'Oynat'"
-          @click="oynuyor = !oynuyor"
-        >
-          <svg v-if="oynuyor" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <rect x="6" y="4" width="4" height="16" />
-            <rect x="14" y="4" width="4" height="16" />
-          </svg>
-          <svg v-else width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M7 4l13 8-13 8z" />
-          </svg>
-        </button>
-      </div>
+      <GaleriBandi :key="urun.id" :gorseller="urun.gorseller" :alt="urun.ad" @tam-ekran="tamAc" />
 
       <div class="bilgi">
         <div class="ust-satir">
@@ -409,7 +355,7 @@ useSayfaSeo({
     <section v-if="oneriler.length" ref="oneriBolum" class="oneri">
       <h2>BEĞENEBİLECEĞİN DİĞER ÜRÜNLER</h2>
 
-      <div class="grid">
+      <div class="grid odak-grubu">
         <ProductCard v-for="u in oneriler" :key="u.id" :urun="u" @onizle="arayuz.onizlemeAc" />
       </div>
     </section>
@@ -616,67 +562,6 @@ useSayfaSeo({
   height: calc(100vh - var(--header-yukseklik));
   min-height: 560px;
   overflow: hidden;
-  background: #f4f4f6;
-}
-
-.galeri {
-  display: flex;
-  height: 100%;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.galeri::-webkit-scrollbar {
-  display: none;
-}
-
-.slayt {
-  flex: 0 0 33.3334%;
-  height: 100%;
-  scroll-snap-align: start;
-}
-
-/* 3'ten az görsel varsa ortalanır; kaydırma gerektiğinde auto boşluk sıfır olur */
-.slayt:first-child {
-  margin-left: auto;
-}
-
-.slayt:last-child {
-  margin-right: auto;
-}
-
-.slayt img {
-  width: 100%;
-  height: 100%;
-}
-
-.slayt.gorsel-yok {
-  flex: 0 0 100%;
-  background: #e8e8ea;
-}
-
-.kontrol {
-  position: absolute;
-  left: 50%;
-  bottom: 46px;
-  z-index: 2;
-  display: flex;
-  gap: 8px;
-  transform: translateX(-50%);
-}
-
-.kontrol button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: none;
-  background: rgba(255, 255, 255, 0.85);
-  color: #000;
-  cursor: pointer;
 }
 
 .bilgi {
@@ -1113,24 +998,8 @@ h4 {
   margin-bottom: 14px;
 }
 
-/* ---- Masaüstü: yüzen bilgi kartı ve galeri düğmeleri ---- */
+/* ---- Masaüstü: yüzen bilgi kartı ---- */
 @media (min-width: 1024px) {
-  .kontrol {
-    bottom: 38px;
-    gap: var(--bosluk-12);
-  }
-
-  .kontrol button {
-    width: 32px;
-    height: 32px;
-    background: var(--renk-dugme-zemin);
-  }
-
-  /* Bütün görseller ekrana sığıyorsa oynat/durdur düğmesinin işi yok */
-  .kontrol .sigar {
-    display: none;
-  }
-
   .bilgi {
     right: var(--bosluk-34);
     bottom: 38px;
@@ -1205,38 +1074,6 @@ h4 {
     min-height: 0;
     overflow: visible;
     background: var(--renk-zemin);
-  }
-
-  .galeri {
-    height: auto;
-    overscroll-behavior-x: contain;
-    background: #f4f4f6;
-  }
-
-  .slayt {
-    flex-basis: 100%;
-    height: auto;
-    min-height: 0;
-    overflow: hidden;
-    aspect-ratio: 2 / 3;
-  }
-
-  .slayt.gorsel-yok {
-    flex-basis: 100%;
-  }
-
-  /* Düğmeler görselin üstünden alıp altındaki şeride taşınır */
-  .kontrol {
-    position: static;
-    justify-content: center;
-    padding: var(--bosluk-s) 0;
-    transform: none;
-  }
-
-  .kontrol button {
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--renk-kenar);
   }
 
   .bilgi {
@@ -1374,15 +1211,6 @@ h4 {
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  /* Tablette yan yana iki görsel */
-  .slayt {
-    flex-basis: 50%;
-  }
-
-  .kontrol .sigar {
-    display: none;
-  }
-
   .detay-alt {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

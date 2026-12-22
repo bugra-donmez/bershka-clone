@@ -35,6 +35,8 @@ Bershka, bir e-ticaret sitesinde beklenen akışların çoğunu bir arada sundu�
 - Arama katmanı ve menü paneli
 - Kadın ve erkek kategori sayfaları (alt sekmeler, filtre, sonsuz kaydırma)
 - Ürün detay sayfası (galeri, beden kılavuzu, stok bilgisi, mağaza penceresi)
+- Ürün galerisi tam genişlikte, boşluksuz ve sağdan sola yavaşça kayan bir banttır (yalnızca CSS animasyonu; durdur/oynat ve tam ekran düğmeleri, hareket azaltma tercihinde durur)
+- Fareli masaüstünde bir ürün kartının ya da kategori kutusunun üzerine gelince aynı ızgaradaki diğerleri soluklaşıp bulanıklaşır (`main.css` içindeki `.odak-grubu`)
 - Sepet ve favoriler (giriş yapınca Firestore'da saklanır)
 - Stok beden bazında tutulur ve sipariş verilirken düşer; tükenen ürün kartta TÜKENDİ görünür
 - Ödeme akışı: gönderi yöntemi, adres, ödeme yöntemi, sipariş özeti
@@ -129,7 +131,7 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 | Katman | Bileşenler |
 |---|---|
 | Atom (17) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseRating, BaseSelect, BaseSpinner, BaseTextarea |
-| Molekül (26) | KategoriKutusu, SlaytGostergesi, AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
+| Molekül (27) | GaleriBandi, KategoriKutusu, SlaytGostergesi, AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
 | Organizma (42) | MobilFiltrePaneli, MobilMenu, MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
@@ -158,7 +160,7 @@ Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
 - Dokunmatik (`hover: none`) ya da 1023px altında ürün kartı düğmeleri ve beden seçenekleri en az 44x44 px'tir.
 - Kategori sayfalarında 1023px altında kenar çubuğu yerine sonuç sayısı, sıralama ve FİLTRELE düğmesi (uygulanmış filtre sayısı rozetiyle) vardır. Düğme `MobilFiltrePaneli`'ni açar: sağdan açılan `role="dialog"` panel, içinde `FilterSidebar`, altta TEMİZLE ve SONUÇLARI GÖSTER (n). Esc, arka plana tıklama, odak tuzağı, rota değişimi ve masaüstü genişliğine geçiş desteklenir. Açık durumu `arayuz` store'unda (`filtrePaneliAcik`, kalıcı değil); filtre değerleri `KategoriSayfasi`'ndadır.
 - `/kampanyalar` istisnadır: mobilde 1, tablette ve masaüstünde 2 sütun.
-- Ürün sayfası 1023px ve altında tek sütundur: yatay kaydırılan galeri (mobilde 1, tablette 2 görsel), altında galeri düğmeleri ve bilgi kutusu. Tablette alttaki görsel ve bilgi satırları iki sütun kalır. Öneriler yatay kaydırılan `scroll-snap` şerididir. Beden, favori, yıldız ve sepete ekle düğmeleri en az 44 px'tir. `StockModal` ve `StoreFinder` mobilde tam ekran açılır.
+- Ürün sayfası 1023px ve altında tek sütundur: kayan galeri bandı (görsel genişliği mobilde ekranın tamamı, tablette yarısı; düğmeler görselin sol altında), altında bilgi kutusu. Tablette alttaki görsel ve bilgi satırları iki sütun kalır. Öneriler yatay kaydırılan `scroll-snap` şerididir. Beden, favori, yıldız ve sepete ekle düğmeleri en az 44 px'tir. `StockModal` ve `StoreFinder` mobilde tam ekran açılır.
 - Ana sayfalar (`/`, `/kadin`, `/erkek`): banner tam genişlik; `/` kategori kutuları mobilde 2, tablette 3 sütun; `/kadin` ve `/erkek` ızgaraları mobilde 2, tablette 4 sütun; `ProductSlider` parmakla kaydırılır, ok düğmeleri 44 px'tir.
 - Sepet (`/sepet`) 1023px ve altında tek sütundur: ürünler yatay kart (solda görsel), özet ve onay düğmesi altta tam genişlik. Adet düğmeleri 44 px'tir; ayrı sil düğmesi yoktur, adet 1 iken − ürünü siler. `CartTabs` yatay kayar; bildirim çubukları ekrana sığar. `MiniSepet` ve `CartAddedPanel` düğmeleri 44 px'tir.
 - Ödeme (`/odeme`, `odeme` layout'u): header 48px, yan boşluk 16px; tek sütun (adımlar, form, altta sipariş özeti, en altta bağlantılar). Mobilde form alanları ve ödeme yöntemleri tek sütun, onay düğmesi tam genişlik, geri bağlantısı altında. `/siparis-alindi/[id]` mobilde düğmeleri alt alta dizer.
@@ -236,6 +238,8 @@ Tip denetimi:
 npx nuxi typecheck
 ```
 
+`npx nuxi generate` yalnızca SSG sayfalarını (ve `200.html` / `404.html` kabuklarını) üretir; ana sayfa dahil SSR ve CSR sayfaları için `npm run build` + `npm run preview` gerekir.
+
 ## API
 
 `server-api/` altında ayrı çalışan bir Express 5 + TypeScript API vardır. Veri, `server-api/data/*.json` dosyalarından okunur (100 ürün, 10 kategori, 8 marka, 4 kampanya, 60 yorum, 8 mağaza; hepsi uydurma). Site ürünleri artık bu API'den `katalog` Pinia store'u ile okur. Güncel stok (sipariş ve iade) Firestore `stoklar` koleksiyonunda tutulur. API ürün yanıtlarındaki `stok` alanı başlangıç stoğudur.
@@ -284,6 +288,7 @@ Test hesabı: `hoca.test@example.com`, şifre `Test2026!`. Hesapta örnek bir si
 
 - Kampanya detay sayfası yok (kampanya verisi ürün listesi içermiyor).
 - Renk seçenekleri aynı fotoğrafı gösterir.
+- Ürün başına 1-2 fotoğraf olduğu için galeri bandı aynı fotoğrafları tekrarlar; bant elle kaydırılamaz (hareket azaltma tercihi dışında).
 - Eski sepet ve sipariş kayıtlarında eski görsel adresleri görünebilir.
 
 ## Geliştirme süreci

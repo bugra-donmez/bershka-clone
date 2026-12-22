@@ -96,7 +96,7 @@ function aboneOl() {
     <HeroBanner :slaytlar="slaytlar" :otomatik="cinsiyet === 'kadin'" />
 
     <!-- Kategori görselleri -->
-    <section class="vitrin">
+    <section class="vitrin odak-grubu">
       <KategoriKutusu
         v-for="k in vitrin"
         :key="k.slug"
