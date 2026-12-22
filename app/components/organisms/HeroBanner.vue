@@ -1,198 +1,204 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ cinsiyet?: 'kadin' | 'erkek' }>(), { cinsiyet: 'kadin' })
+import type { HeroSlayt } from '~/types/anasayfa'
 
-// Video yoksa sayfa çökmesin diye yol değişkenle veriliyor
-const videoYolu = '/videolar/banner.mp4'
+// otomatik: slaytlar kendiliğinden döner; geri oku yerine duraklat düğmesi çıkar
+const props = withDefaults(defineProps<{ slaytlar: HeroSlayt[]; otomatik?: boolean }>(), {
+  otomatik: false,
+})
 
-const video = ref<HTMLVideoElement | null>(null)
-const oynuyor = ref(true)
-const sessiz = ref(true)
-const ilerleme = ref(0)
+const SURE = 5000
 
-const etiket = computed(() => (props.cinsiyet === 'kadin' ? 'WOMENSWEAR' : 'MENSWEAR'))
+const sira = ref(0)
+const oynuyor = ref(false)
+const slayt = computed(() => props.slaytlar[sira.value] ?? props.slaytlar[0])
 
-function oynatDurdur() {
-  const v = video.value
-  if (!v) return
-
-  if (v.paused) {
-    v.play().catch(() => {})
-    oynuyor.value = true
-  } else {
-    v.pause()
-    oynuyor.value = false
-  }
+function git(yeni: number) {
+  const adet = props.slaytlar.length
+  sira.value = (yeni + adet) % adet
 }
 
-function sesDegistir() {
-  const v = video.value
-  if (!v) return
-  v.muted = !v.muted
-  sessiz.value = v.muted
-}
+let zamanlayici: ReturnType<typeof setInterval> | undefined
 
-function zaman() {
-  const v = video.value
-  if (v && v.duration) ilerleme.value = (v.currentTime / v.duration) * 100
-}
+// Elle slayt değişince süre baştan başlar
+watch([oynuyor, sira], () => {
+  clearInterval(zamanlayici)
+  if (oynuyor.value) zamanlayici = setInterval(() => git(sira.value + 1), SURE)
+})
+
+// Zamanlayıcı yalnızca tarayıcıda başlar; hareket azaltma tercihinde durur hâlde kalır
+onMounted(() => {
+  oynuyor.value = props.otomatik && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+})
+
+onBeforeUnmount(() => clearInterval(zamanlayici))
 </script>
 
 <template>
-  <section class="hero">
-    <div class="kutu">
-      <video
-        ref="video"
-        :src="videoYolu"
-        poster="https://placehold.co/1233x750/222222/ffffff?text=BANNER"
-        autoplay
-        muted
-        loop
-        playsinline
-        @timeupdate="zaman"
-      ></video>
-
-      <NuxtLink :to="`/${cinsiyet}/yeni`" class="baslik" aria-label="Yeni ürünler">
-        <span class="etiket">{{ etiket }}</span>
-        <span class="yeni">YENİ</span>
-        <span class="cubuk"><i :style="{ width: ilerleme + '%' }"></i></span>
-      </NuxtLink>
+  <section v-if="slayt" class="hero" aria-roledescription="slayt gösterisi" aria-label="Öne çıkanlar">
+    <div v-if="slayt.hucreler" class="izgara">
+      <BaseImage v-for="(h, i) in slayt.hucreler" :key="i" :src="h" alt="" blok />
     </div>
+    <BaseImage v-else-if="slayt.gorsel" class="gorsel" :src="slayt.gorsel" alt="" blok />
 
-    <div class="kontrol">
-      <button type="button" :aria-label="oynuyor ? 'Durdur' : 'Oynat'" @click="oynatDurdur">
-        <svg v-if="oynuyor" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <rect x="6" y="4" width="4" height="16" />
-          <rect x="14" y="4" width="4" height="16" />
-        </svg>
-        <svg v-else width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M7 4l13 8-13 8z" />
-        </svg>
-      </button>
+    <NuxtLink :to="slayt.hedef" class="baslik">
+      <span v-if="slayt.etiket" class="etiket">{{ slayt.etiket }}</span>
+      <span class="ad">{{ slayt.baslik }}</span>
+    </NuxtLink>
 
-      <button type="button" :aria-label="sessiz ? 'Sesi aç' : 'Sesi kapat'" @click="sesDegistir">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none" />
-          <path v-if="sessiz" d="M17 9l5 6M22 9l-5 6" />
-          <path v-else d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" />
-        </svg>
-      </button>
-    </div>
+    <SlaytGostergesi class="gostergeler" :adet="slaytlar.length" :aktif="sira" @sec="git" />
+
+    <BaseButton
+      v-if="otomatik"
+      class="dugme duraklat"
+      :aria-label="oynuyor ? 'Slayt gösterisini duraklat' : 'Slayt gösterisini başlat'"
+      @click="oynuyor = !oynuyor"
+    >
+      <BaseIcon :ad="oynuyor ? 'duraklat' : 'oynat'" />
+    </BaseButton>
+    <BaseButton v-else class="dugme geri" aria-label="Önceki slayt" @click="git(sira - 1)">
+      <BaseIcon ad="ok-sol" />
+    </BaseButton>
+
+    <BaseButton class="dugme ileri" aria-label="Sonraki slayt" @click="git(sira + 1)">
+      <BaseIcon ad="ok-sag" />
+    </BaseButton>
   </section>
 </template>
 
 <style scoped>
 .hero {
   position: relative;
-  display: flex;
-  justify-content: center;
-  background: #000;
-}
-
-.kutu {
-  position: relative;
-  width: 65%;
-  aspect-ratio: 1233 / 750;
+  height: min(var(--hero-yukseklik), calc(100vh - var(--header-yukseklik)));
   overflow: hidden;
-  background: #111;
+  background: var(--renk-gorsel-zemin);
 }
 
-video {
+.gorsel {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
+}
+
+.izgara {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: 100%;
+}
+
+.izgara img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
 }
 
 .baslik {
   position: absolute;
-  bottom: 40px;
+  bottom: 75px;
   left: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #000;
+  gap: var(--bosluk-4);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  color: var(--renk-ana);
+  text-align: center;
   text-decoration: none;
   transform: translateX(-50%);
 }
 
 .etiket {
-  padding: 2px 6px;
-  background: rgba(200, 200, 200, 0.85);
-  font-size: 14px;
+  padding: var(--bosluk-2) var(--bosluk-5);
+  background: var(--renk-kutu-zemin);
+  font-size: var(--yazi-normal);
   font-weight: 700;
 }
 
-.yeni {
-  padding: 0 8px;
-  background: rgba(230, 230, 230, 0.88);
-  font-size: 40px;
+.ad {
+  padding: 0 var(--bosluk-6);
+  background: var(--renk-kutu-zemin);
+  font-size: var(--yazi-baslik);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.35;
 }
 
-.cubuk {
-  width: 75px;
-  height: 3px;
-  margin-top: 22px;
-  background: rgba(255, 255, 255, 0.4);
-}
-
-.cubuk i {
-  display: block;
-  height: 100%;
-  background: #fff;
-}
-
-.kontrol {
+.gostergeler {
   position: absolute;
-  bottom: 40px;
-  left: 40px;
-  display: flex;
-  gap: 24px;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.kontrol button {
+.dugme {
+  position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--hero-ok-boyut);
+  height: var(--hero-ok-boyut);
   padding: 0;
   border: none;
-  background: rgba(200, 200, 200, 0.85);
-  color: #000;
-  cursor: pointer;
+  background: var(--renk-dugme-zemin);
+  color: var(--renk-ana);
+}
+
+.geri,
+.ileri {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.geri {
+  left: 40px;
+}
+
+.ileri {
+  right: 40px;
+}
+
+.duraklat {
+  bottom: 40px;
+  left: 40px;
 }
 
 @media (max-width: 1023px) {
-  .kutu {
-    width: 100%;
+  .hero {
+    height: auto;
+    aspect-ratio: 1233 / 750;
+  }
+
+  /* Dar ekranda 7x2 hücre çok küçülür: 4x2 gösterilir */
+  .izgara {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .izgara img:nth-child(n + 9) {
+    display: none;
   }
 
   .baslik {
-    bottom: var(--bosluk-12);
+    bottom: 44px;
   }
 
-  .yeni {
+  .ad {
     font-size: 28px;
   }
 
-  .cubuk {
-    margin-top: var(--bosluk-10);
+  .gostergeler {
+    bottom: 0;
   }
 
-  /* Ortadaki başlıkla çakışmasın diye düğmeler sağ üste alınır */
-  .kontrol {
-    top: var(--bosluk-s);
+  .geri {
+    left: var(--bosluk-s);
+  }
+
+  .ileri {
     right: var(--bosluk-s);
-    bottom: auto;
-    left: auto;
-    gap: var(--bosluk-s);
   }
 
-  .kontrol button {
-    width: 44px;
-    height: 44px;
+  .duraklat {
+    bottom: var(--bosluk-s);
+    left: var(--bosluk-s);
   }
 }
 </style>

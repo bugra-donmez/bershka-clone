@@ -20,6 +20,8 @@ export type BaseIconAd =
   | 'ok-sag-ince'
   | 'menu'
   | 'favori'
+  | 'oynat'
+  | 'duraklat'
 
 export type BasePriceVariant = 'normal' | 'eski'
 

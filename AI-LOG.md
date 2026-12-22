@@ -226,3 +226,9 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: `@media` içi stil eklemeleri (yeni bileşen yok). Sepet yatay ürün kartı ve tek sütun; ödeme tek sütun, `odeme` layout header'ı 48px; hesap menüsü yatay sekme çubuğu; bilgi sayfaları tek sütun; mini sepet ve sepete eklendi panelinde 44px düğmeler. `main.css`: 1023px altında `--girdi-yukseklik` 44px, mobilde atom girdileri 16px. `FormAlan` ikon yüksekliği ve `BaseSelect` ok konumu bu değişkene bağlandı (masaüstünde aynı değer). Tek script eklemesi: `AccountSidebar` aktif sekmeyi yatay çubukta görünür yapar (`scrollLeft`); ayrıca `nav`e `aria-label`. CLAUDE.md ve README güncellendi.
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim ve 320px taşma tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Giriş 33: Faz G1, header ve ana sayfaların masaüstü görsel yaklaştırması (GEREKSINIMLER.md K5, K7, P1, T11, S3, S4, S5, AD1-AD6, R4, S14)
+- İstek: header ve `/`, `/kadin`, `/erkek` masaüstünde referans ölçülerine yaklaşsın; telifli görsel, logo, yazı tipi ve metin kullanılmasın; mobil ve tablet davranışı değişmesin.
+- Yapılan: `main.css`'te sistem yazı yığını, header 48px, hero ve renk değişkenleri. `AppHeader` masaüstü ölçüleri. `HeroBanner` videosuz, `slaytlar` prop'lu görsel slayt (kadında 7x2 ızgara ve duraklat). Yeni: `KategoriKutusu`, `SlaytGostergesi` (molekül), `app/types/anasayfa.ts`; `BaseIcon`'a `oynat`, `duraklat`. Stil bölümü ve etiketler uydurma Türkçe metinlerle. `MenuPanel`'de tek başlık Türkçeleştirildi. CLAUDE.md ve README güncellendi (17 atom, 26 molekül, 42 organizma).
+- Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim tarayıcıda denenmedi.
+- Elle düzeltme: 

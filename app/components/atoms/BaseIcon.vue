@@ -16,6 +16,8 @@ const YOLLAR: Partial<Record<BaseIconAd, string>> = {
   'ok-sol-ince': 'M15 5l-7 7 7 7',
   'ok-sag-ince': 'M9 5l7 7-7 7',
   menu: 'M3 6h18M3 12h18M3 18h18',
+  oynat: 'M8 5l11 7-11 7z',
+  duraklat: 'M8 5v14M16 5v14',
   favori: 'M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z',
 }
 </script>

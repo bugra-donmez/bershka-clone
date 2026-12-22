@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { HeroSlayt } from '~/types/anasayfa'
 import { ERKEK_VITRIN, KADIN_VITRIN } from '~/utils/menu'
 
 const props = defineProps<{ cinsiyet: 'kadin' | 'erkek' }>()
@@ -11,17 +12,42 @@ const OZEL_GORSEL = 'https://placehold.co/1896x842/555555/dddddd?text=OZEL+FIYAT
 const MMBRS_GORSEL = 'https://placehold.co/1895x713/2a4aa8/ffffff?text=MMBRS'
 
 const vitrin = computed(() => (props.cinsiyet === 'kadin' ? KADIN_VITRIN : ERKEK_VITRIN))
-const vitrinRenkleri = ['f4f4f6/222222', '111111/ffffff', 'f4f4f6/222222', '111111/ffffff']
-const vitrinGorsel = (slug: string, i: number) =>
-  `https://placehold.co/600x750/${vitrinRenkleri[i % 4]}?text=${slug}`
+// Düz renk yer tutucu (görsel üstünde yazı yok)
+const duzGorsel = (boyut: string, renk: string) => `https://placehold.co/${boyut}/${renk}/${renk}?text=+`
+
+// Kutular siyah ve beyaz zemin dönüşümlü
+const vitrinGorsel = (i: number) => duzGorsel('600x750', i % 2 === 0 ? '111111' : 'f4f4f4')
+
+const HUCRE_TONLARI = ['d9d5cf', '4b4b4f', 'bfc4c9', '6f6a64', '9aa4ad', 'e4e1dc', '7d6e62']
+
+function hucreler(kayma: number) {
+  return Array.from({ length: 14 }, (_, i) =>
+    duzGorsel('264x362', HUCRE_TONLARI[(i * 3 + kayma) % HUCRE_TONLARI.length] ?? '999999')
+  )
+}
+
+// Kadın: 7x2 görsel ızgarası. Erkek: tek geniş görsel.
+const slaytlar = computed<HeroSlayt[]>(() =>
+  props.cinsiyet === 'kadin'
+    ? [
+        { anahtar: 'yeni', etiket: 'KADIN KOLEKSİYONU', baslik: 'YENİ SEZON', hedef: '/kadin/yeni', hucreler: hucreler(0) },
+        { anahtar: 'jean', etiket: 'HER GÜNE UYAN', baslik: 'JEAN ZAMANI', hedef: '/kadin/jean', hucreler: hucreler(2) },
+        { anahtar: 'ceket', etiket: 'SERİN HAVALAR', baslik: 'CEKETLER', hedef: '/kadin/ceket', hucreler: hucreler(4) }
+      ]
+    : [
+        { anahtar: 'yeni', baslik: 'YENİ SEZON', hedef: '/erkek/yeni', gorsel: duzGorsel('1848x724', '6e6862') },
+        { anahtar: 'ayakkabi', baslik: 'BOT MEVSİMİ', hedef: '/erkek/ayakkabi', gorsel: duzGorsel('1848x724', '8c8c90') },
+        { anahtar: 'mont', baslik: 'KAT KAT SICAK', hedef: '/erkek/mont', gorsel: duzGorsel('1848x724', '3f434a') }
+      ]
+)
 
 const stiller = computed(() =>
   props.cinsiyet === 'kadin'
-    ? ['PARTY', 'COZY', 'TRENDY', 'CASUAL']
-    : ['STREETWEAR', 'DENİM', 'CASUAL', 'TRACKSUİT']
+    ? ['PARTİ', 'SOKAK', 'RAHAT', 'GÜNLÜK']
+    : ['SOKAK', 'DENİM', 'GÜNLÜK', 'SPOR']
 )
 const stilRenkleri = ['8a7a68', '5a5f66', '7d8a99', '9a9a9a']
-const stilGorsel = (i: number) => `https://placehold.co/600x750/${stilRenkleri[i % 4]}/ffffff?text=look`
+const stilGorsel = (i: number) => duzGorsel('600x750', stilRenkleri[i % 4] ?? '999999')
 
 const daireler = [140, 140, 280, 280]
 
@@ -42,14 +68,17 @@ function aboneOl() {
 
 <template>
   <div>
-    <HeroBanner :cinsiyet="cinsiyet" />
+    <HeroBanner :slaytlar="slaytlar" :otomatik="cinsiyet === 'kadin'" />
 
     <!-- Kategori görselleri -->
     <section class="vitrin">
-      <NuxtLink v-for="(k, i) in vitrin" :key="k.slug" :to="`/${cinsiyet}/${k.slug}`" class="kart">
-        <BaseImage :src="vitrinGorsel(k.slug, i)" :alt="k.ad" blok />
-        <span>{{ k.ad }}</span>
-      </NuxtLink>
+      <KategoriKutusu
+        v-for="(k, i) in vitrin"
+        :key="k.slug"
+        :ad="k.ad"
+        :hedef="`/${cinsiyet}/${k.slug}`"
+        :gorsel="vitrinGorsel(i)"
+      />
     </section>
 
     <!-- Özel fiyatlar -->
@@ -58,9 +87,9 @@ function aboneOl() {
       <span class="kutu">ÖZEL FİYATLAR</span>
     </NuxtLink>
 
-    <!-- Get the look -->
+    <!-- Stil bölümü -->
     <section class="stil">
-      <h2>GET THE LOOK</h2>
+      <h2>STİLİNİ KEŞFET</h2>
 
       <div class="stil-grid">
         <BaseLink v-for="(s, i) in stiller" :key="s" class="stil-kart">
@@ -70,7 +99,7 @@ function aboneOl() {
       </div>
 
       <div class="stil-alt">
-        <button type="button">TÜM STİLLERİ GÖRÜNTÜLE</button>
+        <button type="button">BÜTÜN KOMBİNLERİ GÖR</button>
       </div>
     </section>
 
@@ -130,25 +159,6 @@ function aboneOl() {
 .vitrin {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-}
-
-.kart {
-  display: block;
-  color: #000;
-  text-decoration: none;
-}
-
-.kart img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-}
-
-.kart span {
-  display: block;
-  padding: 0 10px;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 27px;
 }
 
 /* Özel fiyatlar */
@@ -390,15 +400,31 @@ function aboneOl() {
   margin: 14px 0 0;
 }
 
-/* ---- Mobil + tablet (tablette ızgaralar 4 sütun kalır) ---- */
-@media (max-width: 1023px) {
-  .kart span {
-    padding: var(--bosluk-6) var(--bosluk-s) var(--bosluk-12);
-    font-size: var(--yazi-16);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
+/* ---- Masaüstü: stil bölümü ölçüleri ---- */
+@media (min-width: 1024px) {
+  .stil h2 {
+    padding: 28px;
+    font-size: var(--yazi-baslik);
   }
 
+  .stil-kart span {
+    bottom: var(--bosluk-14);
+    left: var(--bosluk-s);
+    font-size: 20px;
+  }
+
+  .stil-alt {
+    padding: 30px 0 26px;
+  }
+
+  .stil-alt button {
+    width: 276px;
+    font-size: 15px;
+  }
+}
+
+/* ---- Mobil + tablet (tablette ızgaralar 4 sütun kalır) ---- */
+@media (max-width: 1023px) {
   .ozel .kutu {
     bottom: var(--bosluk-12);
     font-size: 24px;

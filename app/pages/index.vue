@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { HeroSlayt } from '~/types/anasayfa'
+
 const { data: urunler, pending, error, refresh } = await useUrunler()
 
 const kategoriler = [
@@ -8,6 +10,18 @@ const kategoriler = [
   { ad: 'MONT', slug: 'mont' },
   { ad: 'SWEATSHIRT', slug: 'sweatshirt' }
 ]
+
+// Düz renk yer tutucu (görsel üstünde yazı yok)
+const duzGorsel = (boyut: string, renk: string) => `https://placehold.co/${boyut}/${renk}/${renk}?text=+`
+
+const slaytlar: HeroSlayt[] = [
+  { anahtar: 'yeni', baslik: 'YENİ SEZON', hedef: '/urunler', gorsel: duzGorsel('1848x724', '5d5a57') },
+  { anahtar: 'kadin', baslik: 'KADIN SEÇKİSİ', hedef: '/kadin', gorsel: duzGorsel('1848x724', '9a8f86') },
+  { anahtar: 'erkek', baslik: 'ERKEK SEÇKİSİ', hedef: '/erkek', gorsel: duzGorsel('1848x724', '4a515b') }
+]
+
+// Kutular siyah ve beyaz zemin dönüşümlü
+const kutuGorsel = (i: number) => duzGorsel('600x750', i % 2 === 0 ? '111111' : 'f4f4f4')
 
 const email = ref('')
 const aboneDurum = ref<'' | 'hata' | 'tamam'>('')
@@ -25,18 +39,16 @@ useSayfaSeo({
 
 <template>
   <div>
-    <HeroBanner />
+    <HeroBanner :slaytlar="slaytlar" />
 
     <section class="kategoriler">
-      <NuxtLink
-        v-for="k in kategoriler"
+      <KategoriKutusu
+        v-for="(k, i) in kategoriler"
         :key="k.slug"
-        :to="`/urunler?kategori=${k.slug}`"
-        class="kategori"
-      >
-        <BaseImage :src="`https://placehold.co/600x750/e5e5e5/000?text=${k.slug}`" :alt="k.ad" blok zemin />
-        <span>{{ k.ad }}</span>
-      </NuxtLink>
+        :ad="k.ad"
+        :hedef="`/urunler?kategori=${k.slug}`"
+        :gorsel="kutuGorsel(i)"
+      />
     </section>
 
     <NuxtLink to="/urunler" class="promo">
@@ -83,28 +95,6 @@ useSayfaSeo({
 .kategoriler {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-}
-
-.kategori {
-  display: block;
-  color: var(--renk-ana);
-  text-decoration: none;
-}
-
-.kategori img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-}
-
-.kategori span {
-  display: block;
-  padding: 6px 10px 8px;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.kategori:hover img {
-  opacity: 0.85;
 }
 
 .promo {
@@ -202,9 +192,9 @@ useSayfaSeo({
 }
 
 @media (max-width: 1023px) {
-  .kategori span {
+  .kategoriler :deep(.kutu span) {
+    padding: var(--bosluk-6) var(--bosluk-10) var(--bosluk-s);
     font-size: var(--yazi-normal);
-    overflow-wrap: anywhere;
   }
 
   .etiket {
@@ -250,11 +240,29 @@ useSayfaSeo({
   .kategoriler {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  /* 5 kutu 3+2 dizilir: sonuncusu iki sütunu doldurur */
+  .kategoriler > :last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+
+  .kategoriler > :last-child:nth-child(3n + 2) :deep(img) {
+    aspect-ratio: 8 / 5;
+  }
 }
 
 @media (max-width: 767px) {
   .kategoriler {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tek kalan son kutu satırı doldurur */
+  .kategoriler > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .kategoriler > :last-child:nth-child(odd) :deep(img) {
+    aspect-ratio: 8 / 5;
   }
 }
 </style>

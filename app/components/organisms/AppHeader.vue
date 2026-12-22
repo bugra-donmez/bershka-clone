@@ -129,7 +129,7 @@ const gorunenAd = computed(() => {
   font-weight: 500;
   letter-spacing: 0.3px;
   white-space: nowrap;
-  color: #767676;
+  color: var(--renk-menu-pasif);
   cursor: pointer;
 }
 
@@ -191,6 +191,46 @@ const gorunenAd = computed(() => {
 .hamburger,
 .favori {
   display: none;
+}
+
+/* ---- Masaüstü ölçüleri (1848px'te tam değer, 1024px'e doğru orantılı daralır) ---- */
+@media (min-width: 1024px) {
+  .header {
+    padding: 0 clamp(16px, 2.05vw, 38px);
+    border-bottom-color: var(--renk-ana);
+  }
+
+  .logo {
+    margin-right: clamp(24px, 3.1vw, 57px);
+    font-size: clamp(26px, 1.85vw, 34px);
+  }
+
+  .menu {
+    gap: clamp(16px, 1.65vw, 30px);
+  }
+
+  .menu button {
+    font-size: var(--yazi-normal);
+    font-weight: 700;
+  }
+
+  .arama {
+    gap: var(--bosluk-18);
+    width: clamp(150px, 13.6vw, 250px);
+    margin-left: clamp(24px, 3vw, 55px);
+    padding: 0 var(--bosluk-18);
+    font-size: var(--yazi-normal);
+    font-weight: 400;
+  }
+
+  .sag {
+    gap: 30px;
+  }
+
+  .oge {
+    gap: var(--bosluk-12);
+    font-size: var(--yazi-normal);
+  }
 }
 
 /* ---- Mobil + tablet (hamburger menü) ---- */

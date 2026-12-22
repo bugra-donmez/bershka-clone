@@ -25,7 +25,7 @@ const influencerGruplari = [
     ogeler: ['PARTY', 'COZY', 'TRENDY', 'CASUAL', 'KNITWEAR', 'FAUX FUR', 'DENIM', 'VIRAL', 'TAILORING', 'LEATHER-LOOK', 'BERSHKA ACTIVE']
   },
   {
-    baslik: 'GET THE LOOK MEN',
+    baslik: 'ERKEK KOMBİNLERİ',
     gorsel: 'https://placehold.co/580x540?text=Get+the+look+men',
     ogeler: ['STREETWEAR', 'CASUAL', 'BASIC', 'DENIM', 'TRACKSUIT', 'TAILORING', 'LEATHER-LOOK', 'PARTY']
   }

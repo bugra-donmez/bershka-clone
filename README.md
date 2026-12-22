@@ -15,7 +15,7 @@ Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grub
 - Kimlik doğrulama ve veritabanı: Firebase Auth + Cloud Firestore
 - Sunucu tarafı: ürünler Express API'den (`server-api`) okunur
 - Stil: düz CSS, bileşen başına `<style scoped>` (UI kütüphanesi yok)
-- Font: Inter, görseller: placehold.co
+- Font: sistem yazı tipi (Helvetica Neue / Arial), görseller: placehold.co
 
 ## Özellikler
 
@@ -59,7 +59,7 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 | Katman | Bileşenler |
 |---|---|
 | Atom (17) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseRating, BaseSelect, BaseSpinner, BaseTextarea |
-| Molekül (24) | AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
+| Molekül (26) | KategoriKutusu, SlaytGostergesi, AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
 | Organizma (42) | MobilFiltrePaneli, MobilMenu, MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
@@ -96,6 +96,20 @@ Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
 - Giriş/kayıt sayfaları ve `AccountPanel`, bilgi sayfaları (gezinti üstte yatay, metin altta tek sütun) ve `error.vue` küçük ekranda tek sütundur, dokunma hedefleri 44 px'tir.
 - Mobilde girdiler en az 16px yazı boyutundadır (iOS yakınlaştırmasın): atomlar için `main.css`'te tek kural, atom olmayan girdiler (`AccountPanel`, `StockModal`) kendi bileşeninde. 1023px altında `--girdi-yukseklik` 44px olur.
 - Düzen farkları yalnızca CSS iledir; ekran boyutuna göre farklı DOM çizilmez.
+
+## Görsel yaklaştırma
+
+Faz G1: header ve ana sayfalar (`/`, `/kadin`, `/erkek`) masaüstünde (≥1024px) referans ekran görüntülerinden ölçülen değerlere yaklaştırıldı (1848px genişlik, yaklaşık ±%10). Tarayıcıda yan yana karşılaştırılmadı. Görseller düz renk yer tutucudur, bölüm adları ve etiketler uydurmadır.
+
+| Bölüm | Ölçü |
+|---|---|
+| Header | 48px, altta 1px siyah çizgi, yan boşluk 38px, logo 34px, menü 14px (aralık 30px), arama 250px (iki yanında 1px siyah çizgi), sağ grup 14px (aralık 30px); 1024px'e doğru orantılı daralır |
+| Hero | tam genişlik, en çok 724px; 40px açık gri kare düğmeler; 40px başlık kutusu; slayt göstergeleri |
+| Kadın hero | 7x2 görsel ızgarası, otomatik geçiş, duraklat ve ileri düğmesi (mobil ve tablette 4x2) |
+| Kategori kutuları | bitişik, 4:5, siyah ve beyaz dönüşümlü, 22px kalın etiket (`/` sayfasında 5 sütun) |
+| Stil bölümü (`/kadin`, `/erkek`) | siyah zemin, 40px başlık, 4 görsel, 20px etiket, 276x50 çerçeveli düğme |
+
+`HeroBanner` artık video kullanmaz. Yazı tipi, renkler, hero ve header yüksekliği `main.css` değişkenlerindedir.
 
 ## Sayfa render stratejisi
 
