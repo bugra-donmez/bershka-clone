@@ -61,4 +61,16 @@ defineProps<{
   border-top: 1px solid var(--renk-kenar);
   font-size: var(--yazi-orta);
 }
+
+@media (max-width: 1023px) {
+  .baslik,
+  .alt-satir {
+    flex-wrap: wrap;
+    gap: var(--bosluk-s);
+  }
+
+  .no {
+    overflow-wrap: anywhere;
+  }
+}
 </style>

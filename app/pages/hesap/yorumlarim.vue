@@ -148,4 +148,18 @@ h2 {
 .onay {
   font-size: var(--yazi-kucuk);
 }
+
+@media (max-width: 1023px) {
+  .urun-baglanti {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+
+  .liste .base-button {
+    min-height: 44px;
+  }
+}
 </style>

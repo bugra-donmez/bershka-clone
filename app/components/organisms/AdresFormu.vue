@@ -137,8 +137,9 @@ function gonder() {
 }
 
 @media (max-width: 767px) {
-  .iki {
-    grid-template-columns: 1fr;
+  .iki,
+  .tel {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

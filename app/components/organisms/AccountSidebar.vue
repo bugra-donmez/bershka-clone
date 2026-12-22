@@ -19,6 +19,19 @@ const menu = [
   { to: '/hesap/bilgilerim', ad: 'BİLGİLERİM', rozet: 'HESABINI DOĞRULA' }
 ]
 
+// Küçük ekranda menü yatay kayar: aktif sekme görünür alana getirilir (masaüstünde kayma yok, etkisiz)
+const gezinti = ref<HTMLElement | null>(null)
+
+function aktifiGoster() {
+  const nav = gezinti.value
+  const aktif = nav?.querySelector<HTMLElement>('.aktif')
+  if (!nav || !aktif) return
+  nav.scrollLeft = aktif.offsetLeft - (nav.clientWidth - aktif.offsetWidth) / 2
+}
+
+onMounted(aktifiGoster)
+watch(() => route.path, aktifiGoster, { flush: 'post' })
+
 async function cikis() {
   await kullanici.cikisYap()
   await navigateTo('/')
@@ -32,7 +45,7 @@ async function cikis() {
       MERHABA, {{ ad }}!
     </h1>
 
-    <nav>
+    <nav ref="gezinti" aria-label="Hesap menüsü">
       <NuxtLink v-for="m in menu" :key="m.to" :to="m.to" :class="{ aktif: route.path === m.to }">
         {{ m.ad }}
         <BaseBadge v-if="m.rozet" variant="altin">{{ m.rozet }}</BaseBadge>
@@ -84,5 +97,48 @@ nav a:hover {
 
 .cikis {
   margin-top: 18px;
+}
+
+@media (max-width: 1023px) {
+  h1 {
+    gap: var(--bosluk-10);
+    margin: 0 0 var(--bosluk-s);
+    font-size: var(--yazi-buyuk);
+    overflow-wrap: anywhere;
+  }
+
+  /* position: offsetLeft hesabı nav'a göre olsun */
+  nav {
+    position: relative;
+    flex-direction: row;
+    gap: var(--bosluk-l);
+    padding-left: 0;
+    border-bottom: 1px solid var(--renk-kenar);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav a,
+  .cikis {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  nav a.aktif {
+    border-bottom-color: var(--renk-ana);
+  }
+
+  .cikis {
+    margin-top: 0;
+  }
 }
 </style>

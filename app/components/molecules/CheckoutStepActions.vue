@@ -36,4 +36,29 @@ const emit = defineEmits<{ geri: []; devam: [] }>()
 .ck-sag.genis {
   min-width: 190px;
 }
+
+@media (max-width: 1023px) {
+  .ck-alt .base-button {
+    min-height: 44px;
+  }
+}
+
+/* Mobil: onay düğmesi üstte tam genişlik, geri bağlantısı altında */
+@media (max-width: 767px) {
+  .ck-alt {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--bosluk-s);
+    padding: var(--bosluk-xl) 0;
+  }
+
+  .ck-alt .base-button {
+    justify-content: center;
+  }
+
+  .ck-sag {
+    width: 100%;
+    margin-left: 0;
+  }
+}
 </style>

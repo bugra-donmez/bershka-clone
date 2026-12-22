@@ -12,4 +12,10 @@
   flex-direction: column;
   gap: 12px;
 }
+
+@media (max-width: 767px) {
+  .form-sayfa {
+    margin: var(--bosluk-s) auto;
+  }
+}
 </style>

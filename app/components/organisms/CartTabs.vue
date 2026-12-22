@@ -42,4 +42,20 @@ a.aktif {
   border-bottom-color: #000;
   color: #000;
 }
+
+@media (max-width: 1023px) {
+  .sekmeler {
+    gap: var(--bosluk-l);
+    padding: 0 var(--bosluk-m);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  a {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+    padding-top: var(--bosluk-l);
+    white-space: nowrap;
+  }
+}
 </style>

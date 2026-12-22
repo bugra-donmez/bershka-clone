@@ -228,4 +228,35 @@ h3 {
   font-weight: 700;
   cursor: pointer;
 }
+
+@media (max-width: 1023px) {
+  .seritler {
+    margin-right: 0;
+  }
+
+  .birikim a,
+  .sss button {
+    min-height: 44px;
+  }
+
+  h3 {
+    margin-top: var(--bosluk-xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .ust {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kart-alt .satir {
+    flex-wrap: wrap;
+    gap: var(--bosluk-4);
+  }
+
+  .avantaj {
+    flex-basis: 220px;
+    height: 290px;
+  }
+}
 </style>

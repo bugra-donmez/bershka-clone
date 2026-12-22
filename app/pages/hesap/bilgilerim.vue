@@ -411,4 +411,52 @@ h2.bolum {
   align-items: center;
   gap: 12px;
 }
+
+@media (max-width: 1023px) {
+  .tercih button,
+  .turler button {
+    min-width: 72px;
+    height: 44px;
+  }
+
+  .kaydet {
+    min-width: 120px;
+  }
+
+  .satir {
+    gap: var(--bosluk-12);
+    height: auto;
+    min-height: 50px;
+  }
+
+  .satir > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ikon {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ikon svg {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .iki,
+  .uc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yarim,
+  .dogum {
+    width: 100%;
+  }
+
+  .kaydet {
+    width: 100%;
+  }
+}
 </style>

@@ -207,6 +207,10 @@ h3 {
     padding: 56px var(--bosluk-m) var(--bosluk-l);
   }
 
+  .alan input {
+    font-size: var(--yazi-16);
+  }
+
   .konum-baslik {
     margin-top: var(--bosluk-xl);
   }

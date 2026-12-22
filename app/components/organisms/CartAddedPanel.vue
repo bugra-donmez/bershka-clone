@@ -180,4 +180,23 @@ h3 {
 .sepetpanel-leave-to .panel {
   transform: translateX(40px);
 }
+
+@media (max-width: 1023px) {
+  .kapat {
+    top: 0;
+    right: var(--bosluk-s);
+    width: 44px;
+    height: 44px;
+  }
+
+  .bilgi {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .siyah,
+  .beyaz {
+    height: 44px;
+  }
+}
 </style>

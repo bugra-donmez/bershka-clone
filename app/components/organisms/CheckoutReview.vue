@@ -319,4 +319,29 @@ async function siparisOlustur() {
   margin: 14px 0 0;
 }
 
+@media (max-width: 1023px) {
+  .blok > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .blok .base-button {
+    flex: 0 0 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+  }
+
+  .kart-ust .base-button {
+    flex-basis: auto;
+    width: 44px;
+  }
+
+  .yasal summary,
+  .yasal.link {
+    min-height: 44px;
+  }
+}
+
 </style>

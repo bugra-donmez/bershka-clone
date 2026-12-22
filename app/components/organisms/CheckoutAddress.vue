@@ -275,4 +275,27 @@ function satir1(a: KayitliAdres) {
 .genel-hata {
   margin: 0;
 }
+
+@media (max-width: 1023px) {
+  .adres-kart {
+    overflow-wrap: anywhere;
+  }
+
+  .duzenle,
+  .ekle {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .iki,
+  .uc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yarim {
+    width: 100%;
+  }
+}
 </style>

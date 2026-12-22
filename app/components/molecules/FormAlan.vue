@@ -59,7 +59,7 @@ function girdi(e: Event) {
   left: 14px;
   display: flex;
   align-items: center;
-  height: 40px;
+  height: var(--girdi-yukseklik);
 }
 
 .ust-etiket {

@@ -220,3 +220,9 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Not: `HeroBanner` `/videolar/banner.mp4` yolunu kullanıyor ama dosya depoda yok (yalnızca poster görünür); temizlik fazına bırakıldı.
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim ve 320px taşma tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Giriş 32: Faz R3, sepet, ödeme, hesap, giriş/kayıt, bilgi ve hata sayfaları responsive (GEREKSINIMLER.md K3, K4, K5, S2, S14, S15, P7-P13, P14-P26, P29, P30, P32, R4, T11, AD1-AD6)
+- İstek: kalan sayfalar mobil ve tablette çalışsın; masaüstü görünüm ve davranış, ödeme akışının mantığı ve doğrulama değişmesin; responsive grubu kapansın.
+- Yapılan: `@media` içi stil eklemeleri (yeni bileşen yok). Sepet yatay ürün kartı ve tek sütun; ödeme tek sütun, `odeme` layout header'ı 48px; hesap menüsü yatay sekme çubuğu; bilgi sayfaları tek sütun; mini sepet ve sepete eklendi panelinde 44px düğmeler. `main.css`: 1023px altında `--girdi-yukseklik` 44px, mobilde atom girdileri 16px. `FormAlan` ikon yüksekliği ve `BaseSelect` ok konumu bu değişkene bağlandı (masaüstünde aynı değer). Tek script eklemesi: `AccountSidebar` aktif sekmeyi yatay çubukta görünür yapar (`scrollLeft`); ayrıca `nav`e `aria-label`. CLAUDE.md ve README güncellendi.
+- Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim ve 320px taşma tarayıcıda denenmedi.
+- Elle düzeltme: 

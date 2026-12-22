@@ -250,4 +250,28 @@ h2 {
   font-size: 11px;
   color: #c00;
 }
+
+@media (max-width: 1023px) {
+  .sekmeler button {
+    min-height: 44px;
+    padding-bottom: 0;
+  }
+
+  .bos {
+    margin-top: var(--bosluk-xl);
+  }
+
+  .bos button {
+    min-height: 44px;
+  }
+
+  .islemler a,
+  .iade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>

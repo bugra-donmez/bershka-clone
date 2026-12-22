@@ -139,4 +139,10 @@ h2 {
 .liste {
   margin-top: var(--bosluk-l);
 }
+
+@media (max-width: 1023px) {
+  .ust .base-button {
+    min-height: 44px;
+  }
+}
 </style>

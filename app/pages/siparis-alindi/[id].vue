@@ -229,4 +229,25 @@ h1 {
   border: 1px solid #000;
   color: #000;
 }
+
+@media (max-width: 767px) {
+  .sayfa {
+    padding: var(--bosluk-xl) 0;
+  }
+
+  .no,
+  .bilgi {
+    overflow-wrap: anywhere;
+  }
+
+  .butonlar {
+    flex-direction: column;
+  }
+
+  .siyah,
+  .beyaz {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+}
 </style>

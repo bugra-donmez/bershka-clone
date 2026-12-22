@@ -75,4 +75,25 @@ function paneleGit(gorunum: 'giris' | 'kayit') {
   opacity: 0;
   transform: translate(-50%, -12px);
 }
+
+/* left: 50% mobilde genişliği yarıya sıkıştırır; kenarlardan yerleştirilir */
+@media (max-width: 767px) {
+  .toast {
+    left: var(--bosluk-m);
+    right: var(--bosluk-m);
+    max-width: none;
+    justify-content: space-between;
+    transform: none;
+  }
+
+  .toast > button {
+    flex: 0 0 44px;
+    height: 44px;
+  }
+
+  .toast-enter-from,
+  .toast-leave-to {
+    transform: translateY(-12px);
+  }
+}
 </style>

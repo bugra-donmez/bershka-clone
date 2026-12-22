@@ -185,4 +185,21 @@ h2 {
   font-weight: 700;
   cursor: pointer;
 }
+
+@media (max-width: 1023px) {
+  .baslik,
+  .liste li {
+    flex-wrap: wrap;
+    gap: var(--bosluk-s);
+  }
+
+  .liste li > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sss button {
+    min-height: 44px;
+  }
+}
 </style>

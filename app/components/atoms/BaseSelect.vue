@@ -67,7 +67,7 @@ withDefaults(
 }
 
 .base-select--form .base-select__ok {
-  top: 13px;
+  top: calc((var(--girdi-yukseklik) - 14px) / 2);
   width: 14px;
   height: 14px;
   stroke-width: 2.6;

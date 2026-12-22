@@ -53,4 +53,10 @@ function onayla(id: string) {
 .hata {
   margin: 0 0 var(--bosluk-m);
 }
+
+@media (max-width: 767px) {
+  .izgara {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style>

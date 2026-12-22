@@ -131,4 +131,18 @@ h2 {
   font-weight: 700;
   color: #000;
 }
+
+@media (max-width: 1023px) {
+  .bos {
+    margin-top: var(--bosluk-xl);
+  }
+
+  .liste a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>

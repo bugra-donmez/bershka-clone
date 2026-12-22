@@ -26,4 +26,17 @@ header {
   color: #000;
   text-decoration: none;
 }
+
+@media (max-width: 1023px) {
+  header {
+    height: var(--header-yukseklik);
+    padding: 0 var(--bosluk-m);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 </style>

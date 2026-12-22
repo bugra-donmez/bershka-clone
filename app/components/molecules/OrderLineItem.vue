@@ -68,4 +68,15 @@ p {
   margin-top: var(--bosluk-4);
   color: var(--renk-soluk);
 }
+
+@media (max-width: 1023px) {
+  img {
+    flex: 0 0 auto;
+  }
+
+  .bilgi {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
 </style>

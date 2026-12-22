@@ -90,7 +90,12 @@ Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
 - `/kampanyalar` istisnadır: mobilde 1, tablette ve masaüstünde 2 sütun.
 - Ürün sayfası 1023px ve altında tek sütundur: yatay kaydırılan galeri (mobilde 1, tablette 2 görsel), altında galeri düğmeleri ve bilgi kutusu. Tablette alttaki görsel ve bilgi satırları iki sütun kalır. Öneriler yatay kaydırılan `scroll-snap` şerididir. Beden, favori, yıldız ve sepete ekle düğmeleri en az 44 px'tir. `StockModal` ve `StoreFinder` mobilde tam ekran açılır.
 - Ana sayfalar (`/`, `/kadin`, `/erkek`): banner tam genişlik; `/` kategori kutuları mobilde 2, tablette 3 sütun; `/kadin` ve `/erkek` ızgaraları mobilde 2, tablette 4 sütun; `ProductSlider` parmakla kaydırılır, ok düğmeleri 44 px'tir.
-- Sepet, ödeme, hesap, giriş/kayıt ve bilgi sayfaları R3'te ele alınacaktır.
+- Sepet (`/sepet`) 1023px ve altında tek sütundur: ürünler yatay kart (solda görsel), özet ve onay düğmesi altta tam genişlik. Adet düğmeleri 44 px'tir; ayrı sil düğmesi yoktur, adet 1 iken − ürünü siler. `CartTabs` yatay kayar; bildirim çubukları ekrana sığar. `MiniSepet` ve `CartAddedPanel` düğmeleri 44 px'tir.
+- Ödeme (`/odeme`, `odeme` layout'u): header 48px, yan boşluk 16px; tek sütun (adımlar, form, altta sipariş özeti, en altta bağlantılar). Mobilde form alanları ve ödeme yöntemleri tek sütun, onay düğmesi tam genişlik, geri bağlantısı altında. `/siparis-alindi/[id]` mobilde düğmeleri alt alta dizer.
+- Hesap (`/hesap/**`): `AccountSidebar` 1023px altında üstte yatay kaydırılan sekme çubuğudur (masaüstüyle aynı menü listesi; aktif sayfa `aria-current="page"` ile belirtilir ve görünür alana kaydırılır). Sipariş, iade, bakiye ve yorum satırları sarar; adres kartları, adres formu ve bilgilerim formu mobilde tek sütundur.
+- Giriş/kayıt sayfaları ve `AccountPanel`, bilgi sayfaları (gezinti üstte yatay, metin altta tek sütun) ve `error.vue` küçük ekranda tek sütundur, dokunma hedefleri 44 px'tir.
+- Mobilde girdiler en az 16px yazı boyutundadır (iOS yakınlaştırmasın): atomlar için `main.css`'te tek kural, atom olmayan girdiler (`AccountPanel`, `StockModal`) kendi bileşeninde. 1023px altında `--girdi-yukseklik` 44px olur.
+- Düzen farkları yalnızca CSS iledir; ekran boyutuna göre farklı DOM çizilmez.
 
 ## Sayfa render stratejisi
 

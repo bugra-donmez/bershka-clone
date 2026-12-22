@@ -84,4 +84,10 @@ function geri() {
   border-color: #000;
 }
 
+@media (max-width: 767px) {
+  .izgara {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 </style>

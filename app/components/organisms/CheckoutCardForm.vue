@@ -170,4 +170,13 @@ function devam() {
   font-size: 10px;
   color: #777;
 }
+
+@media (max-width: 767px) {
+  .uc,
+  .iki-kart,
+  .iki,
+  .captcha-satir {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style>

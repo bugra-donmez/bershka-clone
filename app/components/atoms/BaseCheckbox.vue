@@ -100,4 +100,13 @@ withDefaults(defineProps<{ variant?: BaseCheckboxVariant }>(), { variant: 'onay'
   background: var(--renk-ana);
   box-shadow: inset 0 0 0 3px var(--renk-zemin);
 }
+
+/* Küçük ekranda etiket satırı 44px dokunma hedefi olur (filtre varyantı kendi panelinde) */
+@media (max-width: 1023px) {
+  .base-checkbox--onay,
+  .base-checkbox--sart,
+  .base-checkbox--hesap {
+    min-height: 44px;
+  }
+}
 </style>

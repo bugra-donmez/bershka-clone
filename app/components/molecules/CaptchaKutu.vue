@@ -83,4 +83,14 @@ const harfler = computed(() =>
   color: #000;
   cursor: pointer;
 }
+
+@media (max-width: 1023px) {
+  .captcha {
+    gap: var(--bosluk-m);
+  }
+
+  .yenile {
+    min-height: 44px;
+  }
+}
 </style>

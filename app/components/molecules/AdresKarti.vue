@@ -54,4 +54,16 @@ p {
 .onay {
   font-size: var(--yazi-kucuk);
 }
+
+@media (max-width: 1023px) {
+  .adres-karti {
+    overflow-wrap: anywhere;
+  }
+
+  .islemler .base-button {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>

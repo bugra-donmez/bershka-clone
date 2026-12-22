@@ -31,4 +31,20 @@ a.router-link-exact-active {
   font-weight: 700;
   color: var(--renk-ana);
 }
+
+@media (max-width: 1023px) {
+  .gezinti {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: var(--bosluk-m);
+    border-bottom: 1px solid var(--renk-kenar);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+}
 </style>

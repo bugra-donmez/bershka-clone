@@ -97,10 +97,20 @@
   Hamburger menü ve küçük header 1023px ve altında (mobil + tablet) çalışır.
 */
 
-/* Küçük ekranda header dokunma hedefi için 48px (masaüstünde 40px kalır) */
+/* Küçük ekranda header 48px, form girdileri 44px dokunma hedefi (masaüstünde 40px kalır) */
 @media (max-width: 1023px) {
   :root {
     --header-yukseklik: 48px;
+    --girdi-yukseklik: 44px;
+  }
+}
+
+/* iOS, 16px altındaki girdiye odaklanınca yakınlaştırır. Atom varyantlarını ezmek için !important. */
+@media (max-width: 767px) {
+  input.base-input,
+  select.base-select__alan,
+  textarea.base-textarea {
+    font-size: var(--yazi-16) !important;
   }
 }
 

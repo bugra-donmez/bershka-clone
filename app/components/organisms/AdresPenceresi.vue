@@ -89,9 +89,18 @@ h2 {
   opacity: 0;
 }
 
+@media (max-width: 1023px) {
+  .kapat {
+    top: var(--bosluk-s);
+    right: var(--bosluk-s);
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (max-width: 767px) {
   .kutu {
-    padding: 48px var(--bosluk-m) var(--bosluk-l);
+    padding: 56px var(--bosluk-m) var(--bosluk-l);
   }
 }
 </style>

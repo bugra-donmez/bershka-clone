@@ -71,4 +71,17 @@ h1 {
 .alt a {
   color: #000;
 }
+
+@media (max-width: 1023px) {
+  .base-input,
+  .base-button {
+    min-height: 44px;
+  }
+
+  .alt a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 </style>

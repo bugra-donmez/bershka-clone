@@ -156,4 +156,61 @@ footer {
   color: #000;
   text-decoration: none;
 }
+
+/* Küçük ekran: tek sütun; sıra form, sipariş özeti, alt bağlantılar */
+@media (max-width: 1023px) {
+  .bos a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .duzen {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .sol {
+    display: contents;
+  }
+
+  .icerik {
+    order: 1;
+    padding-top: var(--bosluk-m);
+  }
+
+  .duzen > .sutun {
+    order: 2;
+  }
+
+  .adimlar {
+    flex-wrap: wrap;
+    gap: var(--bosluk-4) var(--bosluk-10);
+  }
+
+  .adimlar button {
+    min-height: 44px;
+  }
+
+  footer {
+    order: 3;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bosluk-s);
+    padding: var(--bosluk-m);
+    font-size: var(--yazi-11);
+  }
+
+  .linkler {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .linkler a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 </style>

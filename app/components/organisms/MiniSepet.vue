@@ -254,4 +254,35 @@ h2 {
 .minisepet-leave-to .panel {
   transform: translateX(40px);
 }
+
+@media (max-width: 1023px) {
+  .kapat {
+    top: 0;
+    right: var(--bosluk-s);
+    width: 44px;
+    height: 44px;
+  }
+
+  .adet button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bilgi {
+    padding-right: var(--bosluk-xl);
+    overflow-wrap: anywhere;
+  }
+
+  .sil {
+    right: calc(var(--bosluk-s) * -1);
+    width: 44px;
+    height: 44px;
+  }
+
+  .siyah,
+  .beyaz {
+    flex: 0 0 auto;
+    height: 44px;
+  }
+}
 </style>

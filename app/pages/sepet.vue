@@ -338,4 +338,66 @@ useSayfaSeo({
   flex-basis: 100%;
   margin: 0;
 }
+
+/* Küçük ekran: ürünler yatay kart (solda görsel), özet altta tam genişlik */
+@media (max-width: 1023px) {
+  .duzen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bosluk-l);
+    padding: var(--bosluk-m) var(--bosluk-m) 0;
+  }
+
+  .kalemler {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bosluk-l);
+  }
+
+  .kalem {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: var(--bosluk-12);
+    padding-left: 0;
+  }
+
+  .resim {
+    grid-row: 1 / span 4;
+    align-self: start;
+  }
+
+  .ad {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .fiyat {
+    justify-self: start;
+  }
+
+  /* − (adet 1 iken siler) ve + düğmeleri 44x44 */
+  .adet {
+    justify-self: start;
+    align-self: end;
+    width: 136px;
+    height: 46px;
+  }
+
+  .adet button {
+    flex-basis: 44px;
+  }
+
+  .kesfet {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .kod-alan button {
+    min-height: 44px;
+  }
+
+  .kod-alan .base-input {
+    min-width: 0;
+    height: 44px;
+  }
+}
 </style>

@@ -54,4 +54,15 @@ h1 {
   margin: 0 0 var(--bosluk-22);
   color: var(--renk-yazi-soluk);
 }
+
+@media (max-width: 767px) {
+  .hata-sayfasi {
+    padding: var(--bosluk-xl) 0;
+    overflow-wrap: anywhere;
+  }
+
+  .hata-sayfasi .base-button {
+    min-height: 44px;
+  }
+}
 </style>

@@ -87,4 +87,16 @@ button {
   opacity: 0;
   transform: translate(-50%, 12px);
 }
+
+@media (max-width: 1023px) {
+  .cubuk {
+    bottom: var(--bosluk-m);
+    padding-right: var(--bosluk-s);
+  }
+
+  button {
+    min-width: 72px;
+    min-height: 44px;
+  }
+}
 </style>

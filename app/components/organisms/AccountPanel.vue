@@ -549,4 +549,32 @@ form input::placeholder {
 .panel-leave-to .panel {
   transform: translateX(40px);
 }
+
+@media (max-width: 1023px) {
+  .ikon-buton,
+  .goz {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .unuttum,
+  .kayit button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .unuttum {
+    margin: var(--bosluk-m) 0 var(--bosluk-s);
+  }
+}
+
+/* iOS yakınlaştırmasın (atom olmayan girdiler) */
+@media (max-width: 767px) {
+  form input[type='email'],
+  form input[type='text'],
+  form input[type='password'],
+  form input[type='tel'] {
+    font-size: var(--yazi-16);
+  }
+}
 </style>

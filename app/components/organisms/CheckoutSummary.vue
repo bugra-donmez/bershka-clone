@@ -94,4 +94,24 @@ h2 {
   color: #000;
 }
 
+/* Küçük ekranda özet formun altında akar: yapışkan ve sabit yükseklik yok */
+@media (max-width: 1023px) {
+  .ozet {
+    position: static;
+    height: auto;
+    width: min(520px, 100%);
+    margin: 0 auto;
+    padding: var(--bosluk-l) var(--bosluk-m);
+  }
+
+  .ust {
+    overflow-y: visible;
+  }
+
+  .kalem > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
 </style>

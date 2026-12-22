@@ -79,4 +79,20 @@ p {
 .sorular {
   border-top: 1px solid var(--renk-kenar);
 }
+
+/* Küçük ekran: gezinti üstte, metin altında tek sütun (yan boşluğu AppMain verir) */
+@media (max-width: 1023px) {
+  .bilgi {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bosluk-l);
+    max-width: var(--bilgi-icerik-genislik);
+    margin: 0 auto;
+    padding: 0 0 var(--bosluk-xl);
+  }
+
+  .icerik {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
 </style>

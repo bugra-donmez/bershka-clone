@@ -44,4 +44,18 @@ watch(
   min-width: 0;
   max-width: 990px;
 }
+
+/* Küçük ekran: menü üstte sekme çubuğu, içerik altında */
+@media (max-width: 1023px) {
+  .kabuk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bosluk-m);
+    width: calc(100% - 32px);
+    padding: var(--bosluk-m) 0 var(--bosluk-xl);
+  }
+
+  .kabuk > * {
+    min-width: 0;
+  }
+}
 </style>
