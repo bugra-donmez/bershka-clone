@@ -9,7 +9,7 @@ const kullanici = useKullaniciStore()
 
 // Gerçek görseller gelince bu adresleri değiştirmen yeter (örn. '/gorseller/ozel-fiyatlar.jpg')
 const OZEL_GORSEL = 'https://placehold.co/1896x842/555555/dddddd?text=OZEL+FIYATLAR'
-const MMBRS_GORSEL = 'https://placehold.co/1895x713/2a4aa8/ffffff?text=MMBRS'
+const UYELIK_GORSEL = 'https://placehold.co/1895x713/2a4aa8/ffffff?text=UYELIK'
 
 const vitrin = computed(() => (props.cinsiyet === 'kadin' ? KADIN_VITRIN : ERKEK_VITRIN))
 // Düz renk yer tutucu (görsel üstünde yazı yok)
@@ -51,7 +51,7 @@ const stilGorsel = (i: number) => duzGorsel('600x750', stilRenkleri[i % 4] ?? '9
 
 const daireler = [140, 140, 280, 280]
 
-async function mmbrs() {
+async function programaKatil() {
   if (kullanici.kullanici) await navigateTo('/hesap')
   else arayuz.hesapAc('kayit')
 }
@@ -103,25 +103,25 @@ function aboneOl() {
       </div>
     </section>
 
-    <!-- MMBRS -->
-    <section class="mmbrs">
-      <BaseImage :src="MMBRS_GORSEL" alt="MMBRS" blok />
+    <!-- Üyelik programı -->
+    <section class="uyelik">
+      <BaseImage :src="UYELIK_GORSEL" alt="Üyelik programı" blok />
 
-      <div class="mmbrs-icerik">
+      <div class="uyelik-icerik">
         <div class="logo">
-          MMBRS
+          ÜYELİK PROGRAMI
           <BaseDot renk="#fff" :boyut="56" />
         </div>
         <p>BENZERSİZ DENEYİMLERE ÖZEL ERİŞİMİN.</p>
-        <button type="button" @click="mmbrs">MMBRS'A KATILIN</button>
+        <button type="button" @click="programaKatil">PROGRAMA KATILIN</button>
       </div>
     </section>
 
-    <!-- Bershka Music -->
+    <!-- Müzik köşesi -->
     <BaseLink class="muzik">
       <div class="muzik-yazi">
-        <span>BERSHKA</span>
-        <span>MUSIC</span>
+        <span>MÜZİK</span>
+        <span>KÖŞESİ</span>
       </div>
 
       <div class="daireler">
@@ -249,17 +249,17 @@ function aboneOl() {
   color: #000;
 }
 
-/* MMBRS */
-.mmbrs {
+/* Üyelik programı */
+.uyelik {
   position: relative;
 }
 
-.mmbrs img {
+.uyelik img {
   width: 100%;
   aspect-ratio: 1895 / 713;
 }
 
-.mmbrs-icerik {
+.uyelik-icerik {
   position: absolute;
   inset: 0;
   display: flex;
@@ -278,15 +278,16 @@ function aboneOl() {
   font-weight: 800;
   letter-spacing: -4px;
   line-height: 1;
+  text-align: center;
 }
 
-.mmbrs-icerik p {
+.uyelik-icerik p {
   margin: 12px 0 28px;
   font-size: 36px;
   font-weight: 700;
 }
 
-.mmbrs-icerik button {
+.uyelik-icerik button {
   height: 60px;
   padding: 0 20px;
   border: none;
@@ -297,7 +298,7 @@ function aboneOl() {
   cursor: pointer;
 }
 
-/* Bershka Music */
+/* Müzik köşesi */
 .muzik {
   display: flex;
   align-items: center;
@@ -455,17 +456,17 @@ function aboneOl() {
     height: 34px;
   }
 
-  .mmbrs-icerik {
+  .uyelik-icerik {
     padding: 0 var(--bosluk-m);
     text-align: center;
   }
 
-  .mmbrs-icerik p {
+  .uyelik-icerik p {
     margin: var(--bosluk-s) 0 var(--bosluk-m);
     font-size: 20px;
   }
 
-  .mmbrs-icerik button {
+  .uyelik-icerik button {
     height: 48px;
   }
 
@@ -519,7 +520,7 @@ function aboneOl() {
   }
 
   /* Geniş görsel mobilde çok alçalıyor; yazılar sığsın diye kare yapılır */
-  .mmbrs img {
+  .uyelik img {
     aspect-ratio: 1;
   }
 

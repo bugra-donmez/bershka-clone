@@ -18,6 +18,16 @@ const { data, pending, error, refresh } = await useAsyncData<SayfaliYanit<ApiUru
   { watch: [q, sayfa] }
 )
 
+// Sonuç varken aralık dışı sayfa istenirse son sayfaya yönlendirilir (geçmişe kayıt eklemeden)
+function sonSayfayaYonlendir() {
+  const d = data.value
+  if (!d || d.toplam === 0 || sayfa.value <= d.toplamSayfa) return
+  const son = d.toplamSayfa > 1 ? d.toplamSayfa : undefined
+  return navigateTo({ path: '/arama', query: { q: q.value, sayfa: son } }, { replace: true })
+}
+watch(data, () => { sonSayfayaYonlendir() })
+await sonSayfayaYonlendir()
+
 // Güncel stok yalnızca tarayıcıda, mount sonrası gelir (useUrunler ile aynı davranış)
 onMounted(() => { katalog.stoklariGetir() })
 const urunler = computed(() => (data.value?.veri ?? []).map(u => katalog.guncelStok(u)))

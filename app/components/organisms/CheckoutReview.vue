@@ -112,9 +112,9 @@ async function siparisOlustur() {
   <div class="ck-adim">
     <BaseHeading>SİPARİŞİNE GÖZ AT</BaseHeading>
 
-    <div class="mmbrs">
+    <div class="uyelik">
       <BaseDot :boyut="16" />
-      MMBRS Bakiyende {{ fiyatYaz(birikecek) }} birikecek
+      Üyelik bakiyende {{ fiyatYaz(birikecek) }} birikecek
     </div>
 
     <section v-if="teslimat" class="blok">
@@ -202,7 +202,7 @@ async function siparisOlustur() {
 </template>
 
 <style scoped>
-.mmbrs {
+.uyelik {
   display: flex;
   align-items: center;
   gap: 10px;

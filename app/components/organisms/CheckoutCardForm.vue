@@ -8,7 +8,7 @@ const { toplam } = useOdemeToplam()
 const tur = computed(() => odeme.odemeTuru as OdemeTuru)
 const baslik = computed(
   () =>
-    ({ kart: 'BANKA/KREDİ KARTI', giftcard: 'GİFTCARD', incard: 'IN CARD', troy: 'TROY' })[tur.value] ?? ''
+    ({ kart: 'BANKA/KREDİ KARTI', giftcard: 'GİFTCARD', incard: 'MAĞAZA KARTI', troy: 'TROY' })[tur.value] ?? ''
 )
 
 // Kart numarası ve CVV sadece bu bileşenin içinde durur, hiçbir yere kaydedilmez
@@ -52,7 +52,7 @@ function devam() {
 
   const no = rakamlar(kartNo.value)
   const marka =
-    tur.value === 'kart' ? markaBul(no) : tur.value === 'troy' ? 'TROY' : tur.value === 'giftcard' ? 'GIFTCARD' : 'IN CARD'
+    tur.value === 'kart' ? markaBul(no) : tur.value === 'troy' ? 'TROY' : tur.value === 'giftcard' ? 'GIFTCARD' : 'MAĞAZA KARTI'
 
   // Sadece marka ve son 4 hane geçici olarak tutulur
   odeme.kartBilgisi = { tur: tur.value, marka, son4: no.slice(-4) }

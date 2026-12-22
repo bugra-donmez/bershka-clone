@@ -113,8 +113,8 @@ async function sifirla() {
   }
 }
 
-function facebook() {
-  hata.value = 'Facebook ile giriş bu projede etkin değil.'
+function sosyalGiris() {
+  hata.value = 'Sosyal hesapla giriş bu projede etkin değil.'
 }
 
 useEscKapat(() => arayuz.hesapKapat())
@@ -151,19 +151,16 @@ useEscKapat(() => arayuz.hesapKapat())
 
         <!-- 1) OTURUM AÇ -->
         <div v-if="arayuz.gorunum === 'giris'" class="icerik">
-          <h2>OTURUM AÇ VEYA BERSHKA MMBRS HESABI OLUŞTUR</h2>
+          <h2>OTURUM AÇ VEYA ÜYELİK PROGRAMI HESABI OLUŞTUR</h2>
 
           <p class="aciklama">
             Online veya mağazadan yapacağın tüm alışverişlerde 2 para iadesi al, ödüller kazan ve özel avantajlardan yararlan.
           </p>
           <p class="aciklama">Hemen katıl ve <b>150,00 TL</b> tutarındaki ilk ödülünü kazan</p>
 
-          <button type="button" class="facebook" @click="facebook">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="12" fill="#1877f2" />
-              <path d="M13.5 19v-6h2l.4-2.5h-2.4V9.2c0-.8.3-1.3 1.4-1.3H16V5.7c-.2 0-1-.1-1.9-.1-2 0-3.3 1.2-3.3 3.4v1.5H9v2.5h1.8v6h2.7z" fill="#fff" />
-            </svg>
-            <span>FACEBOOK İLE DEVAM ET</span>
+          <button type="button" class="sosyal-giris" @click="sosyalGiris">
+            <BaseDot :boyut="22" />
+            <span>SOSYAL HESAPLA DEVAM ET</span>
           </button>
 
           <p class="gizlilik">
@@ -209,7 +206,7 @@ useEscKapat(() => arayuz.hesapKapat())
         <div v-else-if="arayuz.gorunum === 'kayit'" class="icerik">
           <div class="kutu">
             <BaseDot :boyut="22" />
-            <span>BERSHKA MMBRS hesabını oluştur ve 150,00 TL ödül kazan</span>
+            <span>Üyelik programı hesabını oluştur ve 150,00 TL ödül kazan</span>
           </div>
 
           <form novalidate @submit.prevent="hesapOlustur">
@@ -353,7 +350,7 @@ h2.sol {
   text-align: left;
 }
 
-.facebook {
+.sosyal-giris {
   display: flex;
   align-items: center;
   width: 100%;
@@ -366,7 +363,7 @@ h2.sol {
   cursor: pointer;
 }
 
-.facebook span {
+.sosyal-giris > span:last-child {
   flex: 1;
   padding-right: 22px;
   text-align: center;

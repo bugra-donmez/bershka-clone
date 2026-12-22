@@ -35,7 +35,7 @@ useSayfaSeo({
       <div class="kart">
         <div class="kart-ust">
           <div>
-            <b class="logo">MMBRS <BaseDot renk="#fff" :boyut="18" /></b>
+            <b class="logo">ÜYELİK PROGRAMI <BaseDot renk="#fff" :boyut="18" /></b>
             <p class="slogan">KARŞILIĞINI VEREN BİR HESAP</p>
           </div>
           <BaseQr :tohum="kullanici.kullanici?.uid ?? ''" />
@@ -46,7 +46,7 @@ useSayfaSeo({
           <p class="tutar">0,00 TL</p>
           <div class="satir">
             <b>{{ adSoyad }}</b>
-            <span>MMBRS YIL DÖNÜMÜ {{ yilDonumu }}</span>
+            <span>ÜYELİK YIL DÖNÜMÜ {{ yilDonumu }}</span>
           </div>
         </div>
       </div>
@@ -66,7 +66,7 @@ useSayfaSeo({
     </div>
 
     <div class="sss">
-      <h4>MMBRS HAKKINDA AKLINA SORU MU TAKILDI?</h4>
+      <h4>ÜYELİK PROGRAMI HAKKINDA AKLINA SORU MU TAKILDI?</h4>
       <p>Sık sorulan sorularımıza göz at</p>
       <button type="button">SIK SORULAN SORULARA BAK</button>
     </div>

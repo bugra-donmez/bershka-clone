@@ -6,7 +6,7 @@ const odeme = useOdemeStore()
 const yontemler: { tur: OdemeTuru; ad: string }[] = [
   { tur: 'kart', ad: 'BANKA/KREDİ KARTI' },
   { tur: 'giftcard', ad: 'GİFTCARD' },
-  { tur: 'incard', ad: 'IN CARD' },
+  { tur: 'incard', ad: 'MAĞAZA KARTI' },
   { tur: 'troy', ad: 'TROY' }
 ]
 
@@ -40,7 +40,7 @@ function geri() {
           <rect x="1" y="2" width="22" height="14" />
           <path d="M12 2v14M1 9h22" />
         </svg>
-        <BaseBadge v-else variant="cerceveli">{{ y.tur === 'incard' ? 'ITX' : 'troy' }}</BaseBadge>
+        <BaseBadge v-else variant="cerceveli">{{ y.tur === 'incard' ? 'KART' : 'troy' }}</BaseBadge>
       </button>
     </div>
 

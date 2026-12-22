@@ -64,7 +64,7 @@ useSayfaSeo({
       <footer>
         <div class="linkler">
           <BaseLink>SATIN ALMA ŞARTLARI VE KOŞULLARI</BaseLink>
-          <BaseLink>#BERSHKASTYLE ŞARTLAR VE KOŞULLARI</BaseLink>
+          <BaseLink>#KOMBİNİM ŞARTLAR VE KOŞULLARI</BaseLink>
           <BaseLink>GİZLİLİK POLİTİKASI</BaseLink>
           <BaseLink>ÇEREZLER POLİTİKASI</BaseLink>
         </div>

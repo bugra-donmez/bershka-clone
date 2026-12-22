@@ -31,8 +31,8 @@ const o = (ad: string, slug?: string, kirmizi = false): MenuOge => ({
 export const KADIN_MENU: MenuIcerik = {
   vurgular: [
     o('YENİ'),
-    o('GECE SEÇKİSİ', 'party-series'),
-    o('SAHNE STİLİ', 'olivia-rodrigo'),
+    o('GECE SEÇKİSİ'),
+    o('SAHNE STİLİ'),
     o('ÖZEL FİYATLAR', undefined, true)
   ],
   kategoriGruplari: [
@@ -51,25 +51,25 @@ export const KADIN_MENU: MenuIcerik = {
       o('CAPRİS VE ŞORT'),
       o('ETEK'),
       o('TOTAL LOOK'),
-      o('GENÇ SEÇKİ', 'bsk-teen')
+      o('GENÇ SEÇKİ')
     ],
     [o('AYAKKABI'), o('ÇANTA VE CÜZDAN'), o('ATKILAR VE BERE'), o('AKSESUAR')]
   ],
   onerilenler: [
     o('ÇOK SATANLAR'),
     o('ÖRGÜ GİYİM'),
-    o('AKTİF GİYİM', 'bershka-active'),
-    o('RETRO SEÇKİ', 'juicy-couture-x-bershka'),
-    o('ÖZEL SEÇKİ', 'collaborations'),
-    o('KOMBİN FIRSATI %', 'combo-wins')
+    o('AKTİF GİYİM'),
+    o('RETRO SEÇKİ'),
+    o('ÖZEL SEÇKİ'),
+    o('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
-  ozelProjeler: [o('MÜZİK KÖŞESİ', 'bershka-music')]
+  ozelProjeler: [o('MÜZİK KÖŞESİ')]
 }
 
 export const ERKEK_MENU: MenuIcerik = {
   vurgular: [
     o('YENİ'),
-    o('HAFTA SONU SEÇKİSİ', 'mw-koleksiyonu'),
+    o('HAFTA SONU SEÇKİSİ'),
     o('ÖZEL FİYATLAR', undefined, true)
   ],
   kategoriGruplari: [
@@ -90,13 +90,13 @@ export const ERKEK_MENU: MenuIcerik = {
     [o('AYAKKABI'), o('AKSESUAR')]
   ],
   onerilenler: [
-    o('ÖZEL SEÇKİ', 'collaborations'),
+    o('ÖZEL SEÇKİ'),
     o('ÇOK SATANLAR'),
-    o('KOMBİN FIRSATI %', 'combo-wins'),
-    o('SINIRLI SERİ', 'out-of-core'),
-    o('EDİTÖRÜN SEÇİMİ', 'curated-by')
+    o('KOMBİN FIRSATI %', 'kombin-firsati'),
+    o('SINIRLI SERİ'),
+    o('EDİTÖRÜN SEÇİMİ')
   ],
-  ozelProjeler: [o('MÜZİK KÖŞESİ', 'bershka-music')]
+  ozelProjeler: [o('MÜZİK KÖŞESİ')]
 }
 
 // Ana sayfadaki büyük kategori görselleri.

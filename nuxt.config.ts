@@ -9,15 +9,7 @@ app: {
   pageTransition: { name: 'sayfa', mode: 'out-in' },
   head: {
     // Her sayfanın başlığı "<sayfa> | Bershka Klonu" olur
-    titleTemplate: '%s | Bershka Klonu',
-    link: [
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap'
-      }
-    ]
+    titleTemplate: '%s | Bershka Klonu'
   }
 },
   modules: ['@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt'],

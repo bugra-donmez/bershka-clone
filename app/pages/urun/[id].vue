@@ -580,9 +580,9 @@ useSayfaSeo({
       <!-- Boylar hakkında yardım -->
       <div v-else-if="bilgiPaneli === 'boy'" class="metin">
         <p class="vurgu">Ürünün bacak uzunluğuna göre boy seçenekleri var.</p>
-        <p><b>PETİTE:</b> Daha kısa boylu olanlar için kısaltılmış kesim.</p>
-        <p><b>REGULAR:</b> Standart boy.</p>
-        <p><b>TALL:</b> Daha uzun boylu olanlar için uzatılmış kesim.</p>
+        <p><b>KISA:</b> Daha kısa boylu olanlar için kısaltılmış kesim.</p>
+        <p><b>NORMAL:</b> Standart boy.</p>
+        <p><b>UZUN:</b> Daha uzun boylu olanlar için uzatılmış kesim.</p>
         <p class="soluk">Bu açıklama projede örnek metindir.</p>
       </div>
     </SidePanel>

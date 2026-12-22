@@ -37,7 +37,7 @@ useSayfaSeo({
 <template>
   <div>
     <div class="ozet">
-      <p>MMBRS BAKİYESİ</p>
+      <p>ÜYELİK BAKİYESİ</p>
       <div>
         <b>0,00 TL</b>
         <span>{{ fiyatYaz(bekleyenToplam) }}<small>BEKLEYEN</small></span>
@@ -67,7 +67,7 @@ useSayfaSeo({
     <p class="bos">Henüz hesap hareketin yok.</p>
 
     <div class="sss">
-      <h4>MMBRS HAKKINDA AKLINA SORU MU TAKILDI?</h4>
+      <h4>ÜYELİK PROGRAMI HAKKINDA AKLINA SORU MU TAKILDI?</h4>
       <p>Sık sorulan sorularımıza göz at</p>
       <button type="button">SIK SORULAN SORULARA BAK</button>
     </div>

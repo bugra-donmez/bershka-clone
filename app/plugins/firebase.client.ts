@@ -35,6 +35,7 @@ export default defineNuxtPlugin(() => {
     useAdresStore().sifirla()
     useSiparisStore().sifirla()
     useProfilStore().sifirla()
+    useYorumStore().sifirla()
   }
 })
 

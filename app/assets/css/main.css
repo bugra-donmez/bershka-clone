@@ -25,7 +25,7 @@
   --renk-perde-55: rgba(0, 0, 0, 0.55);
   --renk-serit-zemin: #f3f3f5;
   --renk-bilgi-zemin: #f0f3f7;
-  --renk-onay: #0e7a45;
+  --renk-onay: var(--renk-yesil);
 
   /* Yazı: yalnızca sistem yazı tipleri (yazı tipi dosyası yok) */
   --font-ana: 'Helvetica Neue', Helvetica, Arial, sans-serif;

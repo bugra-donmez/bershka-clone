@@ -35,7 +35,7 @@ const KADIN_ALT = ['jean', 'pantolon', 'capris-ve-sort', 'etek']
 export const ALT_SEKMELER: Record<string, AltSekme[]> = {
   // ---------------- ERKEK ----------------
   'erkek/yeni': [
-    t('SPİDER-MAN', 'spider-man'),
+    t('ÇİZGİ SEÇKİSİ', 'cizgi-seckisi'),
     t('T-SHİRT VE POLO YAKA T-SHİRT', 'tisort', { kategoriler: ['tisort'] }),
     t('PANTOLON VE JEAN', 'pantolon-ve-jean', { kategoriler: ['pantolon', 'jean'] }),
     t('SWEATSHİRT - KAZAK', 'sweatshirt-kazak', { kategoriler: ['sweatshirt', 'triko'] }),
@@ -71,7 +71,7 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
   ],
 
   'erkek/jean': [
-    t('REGULAR & TALL', 'regular-tall'),
+    t('STANDART VE UZUN BOY', 'standart-uzun-boy'),
     t('BAGGY', 'baggy'),
     t('SÜPER BAGGY', 'super-baggy'),
     t('PALAZZO', 'palazzo'),
@@ -80,13 +80,13 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
   ],
 
   'erkek/pantolon': [
-    t('REGULAR & TALL', 'regular-tall'),
+    t('STANDART VE UZUN BOY', 'standart-uzun-boy'),
     t('BAGGY', 'baggy'),
     t('SWEATPANTS', 'sweatpants'),
     t('TAİLORİNG', 'tailoring'),
     t('JOGGER', 'jogger'),
     t('JEAN', 'jean-pantolon', { kategoriler: ['jean'] }),
-    t('COMBO WINS %', 'combo-wins')
+    t('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
 
   'erkek/triko': [t('KAZAK', 'kazak'), t('HIRKA', 'hirka'), t('BASKILI', 'baskili')],
@@ -96,7 +96,7 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('KAPÜŞONLU', 'kapusonlu'),
     t('BASİC', 'basic'),
     t('BASKILI', 'baskili'),
-    t('COMBO WINS %', 'combo-wins')
+    t('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
 
   'erkek/tisort': [
@@ -106,15 +106,15 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('PRİNTED', 'printed'),
     t('KOLSUZ', 'kolsuz'),
     t('DÜĞMELİ YAKA', 'dugmeli-yaka'),
-    t('COLLABORATIONS®', 'collaborations'),
+    t('ÖZEL SEÇKİ', 'ozel-secki'),
     t('POLO YAKA T-SHİRT', 'polo-yaka-t-shirt'),
-    t('COMBO WINS %', 'combo-wins')
+    t('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
 
   'erkek/twin-sets': [
     t('ÜST GİYİM', 'ust-giyim'),
     t('ALT GİYİM', 'alt-giyim'),
-    t('COMBO WİNS', 'combo-wins')
+    t('KOMBİN FIRSATI', 'kombin-firsati')
   ],
 
   'erkek/sort': [
@@ -122,7 +122,7 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('JOGGİNG', 'jogging'),
     t('SKATER', 'skater'),
     t('JEAN ŞORT', 'jean-sort'),
-    t('COMBO WINS %', 'combo-wins')
+    t('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
 
   'erkek/ayakkabi': [
@@ -147,12 +147,12 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('FULAR VE KRAVAT', 'fular-ve-kravat')
   ],
 
-  'erkek/collaborations': [
-    t('SPİDER-MAN', 'spider-man'),
-    t('GHOST RİDER', 'ghost-rider'),
-    t('CURATED BY', 'curated-by'),
-    t('ARIES X BERSHKA', 'aries-x-bershka'),
-    t('ZOO YORK', 'zoo-york')
+  'erkek/ozel-secki': [
+    t('ÇİZGİ SEÇKİSİ', 'cizgi-seckisi'),
+    t('GECE SÜRÜŞÜ', 'gece-surusu'),
+    t('EDİTÖRÜN SEÇİMİ', 'editorun-secimi'),
+    t('SOKAK SEÇKİSİ', 'sokak-seckisi'),
+    t('KAYKAY SEÇKİSİ', 'kaykay-seckisi')
   ],
 
   'erkek/cok-satanlar': [
@@ -164,18 +164,18 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('AKSESUAR', 'aksesuar', { kategoriler: ['aksesuar'] })
   ],
 
-  'erkek/curated-by': [
-    t('DIEGO FLORES', 'diego-flores'),
-    t('NATHAN WALKER', 'nathan-walker'),
-    t('RAFAELA MASCARO', 'rafaela-mascaro'),
-    t('JUN IONEDA', 'jun-ioneda')
+  'erkek/editorun-secimi': [
+    t('SEÇKİ 1', 'secki-1'),
+    t('SEÇKİ 2', 'secki-2'),
+    t('SEÇKİ 3', 'secki-3'),
+    t('SEÇKİ 4', 'secki-4')
   ],
 
   // ---------------- KADIN ----------------
   'kadin/yeni': [
-    t('PARTY SERİES', 'party-series'),
-    t('JUICY COUTURE X BERSHKA', 'juicy-couture-x-bershka'),
-    t('BERSHKA ACTIVE', 'bershka-active'),
+    t('GECE SEÇKİSİ', 'gece-seckisi'),
+    t('RETRO SEÇKİ', 'retro-secki'),
+    t('AKTİF GİYİM', 'aktif-giyim'),
     t('CEKETLER VE KABANLAR', 'ceketler-ve-kabanlar', { kategoriler: ['ceket', 'mont', 'suni-kurk'] }),
     t('KOT PANTOLON VE PANTOLON', 'kot-pantolon-ve-pantolon', { kategoriler: ['jean', 'pantolon'] }),
     t('KAZAKLAR VE SWEATSHİRTLER', 'kazaklar-ve-sweatshirtler', { kategoriler: ['kazak-hirka', 'sweatshirt'] }),
@@ -185,7 +185,7 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('ÇANTA - AKSESUAR', 'canta-aksesuar', { kategoriler: ['canta-ve-cuzdan', 'aksesuar'] })
   ],
 
-  'kadin/party-series': [t('LOOKBOOK', 'lookbook'), t('CAMPAIGN', 'campaign')],
+  'kadin/gece-seckisi': [t('LOOKBOOK', 'lookbook'), t('CAMPAIGN', 'campaign')],
 
   'kadin/ozel-fiyatlar': [
     t('TOP', 'top', { kategoriler: KADIN_UST }),
@@ -207,14 +207,14 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
   'kadin/mont': [t('TRENÇKOT', 'trenckot'), t('KABAN', 'kaban')],
 
   'kadin/pantolon': [
-    t('PETİTE & TALL', 'petite-tall'),
+    t('KISA VE UZUN BOY', 'kisa-uzun-boy'),
     t('JOGGERS', 'joggers'),
     t('ÖZEL DİKİM', 'ozel-dikim'),
     t('KETEN ETKİSİ', 'keten-etkisi'),
     t('ŞALVAR | BARREL', 'salvar-barrel'),
     t('KAPRİ', 'kapri'),
     t('JEAN', 'jean-pantolon', { kategoriler: ['jean'] }),
-    t('COMBO WINS %', 'combo-wins')
+    t('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
 
   'kadin/jean': [
@@ -227,7 +227,7 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('LOW WAİST', 'low-waist'),
     t('MİD WAİST', 'mid-waist'),
     t('YÜKSEK BEL', 'yuksek-bel'),
-    t('PETİTE & TALL', 'petite-tall')
+    t('KISA VE UZUN BOY', 'kisa-uzun-boy')
   ],
 
   'kadin/kazak-hirka': [
@@ -242,8 +242,8 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('KAPÜŞONLU', 'kapusonlu'),
     t('FERMUARLI', 'fermuarli'),
     t('BASKILI', 'baskili'),
-    t('COLLABORATIONS®', 'collaborations'),
-    t('COMBO WINS %', 'combo-wins')
+    t('ÖZEL SEÇKİ', 'ozel-secki'),
+    t('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
 
   'kadin/tisort': [
@@ -253,7 +253,7 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('ÇİZGİLİ', 'cizgili'),
     t('BASKILI', 'baskili'),
     t('MÜZİK & LİSANSLAR', 'muzik-lisanslar'),
-    t('COMBO WINS %', 'combo-wins')
+    t('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
 
   'kadin/top-ve-body': [
@@ -263,7 +263,7 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('ABİYE', 'abiye'),
     t('UZUN KOLLU', 'uzun-kollu'),
     t('KISA KOLLU', 'kisa-kollu'),
-    t('COMBO WINS %', 'combo-wins')
+    t('KOMBİN FIRSATI %', 'kombin-firsati')
   ],
 
   'kadin/elbise-ve-tulum': [
@@ -282,7 +282,7 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('DENİM', 'denim')
   ],
 
-  'kadin/bsk-teen': [
+  'kadin/genc-secki': [
     t('PANTOLON VE JEAN', 'pantolon-ve-jean'),
     t('T-SHİRT VE SWEATSHİRT', 'tisort-ve-sweatshirt'),
     t('CEKET', 'ceket'),
@@ -332,17 +332,17 @@ export const ALT_SEKMELER: Record<string, AltSekme[]> = {
     t('ÇANTA - AKSESUAR', 'canta-aksesuar', { kategoriler: ['canta-ve-cuzdan', 'aksesuar'] })
   ],
 
-  'kadin/bershka-active': [t('THE COLLECTION', 'the-collection')],
+  'kadin/aktif-giyim': [t('THE COLLECTION', 'the-collection')],
 
-  'kadin/juicy-couture-x-bershka': [t('KOLEKSİYON', 'koleksiyon'), t('JUICY TV', 'juicy-tv')],
+  'kadin/retro-secki': [t('KOLEKSİYON', 'koleksiyon'), t('RETRO VİDEO', 'retro-video')],
 
-  'kadin/collaborations': [
-    t('JUICY COUTURE X BERSHKA', 'juicy-couture-x-bershka'),
+  'kadin/ozel-secki': [
+    t('RETRO SEÇKİ', 'retro-secki'),
     t('MUSİC', 'music'),
     t('CARTOONS', 'cartoons'),
-    t('SPİDER-MAN', 'spider-man'),
-    t('ED HARDY X BERSHKA', 'ed-hardy-x-bershka'),
-    t('ARIES X BERSHKA', 'aries-x-bershka')
+    t('ÇİZGİ SEÇKİSİ', 'cizgi-seckisi'),
+    t('DESEN SEÇKİSİ', 'desen-seckisi'),
+    t('SOKAK SEÇKİSİ', 'sokak-seckisi')
   ]
 }
 

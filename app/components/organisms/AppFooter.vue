@@ -35,7 +35,7 @@ const yardim = [
   'HEDİYE KARTI',
   'MAĞAZA FİŞİ ARA',
   'MİSAFİR OLARAK SATIN ALIN',
-  'BERSHKA MMBRS',
+  'ÜYELİK PROGRAMI',
   'MAĞAZADA WİFİ BAĞLANTISI',
   'KULLANICI KAYDIMI SİL'
 ]
@@ -56,13 +56,13 @@ const sosyal = ['IG', 'FB', 'X', 'TT', 'SC', 'YT', 'PN', 'SP']
 
 const yasal = [
   'SATIN ALMA ŞARTLARI VE KOŞULLARI',
-  '#BERSHKASTYLE ŞARTLAR VE KOŞULLARI',
+  '#KOMBİNİM ŞARTLAR VE KOŞULLARI',
   'GİZLİLİK POLİTİKASI',
   'ÇEREZLER POLİTİKASI',
   'RESMİ ŞİRKET DATALARI',
   'ÇEREZ AYARLARI',
   'SİTE HARİTASI',
-  'INDİTEX GROUP MODERN SLAVERY AND HUMAN TRAFFICKING İN SUPPLY CHAIN STATEMENT 2025',
+  'TEDARİK ZİNCİRİ ŞEFFAFLIK BEYANI 2025',
   'YAPAY ZEKA KULLANIMI'
 ]
 </script>
@@ -73,11 +73,11 @@ const yasal = [
       <div class="yardim-kutu">
         <h3>YARDIMA İHTİYACIN VAR MI?</h3>
 
-        <BaseLink class="whatsapp">
+        <BaseLink class="mesaj">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.8-1z" />
           </svg>
-          WHATSAPP
+          MESAJLA DESTEK
         </BaseLink>
 
         <div class="iletisim">
@@ -113,7 +113,7 @@ const yasal = [
       </div>
 
       <div class="kolon">
-        <h3>WE ARE BERSHKA</h3>
+        <h3>BİZ KİMİZ</h3>
         <template v-for="b in biz" :key="b">
           <NuxtLink v-if="sayfaYollari[b]" :to="sayfaYollari[b]">{{ b }}</NuxtLink>
           <BaseLink v-else>{{ b }}</BaseLink>
@@ -190,7 +190,7 @@ h3 {
   padding-right: 20px;
 }
 
-.whatsapp {
+.mesaj {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -344,7 +344,7 @@ h3 {
     line-height: 44px;
   }
 
-  .whatsapp {
+  .mesaj {
     min-height: 44px;
   }
 

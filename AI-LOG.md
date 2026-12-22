@@ -238,3 +238,9 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: `main.css`'e menü, perde, şerit, bilgi kutusu ve onay rengi değişkenleri. `MenuPanel`, `CartTabs`, `RecommendStrip`, `sepet.vue`, `urun/[id].vue` stilleri. Menü adları (`utils/menu.ts`, `MenuPanel`, header'daki SEÇKİLER) ve sepet metinleri uydurma Türkçe metinlerle değişti; slug'lar aynı. Yeni bileşen yok (17 atom, 26 molekül, 42 organizma). CLAUDE.md ve README güncellendi.
 - Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Giriş 35: Faz C1, telifli ad temizliği ve küçük düzeltmeler (GEREKSINIMLER.md K7, K9, R3, P3, T11, AD1-AD6; erişilebilirlik: bölüm 11 bonus)
+- İstek: program/koleksiyon, marka, kişi ve karakter adları ile kullanılmayan Google Fonts bağlantısı kaldırılsın; site adı kalsın; çıkışta yorum store'u sıfırlansın; ikon düğmeleri taransın; `/arama` aralık dışı sayfa düzeltilsin; onay yeşili `#00875f` olsun.
+- Yapılan: `utils/menu.ts` ve `utils/alt-sekmeler.ts` etiket ve slug'ları; ana sayfadaki üyelik ve müzik bölümleri; footer, hesap, bakiye, ödeme ve ürün sayfasındaki adlar; sosyal giriş düğmesindeki marka adı ve logosu nötr metin ve `BaseDot` ile değişti. `nuxt.config.ts`'ten font bağlantıları kaldırıldı. `firebase.client.ts`'e `useYorumStore().sifirla()`. `arama.vue` son sayfaya `replace` ile yönlendiriyor. `--renk-onay` artık `--renk-yesil`'e bağlı. İkon düğmesi taramasında eksik `aria-label` bulunmadı. `server-api/` içinde gerçek ad bulunmadı. README, CLAUDE.md güncellendi.
+- Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; değişiklikler tarayıcıda denenmedi.
+- Elle düzeltme: 

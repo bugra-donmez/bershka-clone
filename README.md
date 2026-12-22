@@ -6,7 +6,15 @@ Bershka e-ticaret sitesinin ders projesi olarak hazırlanmış bir klonu. Ürün
 
 Bilgilendirme sayfaları (`/hakkimizda`, `/sss`, `/iletisim`, `/gizlilik`, `/iade-kosullari`, `/kullanim-kosullari`) örnek metindir; her birinde "Örnek metin, ders projesi" notu bulunur. İletişim formu doğrulama yapar ama hiçbir yere göndermez; `destek@ornek.example` uydurma bir adrestir.
 
-Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grubu ile hiçbir bağlantısı, onayı ya da ortaklığı yoktur. Bershka adı, logosu ve tasarımı ile ürün, marka ve karakter adları ilgili hak sahiplerine aittir. Projede orijinal fotoğraf, video, logo ya da site kodu kullanılmamıştır. Görseller örnek (placeholder) görsellerdir. Proje ticari amaçla kullanılamaz ve yayınlanamaz.
+Bu proje yalnızca eğitim amaçlı bir ders ödevidir. Bershka ile Inditex Grubu ile hiçbir bağlantısı, onayı ya da ortaklığı yoktur. Bershka adı ve tasarımı ilgili hak sahiplerine aittir. Projede orijinal fotoğraf, video, logo ya da site kodu kullanılmamıştır. Proje ticari amaçla kullanılamaz ve yayınlanamaz.
+
+## Telifli içerik
+
+- Site adı ve logo yazısı ("BERSHKA") projenin konusu olduğu için düz metin olarak kullanılır.
+- Program, koleksiyon, marka, kişi ve karakter adları nötr, uydurma Türkçe adlarla değiştirildi; bunlardan türeyen adres yolları da yenilendi. Ürün, marka ve yorum verisi uydurmadır.
+- Görseller telifsiz kaynaktandır (placehold.co yer tutucuları).
+- Dış yazı tipi yüklenmez; sistem yazı tipi kullanılır.
+- Ödeme adımındaki kart ağı adları (VISA, MASTERCARD, TROY) kart türünü göstermek için kalmıştır.
 
 ## Yığın
 
@@ -122,7 +130,7 @@ Faz G2: menü paneli, sepet ve ürün sayfasının bilgi kartı masaüstünde (�
 | Öneri şeridi (sepet) | açık gri zemin, 4 sütun |
 | Ürün bilgi kartı | 476px, sağ 34px, alt 38px, ad ve fiyat 16px, renk karesi 28px, düğme 40px |
 
-Menüdeki marka, kişi ve koleksiyon adları uydurma Türkçe adlarla değiştirildi; bağlantı yolları (slug) aynı kaldı.
+Menüdeki marka, kişi ve koleksiyon adları uydurma Türkçe adlarla değiştirildi; bağlantı yolları Faz C1'de yeni adlara göre güncellendi (bkz. "Telifli içerik").
 
 ## Sayfa render stratejisi
 
