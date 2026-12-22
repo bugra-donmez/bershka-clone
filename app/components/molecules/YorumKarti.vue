@@ -82,4 +82,16 @@ h3 {
   gap: var(--bosluk-m);
   margin-top: var(--bosluk-12);
 }
+
+@media (max-width: 1023px) {
+  h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .islemler {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
 </style>

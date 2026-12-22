@@ -55,6 +55,17 @@ header button {
   padding: 22px 16px 32px;
 }
 
+@media (max-width: 1023px) {
+  header button {
+    right: var(--bosluk-s);
+    min-width: 44px;
+  }
+
+  .govde {
+    overflow-wrap: anywhere;
+  }
+}
+
 .yan-enter-active,
 .yan-leave-active {
   transition: opacity 0.25s;

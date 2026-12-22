@@ -96,4 +96,23 @@ h3 {
   align-items: center;
   gap: var(--bosluk-l);
 }
+
+@media (max-width: 1023px) {
+  .yorum-formu {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .yorum-formu :deep(input) {
+    min-height: 44px;
+  }
+
+  .islemler {
+    flex-wrap: wrap;
+  }
+
+  .islemler .base-button {
+    min-height: 44px;
+  }
+}
 </style>

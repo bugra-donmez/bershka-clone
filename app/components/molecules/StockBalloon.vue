@@ -61,4 +61,31 @@ button {
   color: #000;
   cursor: pointer;
 }
+
+@media (max-width: 1023px) {
+  .balon {
+    left: 0;
+    right: 0;
+    width: min(268px, 100%);
+    margin: 0 auto;
+    transform: none;
+  }
+
+  /* Balon düğmeye hizalı olmadığı için ok gizlenir */
+  .balon::before {
+    display: none;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+
+  .butonlar {
+    flex-wrap: wrap;
+  }
+
+  button {
+    min-height: 44px;
+  }
+}
 </style>

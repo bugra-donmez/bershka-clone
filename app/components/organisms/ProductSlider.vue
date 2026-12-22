@@ -87,4 +87,31 @@ h2 {
   flex: 0 0 calc((100% - 48px) / 4);
   scroll-snap-align: start;
 }
+
+@media (max-width: 1023px) {
+  .ust {
+    gap: var(--bosluk-m);
+  }
+
+  .oklar button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .serit {
+    gap: var(--bosluk-s);
+    overscroll-behavior-x: contain;
+  }
+
+  .slide {
+    flex-basis: 30%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .slide {
+    flex-basis: 44%;
+  }
+}
 </style>

@@ -88,4 +88,11 @@ function tus(e: KeyboardEvent) {
 .mesaj {
   margin: var(--bosluk-4) 0 0;
 }
+
+@media (max-width: 1023px) {
+  .yildiz {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 </style>

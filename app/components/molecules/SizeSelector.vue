@@ -70,4 +70,25 @@ const emit = defineEmits<{ sec: [string]; tukenTikla: [string] }>()
 .beden.tukendi {
   color: var(--renk-pasif-acik);
 }
+
+@media (max-width: 1023px) {
+  /* Stok balonu düğmeye değil satırın tamamına göre yerleşir: kenarda taşmaz */
+  .size-selector {
+    position: relative;
+  }
+
+  .oge {
+    position: static;
+  }
+
+  .beden {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .beden.tukendi {
+    color: var(--renk-soluk);
+  }
+}
 </style>

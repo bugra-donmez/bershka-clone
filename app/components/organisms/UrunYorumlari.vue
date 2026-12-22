@@ -290,4 +290,27 @@ h2 {
 .sayfalama {
   margin-top: var(--bosluk-l);
 }
+
+@media (max-width: 1023px) {
+  .yorumlar {
+    padding-top: var(--bosluk-xl);
+    padding-bottom: var(--bosluk-xl);
+  }
+
+  .giris-baglantisi {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .yazma .base-button,
+  .firestore-hata .base-button,
+  .liste :deep(.islemler .base-button) {
+    min-height: 44px;
+  }
+
+  .siralama :deep(select) {
+    min-height: 44px;
+  }
+}
 </style>

@@ -389,4 +389,133 @@ function aboneOl() {
 .hata {
   margin: 14px 0 0;
 }
+
+/* ---- Mobil + tablet (tablette ızgaralar 4 sütun kalır) ---- */
+@media (max-width: 1023px) {
+  .kart span {
+    padding: var(--bosluk-6) var(--bosluk-s) var(--bosluk-12);
+    font-size: var(--yazi-16);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .ozel .kutu {
+    bottom: var(--bosluk-12);
+    font-size: 24px;
+  }
+
+  .stil h2 {
+    padding: var(--bosluk-m);
+    font-size: 24px;
+  }
+
+  .stil-kart span {
+    bottom: var(--bosluk-10);
+    left: var(--bosluk-10);
+    font-size: var(--yazi-16);
+  }
+
+  .stil-alt {
+    padding: var(--bosluk-l) var(--bosluk-m) var(--bosluk-xl);
+  }
+
+  .logo {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .logo svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .mmbrs-icerik {
+    padding: 0 var(--bosluk-m);
+    text-align: center;
+  }
+
+  .mmbrs-icerik p {
+    margin: var(--bosluk-s) 0 var(--bosluk-m);
+    font-size: 20px;
+  }
+
+  .mmbrs-icerik button {
+    height: 48px;
+  }
+
+  .muzik {
+    height: auto;
+    gap: var(--bosluk-m);
+    padding: var(--bosluk-xl) var(--bosluk-m);
+  }
+
+  .muzik-yazi {
+    font-size: 96px;
+    letter-spacing: -4px;
+  }
+
+  /* Süs daireleri dar ekranda yer kaplamasın */
+  .daireler {
+    display: none;
+  }
+
+  .muzik-sag {
+    font-size: 40px;
+  }
+
+  .bulten {
+    padding: var(--bosluk-xl) var(--bosluk-m) 56px;
+  }
+
+  .bulten h2 {
+    font-size: 32px;
+  }
+
+  .bulten .alt {
+    margin-bottom: var(--bosluk-l);
+    font-size: var(--yazi-normal);
+  }
+
+  .bulten form {
+    width: 100%;
+  }
+
+  .bulten form input {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 767px) {
+  .vitrin,
+  .stil-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Geniş görsel mobilde çok alçalıyor; yazılar sığsın diye kare yapılır */
+  .mmbrs img {
+    aspect-ratio: 1;
+  }
+
+  .muzik {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .muzik-yazi {
+    font-size: 56px;
+    letter-spacing: -2px;
+  }
+
+  .muzik-sag {
+    align-items: flex-start;
+    margin-left: 0;
+    font-size: 24px;
+    letter-spacing: -1px;
+  }
+
+  .bulten h2 {
+    font-size: 24px;
+  }
+}
 </style>

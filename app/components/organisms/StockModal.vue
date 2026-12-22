@@ -169,4 +169,50 @@ h3 {
 .modal-leave-to {
   opacity: 0;
 }
+
+@media (max-width: 1023px) {
+  .kutu {
+    max-height: calc(100% - 32px);
+    padding: 56px var(--bosluk-l) var(--bosluk-l);
+    overflow-y: auto;
+  }
+
+  .kapat {
+    top: var(--bosluk-s);
+    right: var(--bosluk-s);
+    width: 44px;
+    height: 44px;
+  }
+
+  .yuvarlak {
+    width: 44px;
+    height: 44px;
+  }
+
+  .alan input {
+    height: 44px;
+  }
+
+  .alan svg {
+    top: 13px;
+  }
+}
+
+/* Mobil: tam ekran, kendi içinde kaydırılır */
+@media (max-width: 767px) {
+  .kutu {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding: 56px var(--bosluk-m) var(--bosluk-l);
+  }
+
+  .konum-baslik {
+    margin-top: var(--bosluk-xl);
+  }
+
+  .stok {
+    margin-top: var(--bosluk-l);
+  }
+}
 </style>

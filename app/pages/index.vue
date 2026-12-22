@@ -200,4 +200,61 @@ useSayfaSeo({
 .hata {
   margin: 12px 0 0;
 }
+
+@media (max-width: 1023px) {
+  .kategori span {
+    font-size: var(--yazi-normal);
+    overflow-wrap: anywhere;
+  }
+
+  .etiket {
+    bottom: var(--bosluk-m);
+    font-size: 22px;
+  }
+
+  .koyu {
+    padding: var(--bosluk-l) var(--bosluk-m);
+  }
+
+  .koyu :deep(h2) {
+    font-size: 22px;
+  }
+
+  .koyu-buton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: var(--bosluk-l);
+  }
+
+  .bulten {
+    padding: 48px var(--bosluk-m);
+  }
+
+  .bulten h2 {
+    font-size: 24px;
+  }
+
+  .bulten p {
+    font-size: var(--yazi-normal);
+  }
+
+  .bulten form input,
+  .bulten form button {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .kategoriler {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .kategoriler {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 </style>

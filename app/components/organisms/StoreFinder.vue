@@ -176,4 +176,52 @@ li button:hover {
 .modal-leave-to {
   opacity: 0;
 }
+
+@media (max-width: 1023px) {
+  .kutu {
+    max-height: calc(100% - 32px);
+    padding: 56px var(--bosluk-l) var(--bosluk-l);
+    overflow-y: auto;
+  }
+
+  .kapat {
+    top: var(--bosluk-s);
+    right: var(--bosluk-s);
+    width: 44px;
+    height: 44px;
+  }
+
+  .arama input {
+    min-width: 0;
+    height: 44px;
+  }
+
+  .arama button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 72px;
+    min-height: 44px;
+  }
+
+  li button {
+    min-height: 44px;
+  }
+}
+
+/* Mobil: tam ekran, harita üstte, sonuçlar altta */
+@media (max-width: 767px) {
+  .kutu {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding: 56px var(--bosluk-m) var(--bosluk-l);
+  }
+
+  .govde {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 160px auto;
+    gap: var(--bosluk-l);
+    min-height: 0;
+  }
+}
 </style>

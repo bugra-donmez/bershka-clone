@@ -163,4 +163,36 @@ video {
   color: #000;
   cursor: pointer;
 }
+
+@media (max-width: 1023px) {
+  .kutu {
+    width: 100%;
+  }
+
+  .baslik {
+    bottom: var(--bosluk-12);
+  }
+
+  .yeni {
+    font-size: 28px;
+  }
+
+  .cubuk {
+    margin-top: var(--bosluk-10);
+  }
+
+  /* Ortadaki başlıkla çakışmasın diye düğmeler sağ üste alınır */
+  .kontrol {
+    top: var(--bosluk-s);
+    right: var(--bosluk-s);
+    bottom: auto;
+    left: auto;
+    gap: var(--bosluk-s);
+  }
+
+  .kontrol button {
+    width: 44px;
+    height: 44px;
+  }
+}
 </style>

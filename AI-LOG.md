@@ -213,3 +213,10 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: `main.css`'e tek `.kart-izgarasi` sınıfı; `KategoriSayfasi`, `UrunIzgarasi`, `RecommendStrip`, `urunler`, `favoriler`, `markalar`, `kampanyalar` bunu kullanıyor. `ProductCard`'da dokunmatik/küçük ekran 44px hedefler ve beden listesi düzeni. Yeni `MobilFiltrePaneli` organizması; `FilterSidebar`'a `gomulu` prop'u; `arayuz` store'una `filtrePaneliAcik`; `BaseBadge`'e `sayac` varyantı. `SayfalamaKontrol`, `DurumKutusu`, `MarkaKarti`, `KampanyaKarti`, `arama`, `marka/[slug]` için küçük ekran kuralları. CLAUDE.md ve README güncellendi (42 organizma).
 - Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim, panel ve 320px taşma tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Giriş 31: Faz R2b, ürün sayfası, ana sayfalar ve kampanya sütunları responsive (GEREKSINIMLER.md K3, K4, K5, S14, P1, P4, P6, P31, R4, T11, AD1-AD6)
+- İstek: `/urun/[id]`, `/`, `/kadin`, `/erkek` mobil ve tablette çalışsın; `/kampanyalar` mobilde 1, tablette 2 sütun; masaüstü değişmez; düzen yalnızca CSS ile.
+- Yapılan: Yalnızca `<style scoped>` eklemeleri (şablon ve script değişmedi, yeni bileşen yok). Ürün sayfasında tek sütun, yatay galeri, 44px hedefler, yatay öneri şeridi. `SizeSelector`/`StockBalloon` balonu satıra göre yerleşiyor. `SidePanel`, `StockModal`, `StoreFinder`, yorum bileşenleri, `HeroBanner`, `ProductSlider`, `CinsiyetAnaSayfa`, `index`, `kampanyalar` için küçük ekran kuralları. CLAUDE.md ve README güncellendi.
+- Not: `HeroBanner` `/videolar/banner.mp4` yolunu kullanıyor ama dosya depoda yok (yalnızca poster görünür); temizlik fazına bırakıldı.
+- Doğrulama: `nuxi typecheck` temiz, `any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim ve 320px taşma tarayıcıda denenmedi.
+- Elle düzeltme: 

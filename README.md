@@ -87,7 +87,10 @@ Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
 - Liste sayfaları (kategori, `/urunler`, `/arama`, `/markalar`, `/marka/[slug]`, `/kampanyalar`, `/favoriler`) `main.css` içindeki tek `.kart-izgarasi` sınıfını kullanır: mobilde 2, tablette 3 sütun; masaüstü sütun sayısı bileşenin `--kolon` değeridir.
 - Dokunmatik (`hover: none`) ya da 1023px altında ürün kartı düğmeleri ve beden seçenekleri en az 44x44 px'tir.
 - Kategori sayfalarında 1023px altında kenar çubuğu yerine sonuç sayısı, sıralama ve FİLTRELE düğmesi (uygulanmış filtre sayısı rozetiyle) vardır. Düğme `MobilFiltrePaneli`'ni açar: sağdan açılan `role="dialog"` panel, içinde `FilterSidebar`, altta TEMİZLE ve SONUÇLARI GÖSTER (n). Esc, arka plana tıklama, odak tuzağı, rota değişimi ve masaüstü genişliğine geçiş desteklenir. Açık durumu `arayuz` store'unda (`filtrePaneliAcik`, kalıcı değil); filtre değerleri `KategoriSayfasi`'ndadır.
-- Ürün, sepet, ödeme, hesap ve bilgi sayfaları R2b ve R3'te ele alınacaktır.
+- `/kampanyalar` istisnadır: mobilde 1, tablette ve masaüstünde 2 sütun.
+- Ürün sayfası 1023px ve altında tek sütundur: yatay kaydırılan galeri (mobilde 1, tablette 2 görsel), altında galeri düğmeleri ve bilgi kutusu. Tablette alttaki görsel ve bilgi satırları iki sütun kalır. Öneriler yatay kaydırılan `scroll-snap` şerididir. Beden, favori, yıldız ve sepete ekle düğmeleri en az 44 px'tir. `StockModal` ve `StoreFinder` mobilde tam ekran açılır.
+- Ana sayfalar (`/`, `/kadin`, `/erkek`): banner tam genişlik; `/` kategori kutuları mobilde 2, tablette 3 sütun; `/kadin` ve `/erkek` ızgaraları mobilde 2, tablette 4 sütun; `ProductSlider` parmakla kaydırılır, ok düğmeleri 44 px'tir.
+- Sepet, ödeme, hesap, giriş/kayıt ve bilgi sayfaları R3'te ele alınacaktır.
 
 ## Sayfa render stratejisi
 
