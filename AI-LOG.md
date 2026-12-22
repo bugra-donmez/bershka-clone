@@ -305,3 +305,11 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: yorum V7, P4 ve P17 ile zorunlu olduğu için hiçbir şey kaldırılmadı. `GaleriBandi` molekülü (CSS animasyonu, durdur/oynat, tam ekran); `.odak-grubu` sınıfı ürün listeleri, kategori kutuları, marka ızgarası ve kadın hero ızgarasında; `KategoriKutusu`'nun eski hover soluklaştırması kaldırıldı; `nitro.prerender.crawlLinks: false`. README ve CLAUDE.md güncellendi (27 molekül).
 - Doğrulama: `nuxi typecheck` temiz, `nuxi build` ve `nuxi generate` başarılı (generate ana sayfayı üretmiyor). Dev sunucusu ve tarayıcı denenmedi.
 - Elle düzeltme: 
+
+## Giriş 39: Faz D1d, galeri düğmeleri ve tam ekran görüntüleyici (GEREKSINIMLER.md K5, R6, P4, P6, AD1-AD6; erişilebilirlik: bölüm 11 bonus)
+- Tarih: 2026-12-22
+- Araç: Claude Code
+- İstek: durdur/oynat ve tam ekran düğmeleri bandın alt ortasına; tam ekran görüntüleyici verilen ölçülere göre (ekranı kaplayan görsel, sol altta küçük görseller, sağ üstte kapat, ok düğmesi yok).
+- Yapılan: `GaleriBandi` düğmeleri 32px, altta ortada; 1140px altı masaüstünde bilgi kartının solundaki boşluğa kayıyor (yalnızca CSS). Yeni `TamEkranGaleri` organizması (`useDialogOdak`, `useEscKapat`, ok tuşları); `urun/[id].vue`'daki eski tam ekran kodu ve stilleri kaldırıldı. `--z-tam-ekran` eklendi. README ve CLAUDE.md güncellendi (43 organizma). Referans görüntüleri `referans/` içinde yoktu; istekteki ölçüler kullanıldı.
+- Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, atom ve molekül klasörlerinde `use…(` yok, `app/stores` değişmedi, `nuxi build` başarılı. Dev sunucusu açılmadı; tarayıcıda denenmedi.
+- Elle düzeltme: 

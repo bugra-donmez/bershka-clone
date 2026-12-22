@@ -64,10 +64,10 @@ function tamAc() {
           :aria-pressed="durduruldu"
           @click="durduruldu = !durduruldu"
         >
-          <BaseIcon :ad="durduruldu ? 'oynat' : 'duraklat'" :boyut="18" :kalinlik="2.4" />
+          <BaseIcon :ad="durduruldu ? 'oynat' : 'duraklat'" :boyut="14" :kalinlik="2.4" />
         </button>
         <button type="button" aria-label="Tam ekran" @click="tamAc">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <svg width="14" height="14"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
             <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
           </svg>
         </button>
@@ -132,10 +132,20 @@ function tamAc() {
   background: var(--renk-gorsel-zemin);
 }
 
+/*
+  Alt orta. Sayfa, bandın sağını kaplayan bir kart varsa genişliğini `--galeri-kart-alani` ile bildirir.
+  Ortadaki düğmeler karta değecekse (bant < 2 × kart alanı + 120px) grup kartın solundaki boşluğun ortasına kayar;
+  clamp'teki 9999 çarpanı bu eşikte iki konum arasında geçiş yaptırır.
+*/
 .kontrol {
   position: absolute;
-  left: var(--bosluk-m);
-  bottom: var(--bosluk-m);
+  left: clamp(
+    calc((100% - var(--galeri-kart-alani, 0px)) / 2),
+    calc((100% - var(--galeri-kart-alani, 0px) * 2 - 120px) * 9999),
+    50%
+  );
+  bottom: 40px;
+  transform: translateX(-50%);
   z-index: 2;
   display: flex;
   gap: var(--bosluk-12);
@@ -146,8 +156,8 @@ function tamAc() {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: none;
   background: var(--renk-dugme-zemin);
@@ -155,11 +165,11 @@ function tamAc() {
   cursor: pointer;
 }
 
-/* Görünen boyut 40px, dokunma alanı 44px */
+/* Görünen boyut 32px, dokunma alanı 44px */
 .kontrol button::after {
   content: '';
   position: absolute;
-  inset: calc(var(--bosluk-2) * -1);
+  inset: calc(var(--bosluk-6) * -1);
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {

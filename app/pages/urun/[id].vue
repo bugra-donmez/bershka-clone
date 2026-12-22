@@ -146,7 +146,7 @@ function sepeteEkle() {
 }
 
 // ---------- Galeri ----------
-// Kayan bant GaleriBandi bileşenindedir; burada yalnızca tam ekran görüntüleme durur
+// Kayan bant GaleriBandi, tam ekran görüntüleme TamEkranGaleri bileşenindedir
 const tamEkran = ref(false)
 const tamIndex = ref(0)
 
@@ -155,29 +155,15 @@ function tamAc(index: number) {
   tamEkran.value = true
 }
 
-function tamGit(yon: number) {
-  const n = urun.value?.gorseller.length ?? 1
-  tamIndex.value = (tamIndex.value + yon + n) % n
-}
-
-function tusBasildi(e: KeyboardEvent) {
-  if (!tamEkran.value) return
-  if (e.key === 'Escape') tamEkran.value = false
-  if (e.key === 'ArrowLeft') tamGit(-1)
-  if (e.key === 'ArrowRight') tamGit(1)
-}
-
 function belgeTikla() {
   balon.value = null
 }
 
 onMounted(() => {
-  window.addEventListener('keydown', tusBasildi)
   document.addEventListener('click', belgeTikla)
 })
 
 onUnmounted(() => {
-  window.removeEventListener('keydown', tusBasildi)
   document.removeEventListener('click', belgeTikla)
 })
 
@@ -207,6 +193,7 @@ watch(
     secilenBoy.value = ''
     hata.value = ''
     balon.value = null
+    tamEkran.value = false
     window.scrollTo({ top: 0 })
   }
 )
@@ -372,14 +359,13 @@ useSayfaSeo({
     />
 
     <!-- Tam ekran galeri -->
-    <div v-if="tamEkran" class="tam" @click.self="tamEkran = false">
-      <button type="button" class="tam-kapat" aria-label="Kapat" @click="tamEkran = false">
-        <BaseIcon ad="kapat" :boyut="24" :kalinlik="2.2" />
-      </button>
-      <button v-if="urun.gorseller.length > 1" type="button" class="tam-ok sol" aria-label="Önceki" @click="tamGit(-1)">‹</button>
-      <img :src="urun.gorseller[tamIndex]" :alt="urun.ad" />
-      <button v-if="urun.gorseller.length > 1" type="button" class="tam-ok sag" aria-label="Sonraki" @click="tamGit(1)">›</button>
-    </div>
+    <TamEkranGaleri
+      :acik="tamEkran"
+      :gorseller="urun.gorseller"
+      :alt="urun.ad"
+      :baslangic="tamIndex"
+      @kapat="tamEkran = false"
+    />
 
     <!-- BEDEN KILAVUZU -->
     <SidePanel :acik="rehberAcik" baslik="BEDEN KILAVUZU" @kapat="rehberAcik = false">
@@ -802,54 +788,6 @@ hr {
   padding: 64px 24px;
 }
 
-.tam {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.92);
-}
-
-.tam img {
-  max-width: 80vw;
-  max-height: 92vh;
-  object-fit: contain;
-}
-
-.tam-kapat {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: #fff;
-  cursor: pointer;
-}
-
-.tam-ok {
-  position: absolute;
-  top: 50%;
-  padding: 0 24px;
-  border: none;
-  background: none;
-  font-size: 48px;
-  line-height: 1;
-  color: #fff;
-  transform: translateY(-50%);
-  cursor: pointer;
-}
-
-.tam-ok.sol {
-  left: 0;
-}
-
-.tam-ok.sag {
-  right: 0;
-}
-
 /* Beden kılavuzu paneli */
 h3 {
   margin: 0;
@@ -1000,6 +938,11 @@ h4 {
 
 /* ---- Masaüstü: yüzen bilgi kartı ---- */
 @media (min-width: 1024px) {
+  /* Kartın sağ boşluğu + genişliği: galeri düğmeleri bu alanın altında kalmaz */
+  .galeri-alan {
+    --galeri-kart-alani: calc(var(--bosluk-34) + 476px);
+  }
+
   .bilgi {
     right: var(--bosluk-34);
     bottom: 38px;
@@ -1190,24 +1133,6 @@ h4 {
     scroll-snap-align: start;
   }
 
-  .tam img {
-    max-width: 100vw;
-  }
-
-  .tam-kapat {
-    top: var(--bosluk-s);
-    right: var(--bosluk-s);
-    z-index: 1;
-    width: 44px;
-    height: 44px;
-  }
-
-  .tam-ok {
-    min-width: 44px;
-    min-height: 56px;
-    padding: 0 var(--bosluk-s);
-    text-shadow: 0 0 6px #000;
-  }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {

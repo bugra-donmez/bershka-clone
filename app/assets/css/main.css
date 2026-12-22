@@ -94,6 +94,7 @@
   /* Katman sırası */
   --z-panel: 200;
   --z-modal: 250;
+  --z-tam-ekran: 300;
 }
 
 *,

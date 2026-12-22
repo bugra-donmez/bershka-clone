@@ -35,7 +35,7 @@ Bershka, bir e-ticaret sitesinde beklenen akışların çoğunu bir arada sundu�
 - Arama katmanı ve menü paneli
 - Kadın ve erkek kategori sayfaları (alt sekmeler, filtre, sonsuz kaydırma)
 - Ürün detay sayfası (galeri, beden kılavuzu, stok bilgisi, mağaza penceresi)
-- Ürün galerisi tam genişlikte, boşluksuz ve sağdan sola yavaşça kayan bir banttır (yalnızca CSS animasyonu; durdur/oynat ve tam ekran düğmeleri, hareket azaltma tercihinde durur)
+- Ürün galerisi tam genişlikte, boşluksuz ve sağdan sola yavaşça kayan bir banttır (yalnızca CSS animasyonu; bandın alt ortasında durdur/oynat ve tam ekran düğmeleri, hareket azaltma tercihinde durur); tam ekran görüntüleyici görseli tüm ekrana yayar, sol altta küçük görseller vardır, Esc ile kapanır, ok tuşlarıyla görsel değişir
 - Fareli masaüstünde bir ürün kartının ya da kategori kutusunun üzerine gelince aynı ızgaradaki diğerleri soluklaşıp bulanıklaşır (`main.css` içindeki `.odak-grubu`)
 - Sepet ve favoriler (giriş yapınca Firestore'da saklanır)
 - Stok beden bazında tutulur ve sipariş verilirken düşer; tükenen ürün kartta TÜKENDİ görünür
@@ -132,7 +132,7 @@ Arayüz Brad Frost'un Atomic Design yöntemine göre kurulmuştur. Bileşen adla
 |---|---|
 | Atom (17) | BaseBadge, BaseButton, BaseCheckbox, BaseDot, BaseError, BaseHeading, BaseIcon, BaseImage, BaseInput, BaseLink, BaseOverlay, BasePrice, BaseQr, BaseRating, BaseSelect, BaseSpinner, BaseTextarea |
 | Molekül (27) | GaleriBandi, KategoriKutusu, SlaytGostergesi, AccountLink, AdresKarti, AkordeonMaddesi, BilgiGezinti, CaptchaKutu, CartLink, CheckoutStepActions, DurumKutusu, FavoriteButton, FormAlan, FormMetin, FormSecim, KampanyaKarti, MarkaKarti, OrderCard, OrderLineItem, ProductPrice, SayfalamaKontrol, SearchTrigger, SizeSelector, StockBalloon, SummaryRow, YildizSecimi, YorumKarti |
-| Organizma (42) | MobilFiltrePaneli, MobilMenu, MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
+| Organizma (43) | TamEkranGaleri, MobilFiltrePaneli, MobilMenu, MiniSepet, UrunOnizlemePenceresi, AccountPanel, AccountShell, AccountSidebar, AdresFormu, AdresListesi, AdresPenceresi, AppFooter, AppHeader, AppMain, AppShell, AuthFrame, BilgiSayfasi, CartAddedPanel, CartTabs, CheckoutAddress, CheckoutCardForm, CheckoutDelivery, CheckoutPayment, CheckoutReview, CheckoutSummary, CinsiyetAnaSayfa, DeletedToast, FavoriteToast, FilterSidebar, HeroBanner, IletisimFormu, KategoriSayfasi, MenuPanel, ProductCard, ProductSlider, RecommendStrip, SearchOverlay, SidePanel, StockModal, StoreFinder, UrunIzgarasi, UrunYorumlari, YorumFormu |
 | Şablon (4) | `default`, `odeme`, `auth`, `account` |
 
 ### Bağımlılık kuralları
@@ -160,7 +160,7 @@ Ekran sınıfları ve `@media` biçimi (tüm projede aynı):
 - Dokunmatik (`hover: none`) ya da 1023px altında ürün kartı düğmeleri ve beden seçenekleri en az 44x44 px'tir.
 - Kategori sayfalarında 1023px altında kenar çubuğu yerine sonuç sayısı, sıralama ve FİLTRELE düğmesi (uygulanmış filtre sayısı rozetiyle) vardır. Düğme `MobilFiltrePaneli`'ni açar: sağdan açılan `role="dialog"` panel, içinde `FilterSidebar`, altta TEMİZLE ve SONUÇLARI GÖSTER (n). Esc, arka plana tıklama, odak tuzağı, rota değişimi ve masaüstü genişliğine geçiş desteklenir. Açık durumu `arayuz` store'unda (`filtrePaneliAcik`, kalıcı değil); filtre değerleri `KategoriSayfasi`'ndadır.
 - `/kampanyalar` istisnadır: mobilde 1, tablette ve masaüstünde 2 sütun.
-- Ürün sayfası 1023px ve altında tek sütundur: kayan galeri bandı (görsel genişliği mobilde ekranın tamamı, tablette yarısı; düğmeler görselin sol altında), altında bilgi kutusu. Tablette alttaki görsel ve bilgi satırları iki sütun kalır. Öneriler yatay kaydırılan `scroll-snap` şerididir. Beden, favori, yıldız ve sepete ekle düğmeleri en az 44 px'tir. `StockModal` ve `StoreFinder` mobilde tam ekran açılır.
+- Ürün sayfası 1023px ve altında tek sütundur: kayan galeri bandı (görsel genişliği mobilde ekranın tamamı, tablette yarısı; düğmeler bandın alt ortasında), altında bilgi kutusu. Tablette alttaki görsel ve bilgi satırları iki sütun kalır. Öneriler yatay kaydırılan `scroll-snap` şerididir. Beden, favori, yıldız ve sepete ekle düğmeleri en az 44 px'tir. `StockModal` ve `StoreFinder` mobilde tam ekran açılır.
 - Ana sayfalar (`/`, `/kadin`, `/erkek`): banner tam genişlik; `/` kategori kutuları mobilde 2, tablette 3 sütun; `/kadin` ve `/erkek` ızgaraları mobilde 2, tablette 4 sütun; `ProductSlider` parmakla kaydırılır, ok düğmeleri 44 px'tir.
 - Sepet (`/sepet`) 1023px ve altında tek sütundur: ürünler yatay kart (solda görsel), özet ve onay düğmesi altta tam genişlik. Adet düğmeleri 44 px'tir; ayrı sil düğmesi yoktur, adet 1 iken − ürünü siler. `CartTabs` yatay kayar; bildirim çubukları ekrana sığar. `MiniSepet` ve `CartAddedPanel` düğmeleri 44 px'tir.
 - Ödeme (`/odeme`, `odeme` layout'u): header 48px, yan boşluk 16px; tek sütun (adımlar, form, altta sipariş özeti, en altta bağlantılar). Mobilde form alanları ve ödeme yöntemleri tek sütun, onay düğmesi tam genişlik, geri bağlantısı altında. `/siparis-alindi/[id]` mobilde düğmeleri alt alta dizer.
@@ -206,7 +206,7 @@ Her sayfa `useSayfaSeo` composable'ı ile başlık, açıklama ve Open Graph eti
 
 Route middleware'ler (`app/middleware`, 3 adet): `giris-gerekli` (hesap sayfaları, `/odeme`, `/siparis-alindi/[id]`; girişsiz kullanıcı `/giris`'e gider), `misafir` (`/giris`, `/kayit`; girişli kullanıcı `/hesap`'a gider), `sepet-dolu` (`/odeme`; sepet boşsa `/sepet`'e gider). Yalnızca tarayıcıda çalışırlar.
 
-Composable'lar (`app/composables`, 8 adet): `useDialogOdak` (pencere odak tuzağı, kaydırma kilidi, odağı geri verme; `AdresPenceresi`, `UrunOnizlemePenceresi`, `MiniSepet` kullanır), `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo`, `useIstemciHazir` (kalıcı store değerlerini mount sonrası verip hidrasyon uyuşmazlığını önler), `useEscKapat` (Esc ile panel kapatma), `useSonsuzKaydirma` (kategori listesinde sonsuz kaydırma).
+Composable'lar (`app/composables`, 8 adet): `useDialogOdak` (pencere odak tuzağı, kaydırma kilidi, odağı geri verme; `AdresPenceresi`, `UrunOnizlemePenceresi`, `MiniSepet`, `TamEkranGaleri` kullanır), `sepete-ekle`, `odeme-toplam`, `useUrunler`, `useSayfaSeo`, `useIstemciHazir` (kalıcı store değerlerini mount sonrası verip hidrasyon uyuşmazlığını önler), `useEscKapat` (Esc ile panel kapatma), `useSonsuzKaydirma` (kategori listesinde sonsuz kaydırma).
 
 ## Kurulum
 
