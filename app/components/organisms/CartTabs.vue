@@ -43,6 +43,21 @@ a.aktif {
   color: #000;
 }
 
+@media (min-width: 1024px) {
+  .sekmeler {
+    gap: var(--bosluk-l);
+    height: 71px;
+    padding: 0 var(--bosluk-m);
+  }
+
+  a {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 var(--bosluk-14);
+    font-size: var(--yazi-16);
+  }
+}
+
 @media (max-width: 1023px) {
   .sekmeler {
     gap: var(--bosluk-l);

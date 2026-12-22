@@ -1098,6 +1098,86 @@ h4 {
   margin-bottom: 14px;
 }
 
+/* ---- Masaüstü: yüzen bilgi kartı ve galeri düğmeleri ---- */
+@media (min-width: 1024px) {
+  .kontrol {
+    bottom: 38px;
+    gap: var(--bosluk-12);
+  }
+
+  .kontrol button {
+    width: 32px;
+    height: 32px;
+    background: var(--renk-dugme-zemin);
+  }
+
+  .bilgi {
+    right: var(--bosluk-34);
+    bottom: 38px;
+    width: min(476px, calc(100% - 68px));
+    padding: var(--bosluk-l);
+    background: var(--renk-kutu-zemin);
+  }
+
+  .ad-satir {
+    margin-top: var(--bosluk-m);
+  }
+
+  h1,
+  .fiyat-kolon :deep(.base-price--boyut-normal) {
+    font-size: var(--yazi-16);
+  }
+
+  .renkler {
+    margin-top: var(--bosluk-l);
+  }
+
+  .renk-kutu {
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--renk-kenar-koyu);
+    padding: var(--bosluk-2);
+  }
+
+  .renk-kutu.aktif {
+    border-color: var(--renk-ana);
+  }
+
+  .renk-adi {
+    margin: var(--bosluk-12) 0 var(--bosluk-l);
+    font-size: var(--yazi-10);
+  }
+
+  /* Ayırıcı kartın iki kenarına kadar uzanır */
+  hr {
+    margin: 0 calc(var(--bosluk-l) * -1) var(--bosluk-l);
+  }
+
+  .bilgi :deep(.size-selector) {
+    gap: var(--bosluk-2) var(--bosluk-6);
+    margin: var(--bosluk-m) calc(var(--bosluk-6) * -1) var(--bosluk-18);
+  }
+
+  .bilgi :deep(.size-selector .beden) {
+    justify-content: center;
+    min-width: 45px;
+  }
+
+  .bilgi .ekle {
+    height: 40px;
+    font-size: var(--yazi-normal);
+  }
+
+  .teslimat {
+    margin-top: var(--bosluk-m);
+    font-size: var(--yazi-11);
+  }
+
+  .teslimat li:last-child {
+    margin-bottom: 0;
+  }
+}
+
 /* ---- Mobil + tablet: tek sütun (galeri üstte, bilgi altta) ---- */
 @media (max-width: 1023px) {
   .galeri-alan {

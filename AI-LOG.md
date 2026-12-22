@@ -232,3 +232,9 @@ Bu dosya projede yapay zeka kullanımının kaydıdır (GEREKSINIMLER.md Y2). Ku
 - Yapılan: `main.css`'te sistem yazı yığını, header 48px, hero ve renk değişkenleri. `AppHeader` masaüstü ölçüleri. `HeroBanner` videosuz, `slaytlar` prop'lu görsel slayt (kadında 7x2 ızgara ve duraklat). Yeni: `KategoriKutusu`, `SlaytGostergesi` (molekül), `app/types/anasayfa.ts`; `BaseIcon`'a `oynat`, `duraklat`. Stil bölümü ve etiketler uydurma Türkçe metinlerle. `MenuPanel`'de tek başlık Türkçeleştirildi. CLAUDE.md ve README güncellendi (17 atom, 26 molekül, 42 organizma).
 - Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim tarayıcıda denenmedi.
 - Elle düzeltme: 
+
+## Giriş 34: Faz G2, menü paneli, sepet ve ürün sayfası masaüstü görsel yaklaştırması (GEREKSINIMLER.md K3, K5, K7, P4, P7, T11, S3, S4, S5, S14, R4, AD1-AD6)
+- İstek: menü paneli, sepet (boş ve dolu) ve ürün bilgi kutusu masaüstünde referans ölçülerine yaklaşsın; telifli ad ve metin kullanılmasın; işlev, veri akışı, mobil ve tablet düzeni değişmesin.
+- Yapılan: `main.css`'e menü, perde, şerit, bilgi kutusu ve onay rengi değişkenleri. `MenuPanel`, `CartTabs`, `RecommendStrip`, `sepet.vue`, `urun/[id].vue` stilleri. Menü adları (`utils/menu.ts`, `MenuPanel`, header'daki SEÇKİLER) ve sepet metinleri uydurma Türkçe metinlerle değişti; slug'lar aynı. Yeni bileşen yok (17 atom, 26 molekül, 42 organizma). CLAUDE.md ve README güncellendi.
+- Doğrulama: `nuxi typecheck` temiz, `: any` araması 0, `nuxi build` başarılı. Dev sunucusu açılmadı; yerleşim tarayıcıda denenmedi.
+- Elle düzeltme: 

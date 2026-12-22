@@ -8,7 +8,7 @@ const route = useRoute()
 const menuOgeleri = [
   { anahtar: 'kadin', ad: 'KADIN', hedef: '/kadin' },
   { anahtar: 'erkek', ad: 'ERKEK', hedef: '/erkek' },
-  { anahtar: 'influencers', ad: 'BY INFLUENCERS', hedef: '' }
+  { anahtar: 'influencers', ad: 'SEÇKİLER', hedef: '' }
 ] as const
 
 type MenuOgesi = (typeof menuOgeleri)[number]

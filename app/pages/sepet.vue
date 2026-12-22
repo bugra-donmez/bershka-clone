@@ -58,12 +58,12 @@ useSayfaSeo({
     <template v-else-if="sepet.liste.length === 0">
       <section class="bos">
         <div class="kalp" aria-hidden="true">💔</div>
-        <h1>SEPET BOŞ</h1>
-        <p>Sepetinde henüz ürün yok. Sana uygun olanların tümünü keşfet</p>
-        <NuxtLink to="/" class="kesfet">KEŞFET</NuxtLink>
+        <h1>SEPETİN BOŞ</h1>
+        <p>Henüz bir şey eklemedin. Seveceğin parçalara göz at.</p>
+        <NuxtLink to="/" class="kesfet">GÖZ AT</NuxtLink>
       </section>
 
-      <RecommendStrip baslik="İLGİNİ ÇEKEBİLİR" :urunler="oneriler" />
+      <RecommendStrip baslik="SANA GÖRE OLABİLİR" :urunler="oneriler" />
     </template>
 
     <!-- Dolu sepet -->
@@ -95,8 +95,8 @@ useSayfaSeo({
             <p class="kargo-bilgi">
               {{
                 eksik > 0
-                  ? `Ücretsiz standart gönderi hakkı elde etmek için ${fiyatYaz(eksik)} eksik`
-                  : 'Ücretsiz standart gönderi hakkı kazandın.'
+                  ? `${fiyatYaz(eksik)} daha ekle, standart kargo bizden olsun.`
+                  : 'Standart kargon ücretsiz.'
               }}
             </p>
 
@@ -122,7 +122,7 @@ useSayfaSeo({
         </aside>
       </div>
 
-      <RecommendStrip baslik="BUNLARI BEĞENEBİLİRSİN" :urunler="oneriler" />
+      <RecommendStrip baslik="SEPETİNE YAKIŞABİLİR" :urunler="oneriler" />
     </template>
   </div>
 </template>
@@ -337,6 +337,129 @@ useSayfaSeo({
 .kod-hata {
   flex-basis: 100%;
   margin: 0;
+}
+
+/* ---- Masaüstü ölçüleri ---- */
+@media (min-width: 1024px) {
+  .bos {
+    padding: 82px var(--bosluk-l) 0;
+  }
+
+  .kalp {
+    display: none;
+  }
+
+  .bos h1 {
+    margin: 0 0 var(--bosluk-10);
+    font-size: var(--yazi-buyuk);
+  }
+
+  .bos p {
+    max-width: 270px;
+    font-size: var(--yazi-normal);
+    line-height: 20px;
+  }
+
+  .kesfet {
+    width: auto;
+    min-width: 88px;
+    height: 48px;
+    padding: 0 var(--bosluk-m);
+    font-size: var(--yazi-normal);
+  }
+
+  .duzen {
+    grid-template-columns: minmax(0, 1fr) 345px;
+    padding: 25px var(--bosluk-10) 0 var(--bosluk-2);
+  }
+
+  /* Öneri başlığı dolu sepette içeriğe daha yakın */
+  .duzen + :deep(.serit h2) {
+    margin-top: var(--bosluk-l);
+  }
+
+  .kalemler {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 377px));
+  }
+
+  .kalem {
+    padding-left: 0;
+  }
+
+  .resim img {
+    background: var(--renk-serit-zemin);
+  }
+
+  .kalem .ad,
+  .kalem .fiyat,
+  .kalem .secenek,
+  .kalem .adet {
+    margin-left: var(--bosluk-12);
+  }
+
+  .ad {
+    margin-top: var(--bosluk-10);
+    font-size: var(--yazi-normal);
+  }
+
+  .kalem .fiyat {
+    font-size: var(--yazi-normal);
+  }
+
+  .secenek {
+    font-size: var(--yazi-normal);
+    color: var(--renk-soluk);
+  }
+
+  .adet {
+    width: 80px;
+    height: 34px;
+    border-color: var(--renk-kenar-orta);
+  }
+
+  .adet button {
+    flex-basis: 28px;
+    font-size: var(--yazi-16);
+  }
+
+  .yan {
+    gap: var(--bosluk-xl);
+  }
+
+  .kutu {
+    padding: var(--bosluk-m);
+  }
+
+  .kargo-bilgi {
+    margin-bottom: var(--bosluk-18);
+    padding: var(--bosluk-m);
+    background: var(--renk-bilgi-zemin);
+  }
+
+  .kutu :deep(.summary-row--sepet),
+  .kutu :deep(.summary-row--sepet b) {
+    font-size: var(--yazi-16);
+  }
+
+  .yesil {
+    height: 48px;
+    background: var(--renk-onay);
+    font-size: var(--yazi-normal);
+  }
+
+  .kod {
+    padding: 0;
+  }
+
+  .kod-satir {
+    height: 56px;
+    padding: 0 var(--bosluk-m);
+  }
+
+  .kare {
+    width: var(--kutu-16);
+    height: var(--kutu-16);
+  }
 }
 
 /* Küçük ekran: ürünler yatay kart (solda görsel), özet altta tam genişlik */

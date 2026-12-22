@@ -21,17 +21,17 @@ const cinsiyetMenusu = computed(() => {
 const influencerGruplari = [
   {
     baslik: '',
-    gorsel: 'https://placehold.co/580x540?text=Get+the+look',
-    ogeler: ['PARTY', 'COZY', 'TRENDY', 'CASUAL', 'KNITWEAR', 'FAUX FUR', 'DENIM', 'VIRAL', 'TAILORING', 'LEATHER-LOOK', 'BERSHKA ACTIVE']
+    gorsel: 'https://placehold.co/580x540?text=Kadin+kombin',
+    ogeler: ['GECE', 'RAHAT', 'TREND', 'GÜNLÜK', 'ÖRGÜ', 'SUNİ KÜRK', 'DENİM', 'POPÜLER', 'TERZİ KESİM', 'DERİ GÖRÜNÜMLÜ', 'AKTİF GİYİM']
   },
   {
     baslik: 'ERKEK KOMBİNLERİ',
-    gorsel: 'https://placehold.co/580x540?text=Get+the+look+men',
-    ogeler: ['STREETWEAR', 'CASUAL', 'BASIC', 'DENIM', 'TRACKSUIT', 'TAILORING', 'LEATHER-LOOK', 'PARTY']
+    gorsel: 'https://placehold.co/580x540?text=Erkek+kombin',
+    ogeler: ['SOKAK STİLİ', 'GÜNLÜK', 'TEMEL PARÇALAR', 'DENİM', 'EŞOFMAN', 'TERZİ KESİM', 'DERİ GÖRÜNÜMLÜ', 'GECE']
   }
 ]
 
-const alt = ['HEDİYE KARTI', 'MMBRS', 'NEWSLETTER', 'YARDIM']
+const alt = ['HEDİYE KARTI', 'ÜYELİK', 'BÜLTEN', 'YARDIM']
 
 function aramayaGec() {
   arayuz.menuKapat()
@@ -82,13 +82,13 @@ useEscKapat(() => arayuz.menuKapat())
 
           <div class="alt">
             <BaseLink v-for="a in alt" :key="a">
-              <BaseDot v-if="a === 'MMBRS'" :boyut="16" />
+              <BaseDot v-if="a === 'ÜYELİK'" :boyut="16" />
               {{ a }}
             </BaseLink>
           </div>
         </div>
 
-        <!-- BY INFLUENCERS -->
+        <!-- SEÇKİLER -->
         <div v-else class="influencer">
           <section v-for="(g, i) in influencerGruplari" :key="i" class="inf-grup">
             <BaseLink class="inf-gorsel">
@@ -121,28 +121,27 @@ useEscKapat(() => arayuz.menuKapat())
 }
 
 .panel {
-  flex: 0 0 min(100%, 614px);
+  flex: 0 0 var(--menu-genislik);
   overflow-y: auto;
-  background: #fff;
+  background: var(--renk-zemin);
 }
 
 .perde {
   flex: 1;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--renk-perde-55);
 }
 
 .arama {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--bosluk-14);
   width: 100%;
   height: 40px;
-  padding: 0 32px;
+  padding: 0 var(--menu-bosluk);
   border: none;
-  border-top: 1px solid var(--renk-ana);
   border-bottom: 1px solid var(--renk-ana);
-  background: #fff;
-  font-size: 12px;
+  background: var(--renk-zemin);
+  font-size: var(--yazi-orta);
   font-weight: 500;
   letter-spacing: 0.3px;
   text-align: left;
@@ -157,27 +156,27 @@ useEscKapat(() => arayuz.menuKapat())
 }
 
 .vurgular {
-  padding: 16px 32px 24px;
+  padding: var(--bosluk-m) var(--menu-bosluk) var(--bosluk-m);
   border-bottom: 1px solid var(--renk-kenar);
 }
 
 .vurgular a {
   display: block;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 44px;
 }
 
 .vurgular a.kirmizi {
-  color: #d62828;
+  color: var(--renk-indirim);
 }
 
 .grup {
-  padding: 0 32px 20px;
+  padding: 0 var(--menu-bosluk) var(--bosluk-22);
 }
 
 .grup.ilk {
-  padding-top: 32px;
+  padding-top: var(--bosluk-l);
 }
 
 .grup a,
@@ -196,23 +195,23 @@ useEscKapat(() => arayuz.menuKapat())
 }
 
 .bolum {
-  padding: 24px 32px 20px;
+  padding: var(--bosluk-l) var(--menu-bosluk) var(--bosluk-22);
   border-top: 1px solid var(--renk-kenar);
 }
 
 .bolum h3 {
-  margin: 0 0 16px;
-  font-size: 12px;
+  margin: 0 0 var(--bosluk-12);
+  font-size: var(--yazi-normal);
   font-weight: 700;
-  letter-spacing: 0.3px;
-  color: #777;
+  letter-spacing: var(--harf-araligi-ince);
+  color: var(--renk-soluk);
 }
 
 .alt {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 24px 32px 40px;
+  padding: var(--bosluk-l) var(--menu-bosluk) 40px;
   border-top: 1px solid var(--renk-kenar);
 }
 
@@ -226,18 +225,21 @@ useEscKapat(() => arayuz.menuKapat())
 }
 
 .influencer {
-  padding: 32px 32px 40px;
+  padding: var(--bosluk-xl) var(--menu-bosluk) 40px;
 }
 
 .inf-grup {
   display: flex;
-  gap: 32px;
+  gap: var(--bosluk-l);
   margin-bottom: 72px;
 }
 
+/* Panel 1024px'te ~410px'e iner: görsel de orantılı daralır */
 .inf-gorsel {
   position: relative;
-  flex: 0 0 291px;
+  flex: 0 1 291px;
+  align-self: flex-start;
+  min-width: 0;
   aspect-ratio: 364 / 338;
   overflow: hidden;
 }

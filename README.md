@@ -111,6 +111,19 @@ Faz G1: header ve ana sayfalar (`/`, `/kadin`, `/erkek`) masaüstünde (≥1024p
 
 `HeroBanner` artık video kullanmaz. Yazı tipi, renkler, hero ve header yüksekliği `main.css` değişkenlerindedir.
 
+Faz G2: menü paneli, sepet ve ürün sayfasının bilgi kartı masaüstünde (≥1024px) aynı yöntemle yaklaştırıldı (~1900px genişlik, ±%10; tarayıcıda denenmedi).
+
+| Bölüm | Ölçü |
+|---|---|
+| Menü paneli | `min(40vw, 765px)`, kaplama %55, arama satırı 40px, sol boşluk 29px, büyük başlık 26px, liste 12px / 26px |
+| Sepet sekmeleri | 16px kalın, satır 71px |
+| Boş sepet | 18px başlık, 14px metin (en çok 270px), 48px siyah düğme |
+| Dolu sepet | görsel en çok 377px (2:3), özet 345px, adet kontrolü 80x34, onay düğmesi 48px, kampanya kutusu 58px |
+| Öneri şeridi (sepet) | açık gri zemin, 4 sütun |
+| Ürün bilgi kartı | 476px, sağ 34px, alt 38px, ad ve fiyat 16px, renk karesi 28px, düğme 40px |
+
+Menüdeki marka, kişi ve koleksiyon adları uydurma Türkçe adlarla değiştirildi; bağlantı yolları (slug) aynı kaldı.
+
 ## Sayfa render stratejisi
 
 Strateji `nuxt.config.ts` içindeki `routeRules` ile tanımlıdır. Kuralı olmayan sayfalar Nuxt varsayılanı (SSR) ile çalışır.

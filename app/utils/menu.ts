@@ -31,8 +31,8 @@ const o = (ad: string, slug?: string, kirmizi = false): MenuOge => ({
 export const KADIN_MENU: MenuIcerik = {
   vurgular: [
     o('YENİ'),
-    o('PARTY SERİES'),
-    o('OLİVİA RODRİGO'),
+    o('GECE SEÇKİSİ', 'party-series'),
+    o('SAHNE STİLİ', 'olivia-rodrigo'),
     o('ÖZEL FİYATLAR', undefined, true)
   ],
   kategoriGruplari: [
@@ -51,25 +51,25 @@ export const KADIN_MENU: MenuIcerik = {
       o('CAPRİS VE ŞORT'),
       o('ETEK'),
       o('TOTAL LOOK'),
-      o('BSK TEEN')
+      o('GENÇ SEÇKİ', 'bsk-teen')
     ],
     [o('AYAKKABI'), o('ÇANTA VE CÜZDAN'), o('ATKILAR VE BERE'), o('AKSESUAR')]
   ],
   onerilenler: [
     o('ÇOK SATANLAR'),
     o('ÖRGÜ GİYİM'),
-    o('BERSHKA ACTIVE'),
-    o('JUICY COUTURE X BERSHKA'),
-    o('COLLABORATIONS®'),
-    o('COMBO WINS %')
+    o('AKTİF GİYİM', 'bershka-active'),
+    o('RETRO SEÇKİ', 'juicy-couture-x-bershka'),
+    o('ÖZEL SEÇKİ', 'collaborations'),
+    o('KOMBİN FIRSATI %', 'combo-wins')
   ],
-  ozelProjeler: [o('BERSHKA MUSIC')]
+  ozelProjeler: [o('MÜZİK KÖŞESİ', 'bershka-music')]
 }
 
 export const ERKEK_MENU: MenuIcerik = {
   vurgular: [
     o('YENİ'),
-    o('• MW • KOLEKSİYONU', 'mw-koleksiyonu'),
+    o('HAFTA SONU SEÇKİSİ', 'mw-koleksiyonu'),
     o('ÖZEL FİYATLAR', undefined, true)
   ],
   kategoriGruplari: [
@@ -84,19 +84,19 @@ export const ERKEK_MENU: MenuIcerik = {
       o('T-SHİRT VE POLO YAKA T-SHİRT', 'tisort'),
       o('EŞOFMAN TAKIMI'),
       o('GÖMLEK'),
-      o('TWIN SETS'),
+      o('İKİLİ TAKIM', 'twin-sets'),
       o('ŞORT')
     ],
     [o('AYAKKABI'), o('AKSESUAR')]
   ],
   onerilenler: [
-    o('COLLABORATIONS®'),
+    o('ÖZEL SEÇKİ', 'collaborations'),
     o('ÇOK SATANLAR'),
-    o('COMBO WINS %'),
-    o('OUT OF CORE'),
-    o('CURATED BY')
+    o('KOMBİN FIRSATI %', 'combo-wins'),
+    o('SINIRLI SERİ', 'out-of-core'),
+    o('EDİTÖRÜN SEÇİMİ', 'curated-by')
   ],
-  ozelProjeler: [o('BERSHKA MUSIC')]
+  ozelProjeler: [o('MÜZİK KÖŞESİ', 'bershka-music')]
 }
 
 // Ana sayfadaki büyük kategori görselleri.

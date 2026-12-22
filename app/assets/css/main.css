@@ -22,6 +22,10 @@
   --renk-menu-pasif: #767676;
   --renk-dugme-zemin: rgba(232, 232, 232, 0.9);
   --renk-kutu-zemin: rgba(255, 255, 255, 0.75);
+  --renk-perde-55: rgba(0, 0, 0, 0.55);
+  --renk-serit-zemin: #f3f3f5;
+  --renk-bilgi-zemin: #f0f3f7;
+  --renk-onay: #0e7a45;
 
   /* Yazı: yalnızca sistem yazı tipleri (yazı tipi dosyası yok) */
   --font-ana: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -61,6 +65,8 @@
   --header-yukseklik: 48px;
   --hero-yukseklik: 724px;
   --hero-ok-boyut: 40px;
+  --menu-genislik: min(40vw, 765px);
+  --menu-bosluk: 29px;
   --dugme-yukseklik: 44px;
   --dugme-min-genislik: 96px;
   --girdi-yukseklik: 40px;
